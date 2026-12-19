@@ -1,0 +1,21 @@
+.ap-slot{position:relative;height:50px}
+.ap{position:absolute;left:0;right:0;top:0;height:50px;z-index:6;border:1.5px solid var(--input-border);border-radius:25px;background:var(--input-bg);padding:0 18px;overflow:hidden;user-select:none;-webkit-user-select:none;cursor:pointer;transition:height .38s cubic-bezier(.2,.8,.2,1),border-radius .38s,border-color .2s,box-shadow .3s,background .3s}
+.ap:hover,.ap:focus-within,.ap:focus,.ap:has(.ap-ruler.drag){height:150px;border-radius:24px;border-color:var(--blue);background:var(--bg-card);box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.ap:focus-visible{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(94,104,230,.18)}
+.field:has(#regAge.error) .ap{border-color:var(--danger)}
+.ap-read{display:flex;align-items:center;justify-content:space-between;height:47px;line-height:1}
+.ap-num{display:inline-block;min-width:2.2ch;font:700 22px/1 var(--font-head);font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--text-primary);transition:filter .18s,opacity .25s,transform .18s,font-size .3s}
+.ap:hover .ap-num,.ap:focus-within .ap-num,.ap:has(.ap-ruler.drag) .ap-num{font-size:30px}
+.ap-num.blur{filter:blur(3px);transform:translateY(-1px)}
+.ap-unit{font-size:.78rem;color:var(--text-muted)}
+.ap.untouched .ap-num{opacity:.4}
+.ap.untouched .ap-unit{color:var(--blue)}
+.ap-ruler{position:relative;height:70px;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity .25s;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+.ap:hover .ap-ruler,.ap:focus-within .ap-ruler,.ap:has(.ap-ruler.drag) .ap-ruler{opacity:1;transition-delay:.12s}
+.ap-ruler.drag{cursor:grabbing}
+.ap-track{position:absolute;left:0;top:0;height:100%;will-change:transform}
+.ap-tick{position:absolute;top:8px;width:2px;margin-left:-1px;height:14px;border-radius:2px;background:var(--text-muted);opacity:.55;transform-origin:50% 0}
+.ap-tick.major{height:24px;opacity:.9}
+.ap-tick i{position:absolute;top:30px;left:50%;transform:translateX(-50%);font:500 11px/1 var(--font-body);font-style:normal;color:var(--text-muted)}
+.ap-pin{position:absolute;left:50%;top:4px;width:3px;height:34px;margin-left:-1.5px;border-radius:3px;background:var(--amber);box-shadow:0 0 12px rgba(205,135,60,.7);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.ap,.ap-num{transition:none}.ap-num.blur{filter:none;transform:none}}
