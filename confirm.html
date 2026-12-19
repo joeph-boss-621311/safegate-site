@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <!-- Favicon / Home Screen Icons -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SafeGate — Confirming Your Account</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-base:      #0B0E11;
+      --bg-card:      #141920;
+      --border:       #2A3240;
+      --text-primary: #F0F4F8;
+      --text-muted:   #8A9BB0;
+      --blue:         #5E68E6;
+      --success:      #2ECC8A;
+      --danger-red:   #E5534B;
+      --amber:        #CD873C;
+      --font-head:    'Space Grotesk', sans-serif;
+      --font-body:    'Inter', sans-serif;
+      --radius-md:    12px;
+      --radius-xl:    32px;
+      --radius-full:  9999px;
+      --tr:           0.25s ease;
+    }
+
+    [data-theme="light"] {
+      --bg-base:      #F0F4F8;
+      --bg-card:      #FFFFFF;
+      --border:       #D0D9E8;
+      --text-primary: #07244C;
+      --text-muted:   #7E7F9C;
+      --blue:         #7671FA;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background:
+        radial-gradient(circle at 25% 25%, rgba(94,104,230,0.1), transparent 50%),
+        radial-gradient(circle at 75% 75%, rgba(46,204,138,0.06), transparent 50%);
+      pointer-events: none;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 420px;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    /* Logo */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 28px;
+      text-decoration: none;
+    }
+    .logo svg { color: var(--blue); width: 28px; height: 28px; }
+    .logo-text {
+      font-family: var(--font-head);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+    .logo-text span { color: var(--blue); }
+
+    /* Card */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 40px 36px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+    }
+
+    /* States */
+    .state { display: none; flex-direction: column; align-items: center; gap: 16px; }
+    .state.active { display: flex; animation: fadeUp 0.4s ease forwards; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .state-icon {
+      width: 68px; height: 68px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 4px;
+    }
+    .state-icon.loading { background: rgba(94,104,230,0.12); color: var(--blue); }
+    .state-icon.success { background: rgba(46,204,138,0.12); color: var(--success); }
+    .state-icon.error   { background: rgba(229,83,75,0.12);  color: var(--danger-red); }
+
+    .state h2 {
+      font-family: var(--font-head);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .state p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      max-width: 320px;
+    }
+
+    .state p strong { color: var(--text-primary); }
+
+    /* Spinner */
+    .spinner {
+      width: 32px; height: 32px;
+      border: 3px solid rgba(94,104,230,0.2);
+      border-top-color: var(--blue);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Button */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 28px;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 0.925rem;
+      font-weight: 600;
+      font-family: var(--font-body);
+      text-decoration: none;
+      cursor: pointer;
+      transition: all var(--tr);
+      box-shadow: 0 4px 16px rgba(94,104,230,0.3);
+      width: 100%;
+      margin-top: 4px;
+    }
+    .btn:hover { background: #4A54D4; transform: translateY(-1px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+    .btn-outline:hover {
+      color: var(--text-primary);
+      border-color: var(--text-muted);
+      background: transparent;
+      transform: none;
+    }
+
+    /* Info box */
+    .info-box {
+      display: flex;
+      gap: 10px;
+      padding: 12px 14px;
+      background: rgba(94,104,230,0.06);
+      border: 1px solid rgba(94,104,230,0.2);
+      border-radius: var(--radius-md);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      text-align: left;
+      align-items: flex-start;
+      width: 100%;
+    }
+    .info-box svg { color: var(--blue); flex-shrink: 0; margin-top: 1px; }
+
+    @media (max-width: 480px) {
+      .card { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+
+    <!-- Logo -->
+    <a href="index.html" class="logo">
+      <svg viewBox="0 0 32 32" fill="none">
+        <path d="M16 3L5 7.5V15C5 21.075 9.85 26.745 16 28.5C22.15 26.745 27 21.075 27 15V7.5L16 3Z" fill="currentColor" opacity="0.15"/>
+        <path d="M16 3L5 7.5V15C5 21.075 9.85 26.745 16 28.5C22.15 26.745 27 21.075 27 15V7.5L16 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M11.5 15.5L14.5 18.5L20.5 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="logo-text">Safe<span>Gate</span></span>
+    </a>
+
+    <div class="card">
+
+      <!-- State: Verifying -->
+      <div class="state active" id="stateLoading">
+        <div class="state-icon loading">
+          <div class="spinner"></div>
+        </div>
+        <h2>Confirming your account</h2>
+        <p>Please wait while we verify your email address...</p>
+      </div>
+
+      <!-- State: Success -->
+      <div class="state" id="stateSuccess">
+        <div class="state-icon success">
+          <i data-lucide="shield-check" width="32" height="32"></i>
+        </div>
+        <h2>Email confirmed!</h2>
+        <p>Your SafeGate account is now verified and ready to use. Taking you to your dashboard...</p>
+        <a href="auth.html" class="btn" id="dashboardBtn">
+          <i data-lucide="layout-dashboard" width="16" height="16"></i>
+          Go to Dashboard
+        </a>
+      </div>
+
+      <!-- State: Error -->
+      <div class="state" id="stateError">
+        <div class="state-icon error">
+          <i data-lucide="x-circle" width="32" height="32"></i>
+        </div>
+        <h2>Confirmation failed</h2>
+        <p id="errorMsg">The confirmation link may have expired or already been used.</p>
+        <div class="info-box">
+          <i data-lucide="info" width="14" height="14"></i>
+          <span>Confirmation links expire after 24 hours. Register again to get a new link.</span>
+        </div>
+        <a href="auth.html?tab=register" class="btn">
+          <i data-lucide="user-plus" width="16" height="16"></i>
+          Register Again
+        </a>
+        <a href="auth.html" class="btn btn-outline">
+          <i data-lucide="log-in" width="16" height="16"></i>
+          Back to Login
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    const supabaseClient = window.supabase.createClient(
+      'https://wrhwppgboydcsljnkwtm.supabase.co',
+      'sb_publishable_bskOb6jJOZqsFEmlXkhwiw_8QVyUmhb'
+    )
+
+    function showState(id) {
+      document.querySelectorAll('.state').forEach(s => s.classList.remove('active'))
+      document.getElementById(id).classList.add('active')
+      lucide.createIcons()
+    }
+
+    function redirectByRole(role) {
+      const routes = {
+        seller: 'dashboard-seller.html',
+        buyer:  'dashboard-buyer.html',
+        admin:  'admin.html',
+      }
+      window.location.href = routes[role] || 'dashboard-buyer.html'
+    }
+
+    async function handleConfirmation() {
+      // Supabase puts the token in the URL hash after redirect
+      // getSession() automatically processes it
+      try {
+        const { data: { session }, error } = await supabaseClient.auth.getSession()
+
+        if (error || !session) {
+          // Try exchanging the code from URL if present
+          const hash = window.location.hash
+          const params = new URLSearchParams(window.location.search)
+
+          // Supabase v2 uses PKCE — exchange the code
+          const code = params.get('code')
+          if (code) {
+            const { data, error: exchErr } = await supabaseClient.auth.exchangeCodeForSession(code)
+            if (exchErr || !data.session) {
+              showState('stateError')
+              document.getElementById('errorMsg').textContent =
+                exchErr?.message || 'Confirmation link is invalid or expired.'
+              return
+            }
+            // Code exchanged successfully — get user role and redirect
+            await redirectAfterConfirm(data.session)
+            return
+          }
+
+          showState('stateError')
+          return
+        }
+
+        // Already have a session from the hash token
+        await redirectAfterConfirm(session)
+
+      } catch (err) {
+        console.error('Confirmation error:', err)
+        showState('stateError')
+      }
+    }
+
+    async function redirectAfterConfirm(session) {
+      // Get user role
+      const { data: profile } = await supabaseClient
+        .from('users')
+        .select('role, name')
+        .eq('auth_id', session.user.id)
+        .single()
+
+      showState('stateSuccess')
+
+      // Update dashboard button to correct role
+      const dashBtn = document.getElementById('dashboardBtn')
+      const role = profile?.role || 'buyer'
+      const routes = { seller: 'dashboard-seller.html', buyer: 'dashboard-buyer.html', admin: 'admin.html' }
+      dashBtn.href = routes[role] || 'dashboard-buyer.html'
+
+      // Auto redirect after 2.5 seconds
+      setTimeout(() => redirectByRole(role), 2500)
+    }
+
+    // Run on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons()
+      handleConfirmation()
+    })
+  </script>
+
+</body>
+</html>

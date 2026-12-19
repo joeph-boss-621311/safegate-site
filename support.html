@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <!-- Favicon / Home Screen Icons -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SafeGate — Support</title>
+  <meta name="description" content="Need help with a SafeGate transaction, payment, or account? Get support or submit a ticket and our team will respond within 24 hours."/>
+  <link rel="canonical" href="https://safegate.com.ng/support.html"/>
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="SafeGate" />
+<meta property="og:locale" content="en_NG" />
+<meta property="og:title" content="SafeGate — Support" />
+<meta property="og:description" content="Need help with a SafeGate transaction, payment, or account? Get support or submit a ticket and our team will respond within 24 hours." />
+<meta property="og:url" content="https://safegate.com.ng/support.html" />
+<meta property="og:image" content="https://safegate.com.ng/android-chrome-512x512.png" />
+<meta property="og:image:alt" content="SafeGate logo" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="SafeGate — Support" />
+<meta name="twitter:description" content="Need help with a SafeGate transaction, payment, or account? Get support or submit a ticket and our team will respond within 24 hours." />
+<meta name="twitter:image" content="https://safegate.com.ng/android-chrome-512x512.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <link rel="stylesheet" href="assets/css/dashboard-seller.css"/>
+  <style>
+    /* ── Support page styles ── */
+    :root { --topbar-h: 64px; }
+    .support-page { max-width: 860px; }
+
+    /* Liquid glass — same recipe as index.html/auth.css. Declared locally
+       here (not in dashboard-seller.css) so it never leaks into the actual
+       seller dashboard, which is out of scope for this redesign. */
+    [data-theme="dark"] {
+      --glass-bg:
+        linear-gradient(160deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0) 22%, rgba(255,255,255,0) 78%, rgba(255,255,255,0.1) 100%),
+        linear-gradient(135deg, rgba(126,113,250,0.22) 0%, rgba(94,104,230,0.16) 50%, rgba(126,113,250,0.2) 100%);
+      --glass-border: rgba(190,185,255,0.28);
+      --glass-shadow: 0 1px 0 rgba(255,255,255,0.16) inset, 0 8px 32px rgba(0,0,0,0.5);
+      --glass-blur: 22px;
+    }
+    [data-theme="light"] {
+      --glass-bg:
+        linear-gradient(160deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 22%, rgba(255,255,255,0) 78%, rgba(255,255,255,0.15) 100%),
+        linear-gradient(135deg, rgba(94,104,230,0.28) 0%, rgba(94,104,230,0.2) 50%, rgba(94,104,230,0.26) 100%);
+      --glass-border: rgba(94,104,230,0.32);
+      --glass-shadow: 0 1px 0 rgba(255,255,255,0.85) inset, 0 8px 32px rgba(94,104,230,0.14);
+      --glass-blur: 22px;
+    }
+
+    /* Hero */
+    .support-hero {
+      background: linear-gradient(135deg, rgba(94,104,230,0.08), rgba(205,135,60,0.04)), var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+      box-shadow: var(--glass-shadow);
+      border-radius: var(--radius-xl);
+      padding: 40px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .support-hero-icon {
+      width: 64px; height: 64px;
+      border-radius: var(--radius-lg);
+      background: rgba(94,104,230,0.15);
+      color: var(--blue);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .support-hero-text h1 {
+      font-family: var(--font-head);
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .support-hero-text p {
+      font-size: 0.925rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .support-stats {
+      display: flex;
+      gap: 24px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    .support-stat {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .support-stat svg { color: var(--success); }
+
+    /* Section headers */
+    .sec-head {
+      font-family: var(--font-head);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+    .sec-sub { font-size: 0.83rem; color: var(--text-muted); margin-bottom: 16px; }
+
+    /* FAQ accordion */
+    .faq-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 32px; }
+
+    .faq-item {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+      box-shadow: var(--glass-shadow);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color var(--tr);
+    }
+    .faq-item:hover { border-color: var(--border-hi); }
+    .faq-item.open { border-color: var(--blue); }
+
+    .faq-q {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      cursor: pointer;
+      gap: 12px;
+      user-select: none;
+    }
+    .faq-q-text {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+    .faq-chevron {
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+    }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); color: var(--blue); }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    .faq-item.open .faq-a { max-height: 400px; }
+    .faq-a-inner {
+      padding: 0 18px 16px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+    .faq-a-inner strong { color: var(--text-primary); }
+    .faq-a-inner a { color: var(--blue); text-decoration: none; }
+
+    /* Role filter pills */
+    .faq-filter {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .faq-pill {
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all var(--tr);
+      font-family: var(--font-body);
+    }
+    .faq-pill:hover { border-color: var(--blue); color: var(--blue); }
+    .faq-pill.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+    /* Quick contact channels */
+    .quick-contact { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 32px; }
+    @media (max-width: 640px) { .quick-contact { grid-template-columns: 1fr; } }
+    .qc-card {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+      box-shadow: var(--glass-shadow);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      text-decoration: none;
+      transition: border-color var(--tr), transform var(--tr);
+    }
+    .qc-card:hover { border-color: var(--border-hi); transform: translateY(-1px); }
+    .qc-icon {
+      flex-shrink: 0;
+      width: 42px; height: 42px;
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .qc-icon.qc-whatsapp { background: rgba(37,211,102,0.14); color: #25D366; }
+    .qc-icon.qc-email { background: rgba(94,104,230,0.14); color: var(--blue); }
+    .qc-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+    .qc-title { font-size: 0.85rem; font-weight: 600; color: var(--text-primary); }
+    .qc-sub { font-size: 0.78rem; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* Screenshot upload */
+    .t-file-drop {
+      border: 1.5px dashed var(--input-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex; align-items: center; gap: 10px;
+      cursor: pointer;
+      transition: border-color var(--tr);
+      color: var(--text-muted);
+      font-size: 0.83rem;
+    }
+    .t-file-drop:hover { border-color: var(--blue); color: var(--blue); }
+    .t-file-drop input[type="file"] { display: none; }
+    .t-file-preview {
+      display: none;
+      align-items: center; gap: 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px 10px;
+      margin-top: 4px;
+    }
+    .t-file-preview.visible { display: flex; }
+    .t-file-preview img { width: 44px; height: 44px; object-fit: cover; border-radius: var(--radius-sm); }
+    .t-file-preview video { width: 44px; height: 44px; object-fit: cover; border-radius: var(--radius-sm); }
+    .t-file-preview-name { font-size: 0.78rem; color: var(--text-primary); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .t-file-remove { cursor: pointer; color: var(--text-muted); background: none; border: none; font-size: 0.78rem; }
+    .t-file-remove:hover { color: var(--amber); }
+
+    /* Ticket form */
+    .ticket-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+      box-shadow: var(--glass-shadow);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+    .ticket-card-head {
+      padding: 18px 22px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .ticket-card-head h3 {
+      font-family: var(--font-head);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .ticket-card-head p { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+    .ticket-form { padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .t-field { display: flex; flex-direction: column; gap: 5px; }
+    .t-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .t-input, .t-select, .t-textarea {
+      background: var(--input-bg);
+      border: 1.5px solid var(--input-border);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      font-size: 0.875rem;
+      color: var(--text-primary);
+      outline: none;
+      font-family: var(--font-body);
+      transition: border-color var(--tr);
+      width: 100%;
+    }
+    .t-input:focus, .t-select:focus, .t-textarea:focus { border-color: var(--blue); }
+    .t-input:disabled, .t-select:disabled { opacity: 0.6; background: var(--bg-subtle); }
+    .t-textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
+
+    .char-count { font-size: 0.72rem; color: var(--text-muted); text-align: right; }
+    .char-count.warn { color: var(--amber); }
+
+    .submit-btn {
+      padding: 13px 28px;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 0.925rem;
+      font-weight: 600;
+      font-family: var(--font-body);
+      cursor: pointer;
+      transition: all var(--tr);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 16px rgba(94,104,230,0.28);
+      align-self: flex-end;
+    }
+    .submit-btn:hover:not(:disabled) { background: #4A54D4; transform: translateY(-1px); }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .submit-btn.loading .btn-text { display: none; }
+    .submit-btn.loading .btn-spinner { display: block; }
+    .btn-spinner {
+      display: none;
+      width: 18px; height: 18px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Success state */
+    .submit-success {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 40px 24px;
+      gap: 12px;
+    }
+    .submit-success.visible { display: flex; }
+    .submit-success-icon {
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      background: rgba(46,204,138,0.12);
+      color: var(--success);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .submit-success h3 {
+      font-family: var(--font-head);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .submit-success p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      max-width: 380px;
+    }
+    .ticket-ref {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 20px;
+      font-family: monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: 0.08em;
+    }
+
+    /* My tickets section */
+    .my-tickets { margin-bottom: 32px; }
+    .ticket-row {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+      box-shadow: var(--glass-shadow);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 8px;
+      transition: border-color var(--tr);
+      cursor: pointer;
+    }
+    .ticket-row:hover { border-color: var(--border-hi); }
+    .ticket-row-icon {
+      width: 36px; height: 36px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      color: var(--text-muted);
+    }
+    .ticket-row-info { flex: 1; min-width: 0; }
+    .ticket-row-subject {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ticket-row-meta { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* Modal for ticket detail */
+    .ticket-detail-body { padding: 18px 22px; display: flex; flex-direction: column; gap: 14px; }
+    .ticket-detail-msg {
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      font-size: 0.875rem;
+      color: var(--text-body);
+      line-height: 1.7;
+    }
+    .ticket-reply-box {
+      background: rgba(46,204,230,0.06);
+      border: 1px solid rgba(94,104,230,0.2);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+    .ticket-reply-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+    .ticket-reply-text {
+      font-size: 0.875rem;
+      color: var(--text-body);
+      line-height: 1.7;
+    }
+
+    /* Info box */
+    .info-box {
+      display: flex;
+      gap: 10px;
+      padding: 12px 14px;
+      background: rgba(94,104,230,0.06);
+      border: 1px solid rgba(94,104,230,0.2);
+      border-radius: var(--radius-md);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .info-box svg { color: var(--blue); flex-shrink: 0; }
+
+    @media (max-width: 640px) {
+      .form-row { grid-template-columns: 1fr; }
+      .support-hero { flex-direction: column; padding: 24px; }
+      .ticket-form { padding: 16px; }
+      .submit-btn { align-self: stretch; justify-content: center; }
+    }
+
+    /* iOS Safari zooms the whole page when a tapped input/select/textarea has
+       a computed font-size under 16px. Force 16px on mobile to stop it. */
+    @media (max-width: 768px) {
+      .t-input, .t-select, .t-textarea { font-size: 16px; }
+    }
+
+    /* Browsers without backdrop-filter support fall back to a solid card. */
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .support-hero, .faq-item, .qc-card, .ticket-card, .ticket-row {
+        background: var(--bg-card);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <svg class="logo-shield" viewBox="0 0 32 32" fill="none">
+        <path d="M16 3L5 7.5V15C5 21.075 9.85 26.745 16 28.5C22.15 26.745 27 21.075 27 15V7.5L16 3Z" fill="currentColor" opacity="0.15"/>
+        <path d="M16 3L5 7.5V15C5 21.075 9.85 26.745 16 28.5C22.15 26.745 27 21.075 27 15V7.5L16 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M11.5 15.5L14.5 18.5L20.5 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="logo-text">Safe<span>Gate</span></span>
+    </div>
+    <nav class="sidebar-nav" id="sidebarNav">
+      <!-- Populated by JS -->
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <a class="sidebar-avatar" id="sidebarAvatar" href="settings.html" title="Go to Settings">?</a>
+        <div class="sidebar-user-info">
+          <span class="sidebar-user-name" id="sidebarUserName">Loading...</span>
+          <span class="sidebar-user-role" id="sidebarUserRole">—</span>
+        </div>
+      </div>
+      <button class="sidebar-logout" id="logoutBtn" title="Sign out">
+        <i data-lucide="log-out" width="16" height="16"></i>
+      </button>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="main-wrap">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menuToggle"><i data-lucide="menu" width="20" height="20"></i></button>
+        <div class="topbar-breadcrumb">
+          <span class="breadcrumb-page">Support</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="theme-toggle" id="themeToggle">
+          <i data-lucide="sun" width="16" height="16" id="themeIconSun" style="display:none"></i>
+          <i data-lucide="moon" width="16" height="16" id="themeIconMoon"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="page-content support-page">
+
+      <!-- Hero -->
+      <div class="support-hero">
+        <div class="support-hero-icon">
+          <i data-lucide="life-buoy" width="30" height="30"></i>
+        </div>
+        <div class="support-hero-text">
+          <h1>How can we help?</h1>
+          <p>Search our FAQ or submit a ticket and our team will get back to you within 24 hours.</p>
+          <div class="support-stats">
+            <div class="support-stat">
+              <i data-lucide="clock" width="13" height="13"></i>
+              <span>Response within 24 hours</span>
+            </div>
+            <div class="support-stat">
+              <i data-lucide="shield-check" width="13" height="13"></i>
+              <span>All transactions protected</span>
+            </div>
+            <div class="support-stat">
+              <i data-lucide="message-circle" width="13" height="13"></i>
+              <span>Live chat available</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick contact channels -->
+      <div class="quick-contact">
+        <a href="https://wa.me/2348084494096" target="_blank" class="qc-card">
+          <div class="qc-icon qc-whatsapp">
+            <i data-lucide="message-circle" width="20" height="20"></i>
+          </div>
+          <div class="qc-text">
+            <span class="qc-title">WhatsApp Support</span>
+            <span class="qc-sub">Fastest response · chat now</span>
+          </div>
+        </a>
+        <a href="mailto:safe.gate@outlook.com" class="qc-card">
+          <div class="qc-icon qc-email">
+            <i data-lucide="mail" width="20" height="20"></i>
+          </div>
+          <div class="qc-text">
+            <span class="qc-title">Email Support</span>
+            <span class="qc-sub">safe.gate@outlook.com</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- My tickets (only shown when logged in + have tickets) -->
+      <div class="my-tickets" id="myTicketsSection" style="display:none">
+        <p class="sec-head">My Tickets</p>
+        <p class="sec-sub">Track the status of your previous support requests</p>
+        <div id="myTicketsList"></div>
+      </div>
+
+      <!-- FAQ -->
+      <div style="margin-bottom:32px">
+        <p class="sec-head">Frequently Asked Questions</p>
+        <p class="sec-sub">Find quick answers before submitting a ticket</p>
+
+        <div class="faq-filter">
+          <button class="faq-pill active" data-cat="all">All</button>
+          <button class="faq-pill" data-cat="buyer">Buyers</button>
+          <button class="faq-pill" data-cat="seller">Sellers</button>
+          <button class="faq-pill" data-cat="payment">Payments</button>
+          <button class="faq-pill" data-cat="dispute">Disputes</button>
+        </div>
+
+        <div class="faq-list" id="faqList"></div>
+      </div>
+
+      <!-- Submit Ticket -->
+      <p class="sec-head">Submit a Support Ticket</p>
+      <p class="sec-sub">Can't find your answer? We'll get back to you within 24 hours.</p>
+
+      <div class="ticket-card">
+        <div class="ticket-card-head">
+          <h3>New Support Request</h3>
+          <p id="formHint">Fill in the form below and describe your issue in detail.</p>
+        </div>
+
+        <!-- Form -->
+        <div class="ticket-form" id="ticketForm">
+          <div class="form-row">
+            <div class="t-field">
+              <label class="t-label">Full Name</label>
+              <input type="text" class="t-input" id="ticketName" placeholder="Your full name"/>
+            </div>
+            <div class="t-field">
+              <label class="t-label">Email Address</label>
+              <input type="email" class="t-input" id="ticketEmail" placeholder="your@email.com"/>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="t-field">
+              <label class="t-label">Category</label>
+              <select class="t-select" id="ticketCategory">
+                <option value="">Select category...</option>
+                <option value="payment_issue">Payment Issue</option>
+                <option value="transaction_problem">Transaction Problem</option>
+                <option value="account_issue">Account Issue</option>
+                <option value="verification_issue">Verification Issue</option>
+                <option value="dispute_help">Dispute Help</option>
+                <option value="bank_account">Bank Account</option>
+                <option value="technical_bug">Technical Bug</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="t-field">
+              <label class="t-label">Subject</label>
+              <input type="text" class="t-input" id="ticketSubject" placeholder="Brief summary of your issue" maxlength="200"/>
+            </div>
+          </div>
+
+          <div class="t-field">
+            <label class="t-label">Message</label>
+            <textarea class="t-textarea" id="ticketMessage" placeholder="Describe your issue in detail. Include any transaction IDs, error messages, or screenshots that might help." maxlength="2000"></textarea>
+            <span class="char-count" id="charCount">0 / 2000</span>
+          </div>
+
+          <div class="t-field">
+            <label class="t-label">Attach a screenshot or video (optional)</label>
+            <label class="t-file-drop" id="fileDropLabel">
+              <i data-lucide="image-plus" width="16" height="16"></i>
+              <span id="fileDropText">Click to upload a screenshot or video (max 15MB)</span>
+              <input type="file" id="ticketFile" accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/webm,video/quicktime"/>
+            </label>
+            <div class="t-file-preview" id="filePreview">
+              <img id="filePreviewImg" src="" alt="Preview"/>
+              <video id="filePreviewVideo" muted style="display:none"></video>
+              <span class="t-file-preview-name" id="filePreviewName"></span>
+              <button type="button" class="t-file-remove" id="fileRemoveBtn">Remove</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <i data-lucide="info" width="14" height="14"></i>
+            <span>Include your transaction ID (e.g. TXN-XXXXXXXX) if your issue is related to a specific transaction. This helps us resolve it faster.</span>
+          </div>
+
+          <button class="submit-btn" id="submitTicketBtn">
+            <span class="btn-text"><i data-lucide="send" width="14" height="14"></i> Submit Ticket</span>
+            <div class="btn-spinner"></div>
+          </button>
+        </div>
+
+        <!-- Success state -->
+        <div class="submit-success" id="submitSuccess">
+          <div class="submit-success-icon">
+            <i data-lucide="check-circle" width="28" height="28"></i>
+          </div>
+          <h3>Ticket submitted!</h3>
+          <p>We've received your request and sent a confirmation to your email. Our team will reply within 24 hours.</p>
+          <div class="ticket-ref" id="ticketRefDisplay">TKT-XXXXXXXX</div>
+          <button class="submit-btn" onclick="resetForm()" style="margin-top:8px">
+            <span class="btn-text"><i data-lucide="plus" width="14" height="14"></i> Submit Another</span>
+            <div class="btn-spinner"></div>
+          </button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Ticket Detail Modal -->
+  <div class="modal-backdrop" id="ticketDetailBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="detailSubject">—</h3>
+          <span class="modal-id" id="detailRef">—</span>
+        </div>
+        <button class="modal-close" id="detailClose"><i data-lucide="x" width="18" height="18"></i></button>
+      </div>
+      <div class="ticket-detail-body" id="ticketDetailBody">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" aria-live="polite">
+    <i data-lucide="check-circle" width="15" height="15"></i>
+    <span id="toastMsg">Done!</span>
+  </div>
+
+  <script>
+    // ── SUPABASE CLIENT ──────────────────────────────────────
+// IMPORTANT: Use the SAME values you put in auth.js
+const supabaseClient = window.supabase.createClient(
+  'https://wrhwppgboydcsljnkwtm.supabase.co', 
+  'sb_publishable_bskOb6jJOZqsFEmlXkhwiw_8QVyUmhb'
+)
+
+
+    let currentUser = null
+    let currentProfile = null
+
+    // ── FAQ DATA ──────────────────────────────────────
+    const FAQS = [
+      {
+        cat: 'buyer',
+        q: 'How does SafeGate protect my payment?',
+        a: 'When you pay through SafeGate, your money is held in a secure escrow account — not sent to the seller. The seller only receives payment after you confirm you received your item in good condition. If something goes wrong, you can raise a dispute and we\'ll investigate.'
+      },
+      {
+        cat: 'buyer',
+        q: 'What do I do if my item doesn\'t arrive?',
+        a: 'If your item doesn\'t arrive, click <strong>Report Issue</strong> on your dashboard within 24 hours of the expected delivery and describe the problem. Then open a Support ticket referencing your transaction ID to attach any evidence (screenshots, photos). Our admin team will review and decide within 24 hours. If the seller can\'t prove delivery, you\'ll be refunded.'
+      },
+      {
+        cat: 'buyer',
+        q: 'How long do I have to confirm delivery?',
+        a: 'You get a <strong>7-day inspection window</strong>, counted from the moment the seller marks your item as shipped. Use it to receive the item, check it properly, and then either confirm delivery or report an issue. The exact deadline is shown on your dashboard and we email you a reminder before it closes. If the window expires with no response from you, the transaction completes automatically and the seller\'s payout is queued — so if your item hasn\'t arrived, <strong>report the issue before the deadline</strong> rather than waiting.'
+      },
+      {
+        cat: 'buyer',
+        q: 'What payment methods are accepted?',
+        a: 'SafeGate accepts all major Nigerian debit/credit cards and bank transfers via Paystack. This includes cards from GTB, Access, UBA, Zenith, Kuda, OPay, Moniepoint, and all other Nigerian banks. USSD payments are also supported.'
+      },
+      {
+        cat: 'seller',
+        q: 'When do I receive my payment?',
+        a: 'After the buyer confirms delivery, our admin reviews and manually releases funds to your registered bank account within 24 hours. You\'ll receive an email notification when the transfer is initiated. Bank transfers typically arrive the same day.'
+      },
+      {
+        cat: 'seller',
+        q: 'Do I need to be verified to create transactions?',
+        a: 'Yes. All sellers must complete identity verification (NIN submission) before creating transactions. This protects buyers and builds trust. Go to <strong>Settings → Identity Verification</strong> to submit your NIN. Admin reviews within 24 hours.'
+      },
+      {
+        cat: 'seller',
+        q: 'What if the buyer never confirms delivery?',
+        a: 'You\'re not stuck. Once you mark an item as shipped, the buyer gets a <strong>7-day inspection window</strong> to confirm delivery or report a problem. If they do neither, SafeGate completes the transaction automatically on day 7 and queues your payout for release — no chasing required. You can see the exact auto-complete date on the transaction in your dashboard. The only thing that stops the clock is the buyer raising a genuine dispute, which then goes to admin review.'
+      },
+      {
+        cat: 'seller',
+        q: 'What happens if the buyer raises a false dispute?',
+        a: 'We take this seriously. When a dispute is raised, admin reviews evidence from both sides — your shipping proof, tracking info, and the buyer\'s complaint. If the evidence shows you delivered as promised, funds are released to you. False disputes against sellers can result in buyer account suspension.'
+      },
+      {
+        cat: 'seller',
+        q: 'How do I upload proof of shipping?',
+        a: 'Go to your <strong>Seller Dashboard</strong>, find the paid transaction, and click the truck icon or "Mark as Shipped." Enter your tracking number or dispatch info. This is required before the buyer can confirm delivery.'
+      },
+      {
+        cat: 'payment',
+        q: 'I paid but the transaction still shows pending. What happened?',
+        a: 'This is usually a webhook delay. Wait 2-3 minutes and refresh the page. If it still shows pending after 10 minutes, check your bank account to confirm the debit went through. If you were charged but status didn\'t update, contact support with your transaction ID and payment receipt.'
+      },
+      {
+        cat: 'payment',
+        q: 'What is the escrow fee?',
+        a: 'SafeGate charges a <strong>1.5% escrow fee</strong> (₦200 minimum), added to the product price. For example, if a product costs ₦10,000, the buyer pays ₦10,150. For smaller items where 1.5% comes to less than ₦200, the ₦200 minimum applies instead. The seller receives the full product price. This fee is clearly shown before payment.'
+      },
+      {
+        cat: 'payment',
+        q: 'Can I get a refund?',
+        a: 'Refunds are issued when: (1) A dispute is resolved in the buyer\'s favor, (2) The seller fails to ship, or (3) The item received is significantly different from what was described. Refunds take 5-10 business days to appear in your account. Escrow fees are non-refundable once a transaction is paid.'
+      },
+      {
+        cat: 'dispute',
+        q: 'How does the dispute process work?',
+        a: 'If you have an issue: (1) Click <strong>Report Issue</strong> on your dashboard and describe the problem, (2) Open a Support ticket referencing your transaction ID to attach evidence (photos, screenshots), (3) The seller is notified and can respond, (4) Admin reviews everything within 24 hours, (5) A decision is made — either refund to buyer or release to seller. Both parties are notified by email.'
+      },
+      {
+        cat: 'dispute',
+        q: 'What evidence should I submit for a dispute?',
+        a: 'Send it via a Support ticket referencing your transaction ID. <strong>Buyers:</strong> Photos of wrong/damaged item, screenshots of original product description, delivery tracking showing non-arrival. <strong>Sellers:</strong> Dispatch receipt, tracking number with delivery confirmation, photos of packaged item, WhatsApp/chat proof of product description.'
+      },
+      {
+        cat: 'dispute',
+        q: 'How long does dispute resolution take?',
+        a: 'Admin aims to resolve all disputes within <strong>24 hours</strong> of submission. Complex cases may take up to 48 hours. Both parties receive email notification of the outcome with a full explanation.'
+      },
+    ]
+
+    // ── INIT ─────────────────────────────────────────
+    document.addEventListener('DOMContentLoaded', async () => {
+      lucide.createIcons()
+      initTheme()
+      await initAuth()
+      renderFAQ('all')
+      initFAQFilter()
+      initForm()
+      initListeners()
+    })
+
+    // ── THEME ─────────────────────────────────────────
+    function initTheme() {
+      const t = localStorage.getItem('sg-theme') || 'dark'
+      document.documentElement.setAttribute('data-theme', t)
+      document.getElementById('themeIconSun').style.display  = t === 'dark' ? 'none' : 'block'
+      document.getElementById('themeIconMoon').style.display = t === 'dark' ? 'block' : 'none'
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'
+        document.documentElement.setAttribute('data-theme', next)
+        document.getElementById('themeIconSun').style.display  = next === 'dark' ? 'none' : 'block'
+        document.getElementById('themeIconMoon').style.display = next === 'dark' ? 'block' : 'none'
+        localStorage.setItem('sg-theme', next)
+      })
+    }
+
+    // ── AUTH ──────────────────────────────────────────
+    async function initAuth() {
+      const { data: { session } } = await supabaseClient.auth.getSession()
+      if (session) {
+        const { data: profile } = await supabaseClient
+          .from('users').select('*').eq('auth_id', session.user.id).single()
+        if (profile) {
+          currentProfile = profile
+          currentUser = session.user
+
+          // Pre-fill form
+          document.getElementById('ticketName').value = profile.name || ''
+          document.getElementById('ticketName').disabled = true
+          document.getElementById('ticketEmail').value = profile.email || ''
+          document.getElementById('ticketEmail').disabled = true
+          document.getElementById('formHint').textContent = 'Logged in as ' + profile.name + '. Fill in the form below.'
+
+          // Build sidebar
+          buildSidebar(profile)
+          await loadMyTickets(profile.id)
+        }
+      } else {
+        // Guest — show minimal sidebar
+        buildGuestSidebar()
+      }
+    }
+
+    function buildSidebar(profile) {
+      const role = profile.role
+      const nav = document.getElementById('sidebarNav')
+      const initials = profile.name.split(' ').map(w => w[0]).slice(0,2).join('').toUpperCase()
+      const sbAvatar = document.getElementById('sidebarAvatar')
+      if (profile.avatar_url) {
+        sbAvatar.innerHTML = `<img src="${profile.avatar_url}" alt="avatar" class="avatar-img">`
+        sbAvatar.classList.add('has-photo')
+      } else {
+        sbAvatar.textContent = initials
+      }
+      document.getElementById('sidebarUserName').textContent = profile.name.split(' ')[0]
+      document.getElementById('sidebarUserRole').textContent = role.charAt(0).toUpperCase() + role.slice(1)
+
+      const dashLink = role === 'seller' ? 'dashboard-seller.html' : role === 'admin' ? 'admin.html' : 'dashboard-buyer.html'
+      nav.innerHTML = `
+        <div class="nav-section-label">Main</div>
+        <a href="${dashLink}" class="nav-item"><span class="nav-icon"><i data-lucide="layout-dashboard" width="18" height="18"></i></span><span class="nav-label">Dashboard</span></a>
+        ${role === 'seller' ? `
+        <a href="dashboard-seller-new.html" class="nav-item"><span class="nav-icon"><i data-lucide="plus-circle" width="18" height="18"></i></span><span class="nav-label">New Transaction</span></a>
+        <a href="seller-transactions.html" class="nav-item"><span class="nav-icon"><i data-lucide="receipt" width="18" height="18"></i></span><span class="nav-label">Transactions</span></a>
+        <a href="seller-earnings.html" class="nav-item"><span class="nav-icon"><i data-lucide="wallet" width="18" height="18"></i></span><span class="nav-label">Earnings</span></a>
+        <a href="store-manage.html" class="nav-item"><span class="nav-icon"><i data-lucide="store" width="18" height="18"></i></span><span class="nav-label">Online Store</span><span class="nav-badge nav-badge-new">New</span></a>
+        ` : ''}
+        <div class="nav-section-label" style="margin-top:16px">Account</div>
+        <a href="settings.html" class="nav-item"><span class="nav-icon"><i data-lucide="settings" width="18" height="18"></i></span><span class="nav-label">Settings</span></a>
+        <a href="support.html" class="nav-item active"><span class="nav-icon"><i data-lucide="life-buoy" width="18" height="18"></i></span><span class="nav-label">Support</span><span class="nav-active-bar"></span></a>
+      `
+      lucide.createIcons()
+    }
+
+    function buildGuestSidebar() {
+      document.getElementById('sidebarUserName').textContent = 'Guest'
+      document.getElementById('sidebarUserRole').textContent = 'Not logged in'
+      document.getElementById('logoutBtn').style.display = 'none'
+      document.getElementById('sidebarNav').innerHTML = `
+        <a href="index.html" class="nav-item"><span class="nav-icon"><i data-lucide="home" width="18" height="18"></i></span><span class="nav-label">Home</span></a>
+        <a href="auth.html" class="nav-item"><span class="nav-icon"><i data-lucide="log-in" width="18" height="18"></i></span><span class="nav-label">Log In</span></a>
+        <a href="support.html" class="nav-item active"><span class="nav-icon"><i data-lucide="life-buoy" width="18" height="18"></i></span><span class="nav-label">Support</span><span class="nav-active-bar"></span></a>
+      `
+      lucide.createIcons()
+    }
+
+    // ── LOAD MY TICKETS ───────────────────────────────
+    async function loadMyTickets(userId) {
+      const { data: tickets } = await supabaseClient
+        .from('support_tickets')
+        .select('*')
+        .eq('user_id', userId)
+        .order('created_at', { ascending: false })
+        .limit(10)
+
+      if (!tickets || tickets.length === 0) return
+
+      document.getElementById('myTicketsSection').style.display = 'block'
+      const list = document.getElementById('myTicketsList')
+
+      const catLabels = {
+        payment_issue: 'Payment Issue', transaction_problem: 'Transaction Problem',
+        account_issue: 'Account Issue', verification_issue: 'Verification Issue',
+        dispute_help: 'Dispute Help', bank_account: 'Bank Account',
+        technical_bug: 'Technical Bug', other: 'Other'
+      }
+
+      list.innerHTML = tickets.map(t => `
+        <div class="ticket-row" onclick="openTicketDetail('${t.id}')">
+          <div class="ticket-row-icon">
+            <i data-lucide="${t.status === 'resolved' ? 'check-circle' : t.admin_reply ? 'message-square' : 'clock'}" width="16" height="16"
+               style="color:${t.status === 'resolved' ? 'var(--success)' : t.admin_reply ? 'var(--blue)' : 'var(--text-muted)'}"></i>
+          </div>
+          <div class="ticket-row-info">
+            <div class="ticket-row-subject">${escHtml(t.subject)}</div>
+            <div class="ticket-row-meta">${catLabels[t.category] || t.category} · ${formatDate(t.created_at)}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="badge badge-${t.status === 'resolved' ? 'completed' : t.status === 'open' ? 'pending' : 'paid'}">
+              <span class="badge-dot"></span>
+              ${t.status.replace('_', ' ')}
+            </span>
+          </div>
+        </div>
+      `).join('')
+
+      lucide.createIcons()
+    }
+
+    let allTickets = []
+    async function openTicketDetail(id) {
+      // Fetch ticket
+      const { data: t } = await supabaseClient
+        .from('support_tickets').select('*').eq('id', id).single()
+      if (!t) return
+
+      document.getElementById('detailSubject').textContent = t.subject
+      document.getElementById('detailRef').textContent = 'TKT-' + t.id.slice(0,8).toUpperCase()
+
+      const catLabels = {
+        payment_issue: 'Payment Issue', transaction_problem: 'Transaction Problem',
+        account_issue: 'Account Issue', verification_issue: 'Verification Issue',
+        dispute_help: 'Dispute Help', bank_account: 'Bank Account',
+        technical_bug: 'Technical Bug', other: 'Other'
+      }
+
+      document.getElementById('ticketDetailBody').innerHTML = `
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <span class="badge badge-${t.status === 'resolved' ? 'completed' : 'pending'}"><span class="badge-dot"></span>${t.status.replace('_',' ')}</span>
+          <span style="font-size:0.78rem;color:var(--text-muted)">${catLabels[t.category]}</span>
+          <span style="font-size:0.78rem;color:var(--text-muted)">${formatDate(t.created_at)}</span>
+        </div>
+        <div>
+          <div style="font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:8px">Your Message</div>
+          <div class="ticket-detail-msg">${escHtml(t.message)}</div>
+        </div>
+        ${t.attachment_url ? `
+        <div>
+          <div style="font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:8px">Attachment</div>
+          ${/\.(mp4|webm|mov|quicktime)$/i.test(t.attachment_url)
+            ? `<video src="${t.attachment_url}" controls style="max-width:100%;border-radius:var(--radius-md);border:1px solid var(--border)"></video>`
+            : `<a href="${t.attachment_url}" target="_blank"><img src="${t.attachment_url}" alt="Attachment" style="max-width:100%;border-radius:var(--radius-md);border:1px solid var(--border)"/></a>`}
+        </div>` : ''}
+        ${t.admin_reply ? `
+        <div class="ticket-reply-box">
+          <div class="ticket-reply-label">SafeGate Support Reply</div>
+          <div class="ticket-reply-text">${escHtml(t.admin_reply)}</div>
+          ${t.replied_at ? `<div style="font-size:0.72rem;color:var(--text-muted);margin-top:8px">${formatDate(t.replied_at)}</div>` : ''}
+        </div>` : `
+        <div class="info-box">
+          <i data-lucide="clock" width="14" height="14"></i>
+          <span>Your ticket is open and will be reviewed within 24 hours. You'll receive an email when we reply.</span>
+        </div>`}
+      `
+
+      document.getElementById('ticketDetailBackdrop').setAttribute('aria-hidden','false')
+      document.getElementById('ticketDetailBackdrop').classList.add('visible')
+      document.body.style.overflow = 'hidden'
+      lucide.createIcons()
+    }
+
+    // ── FAQ ───────────────────────────────────────────
+    function renderFAQ(cat) {
+      const list = document.getElementById('faqList')
+      const items = cat === 'all' ? FAQS : FAQS.filter(f => f.cat === cat)
+
+      list.innerHTML = items.map((faq, i) => `
+        <div class="faq-item" data-idx="${i}">
+          <div class="faq-q" onclick="toggleFAQ(this.parentElement)">
+            <span class="faq-q-text">${faq.q}</span>
+            <i data-lucide="chevron-down" width="16" height="16" class="faq-chevron"></i>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-inner">${faq.a}</div>
+          </div>
+        </div>
+      `).join('')
+
+      lucide.createIcons()
+    }
+
+    function toggleFAQ(item) {
+      const isOpen = item.classList.contains('open')
+      // Close all
+      document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'))
+      // Open clicked (if wasn't open)
+      if (!isOpen) item.classList.add('open')
+    }
+
+    function initFAQFilter() {
+      document.querySelectorAll('.faq-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          document.querySelectorAll('.faq-pill').forEach(p => p.classList.remove('active'))
+          pill.classList.add('active')
+          renderFAQ(pill.dataset.cat)
+        })
+      })
+    }
+
+    // ── FORM ──────────────────────────────────────────
+    let selectedTicketFile = null
+
+    function initForm() {
+      const msg = document.getElementById('ticketMessage')
+      const count = document.getElementById('charCount')
+      msg.addEventListener('input', () => {
+        const len = msg.value.length
+        count.textContent = `${len} / 2000`
+        count.classList.toggle('warn', len > 1800)
+      })
+
+      const fileInput = document.getElementById('ticketFile')
+      fileInput.addEventListener('change', () => {
+        const file = fileInput.files[0]
+        if (!file) return
+
+        const isImage = file.type.startsWith('image/')
+        const isVideo = file.type.startsWith('video/')
+        if (!isImage && !isVideo) {
+          showToast('Only image or video files are allowed', true)
+          fileInput.value = ''
+          return
+        }
+        if (file.size > 15 * 1024 * 1024) {
+          showToast('File must be under 15MB', true)
+          fileInput.value = ''
+          return
+        }
+
+        selectedTicketFile = file
+        const previewImg = document.getElementById('filePreviewImg')
+        const previewVideo = document.getElementById('filePreviewVideo')
+        const objectUrl = URL.createObjectURL(file)
+
+        if (isVideo) {
+          previewVideo.src = objectUrl
+          previewVideo.style.display = 'block'
+          previewImg.style.display = 'none'
+        } else {
+          previewImg.src = objectUrl
+          previewImg.style.display = 'block'
+          previewVideo.style.display = 'none'
+        }
+
+        document.getElementById('filePreviewName').textContent = file.name
+        document.getElementById('filePreview').classList.add('visible')
+        document.getElementById('fileDropLabel').style.display = 'none'
+      })
+
+      document.getElementById('fileRemoveBtn').addEventListener('click', () => {
+        selectedTicketFile = null
+        fileInput.value = ''
+        document.getElementById('filePreview').classList.remove('visible')
+        document.getElementById('fileDropLabel').style.display = 'flex'
+      })
+    }
+
+    async function submitTicket() {
+      const name     = document.getElementById('ticketName').value.trim()
+      const email    = document.getElementById('ticketEmail').value.trim()
+      const category = document.getElementById('ticketCategory').value
+      const subject  = document.getElementById('ticketSubject').value.trim()
+      const message  = document.getElementById('ticketMessage').value.trim()
+
+      if (!name)     return showToast('Name is required', true)
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showToast('Valid email required', true)
+      if (!category) return showToast('Select a category', true)
+      if (!subject || subject.length < 5) return showToast('Subject must be at least 5 characters', true)
+      if (!message || message.length < 20) return showToast('Please describe your issue in more detail', true)
+
+      const btn = document.getElementById('submitTicketBtn')
+      btn.classList.add('loading'); btn.disabled = true
+
+      // Upload screenshot if one was attached
+      let attachmentUrl = null
+      if (selectedTicketFile) {
+        const ext = selectedTicketFile.name.split('.').pop().toLowerCase()
+        const ownerFolder = currentProfile?.id || 'guest'
+        const filePath = `${ownerFolder}/${Date.now()}.${ext}`
+
+        const { error: upErr } = await supabaseClient.storage
+          .from('support-attachments')
+          .upload(filePath, selectedTicketFile, { cacheControl: '3600', upsert: false })
+
+        if (upErr) {
+          btn.classList.remove('loading'); btn.disabled = false
+          console.error(upErr)
+          return showToast('Failed to upload screenshot. Try again.', true)
+        }
+
+        const { data: { publicUrl } } = supabaseClient.storage
+          .from('support-attachments')
+          .getPublicUrl(filePath)
+        attachmentUrl = publicUrl
+      }
+
+      const ticketData = {
+        name, email, category, subject, message,
+        user_id:  currentProfile?.id || null,
+        role:     currentProfile?.role || 'guest',
+        status:   'open',
+        attachment_url: attachmentUrl,
+      }
+
+      const { data: ticket, error } = await supabaseClient
+        .from('support_tickets')
+        .insert(ticketData)
+        .select()
+        .single()
+
+      if (error) {
+        btn.classList.remove('loading'); btn.disabled = false
+        console.error(error)
+        return showToast('Failed to submit. Try again.', true)
+      }
+
+      // Send confirmation email
+      try {
+        const { data: { session } } = await supabaseClient.auth.getSession()
+        const token = session?.access_token || (await supabaseClient.auth.getSession()).data.session?.access_token
+        await fetch('https://wrhwppgboydcsljnkwtm.supabase.co/functions/v1/send-email', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token || ''}` },
+          body: JSON.stringify({
+            type: 'ticket_submitted',
+            data: { user_email: email, user_name: name, category, subject, ticket_id: ticket.id }
+          })
+        })
+      } catch(e) { console.warn('Email failed:', e) }
+
+      btn.classList.remove('loading'); btn.disabled = false
+
+      // Show success
+      document.getElementById('ticketForm').style.display = 'none'
+      document.getElementById('ticketRefDisplay').textContent = 'TKT-' + ticket.id.slice(0,8).toUpperCase()
+      document.getElementById('submitSuccess').classList.add('visible')
+
+      // Refresh my tickets
+      if (currentProfile) await loadMyTickets(currentProfile.id)
+    }
+
+    function resetForm() {
+      document.getElementById('ticketSubject').value = ''
+      document.getElementById('ticketCategory').value = ''
+      document.getElementById('ticketMessage').value = ''
+      document.getElementById('charCount').textContent = '0 / 2000'
+      document.getElementById('submitSuccess').classList.remove('visible')
+      document.getElementById('ticketForm').style.display = 'flex'
+      selectedTicketFile = null
+      document.getElementById('ticketFile').value = ''
+      document.getElementById('filePreview').classList.remove('visible')
+      document.getElementById('fileDropLabel').style.display = 'flex'
+    }
+
+    // ── LISTENERS ─────────────────────────────────────
+    function initListeners() {
+      document.getElementById('menuToggle')?.addEventListener('click', () => {
+        document.getElementById('sidebar').classList.add('open')
+        document.getElementById('sidebarOverlay').classList.add('visible')
+        document.body.style.overflow = 'hidden'
+      })
+      document.getElementById('sidebarOverlay')?.addEventListener('click', () => {
+        document.getElementById('sidebar').classList.remove('open')
+        document.getElementById('sidebarOverlay').classList.remove('visible')
+        document.body.style.overflow = ''
+      })
+      document.getElementById('logoutBtn')?.addEventListener('click', async () => {
+        await supabaseClient.auth.signOut()
+        window.location.href = 'auth.html'
+      })
+      document.getElementById('submitTicketBtn').addEventListener('click', submitTicket)
+      document.getElementById('detailClose').addEventListener('click', closeTicketDetail)
+      document.getElementById('ticketDetailBackdrop').addEventListener('click', e => {
+        if (e.target === document.getElementById('ticketDetailBackdrop')) closeTicketDetail()
+      })
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeTicketDetail()
+      })
+    }
+
+    function closeTicketDetail() {
+      document.getElementById('ticketDetailBackdrop').setAttribute('aria-hidden','true')
+      document.getElementById('ticketDetailBackdrop').classList.remove('visible')
+      document.body.style.overflow = ''
+    }
+
+    // ── UTILS ─────────────────────────────────────────
+    function formatDate(s) {
+      if (!s) return '—'
+      return new Date(s).toLocaleDateString('en-NG', { day:'numeric', month:'short', year:'numeric' })
+    }
+    function escHtml(s) {
+      return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')
+    }
+    function showToast(msg, isError) {
+      const t = document.getElementById('toast')
+      document.getElementById('toastMsg').textContent = msg
+      t.classList.toggle('error', !!isError)
+      t.classList.add('show')
+      setTimeout(() => t.classList.remove('show'), 3500)
+    }
+
+    window.openTicketDetail = openTicketDetail
+    window.toggleFAQ = toggleFAQ
+    window.resetForm = resetForm
+  </script>
+
+  <!-- Tawk.to Live Chat -->
+  <script type="text/javascript">
+    var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+    (function(){
+      var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+      s1.async=true;
+      s1.src='https://embed.tawk.to/69f7ef6b986f9c1c33e8510e/1jno7uflh';
+      s1.charset='UTF-8';
+      s1.setAttribute('crossorigin','*');
+      s0.parentNode.insertBefore(s1,s0);
+    })();
+  </script>
+
+<script src="assets/js/sg-signed-url.js?v=1"></script>
+</body>
+</html>

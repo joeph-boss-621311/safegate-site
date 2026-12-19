@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <!-- Favicon / Home Screen Icons -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SafeGate — Secure Payment</title>
+  <meta name="description" content="Pay securely via SafeGate escrow. Your money is protected until you confirm delivery."/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="https://js.paystack.co/v2/inline.js"></script>
+  <link rel="stylesheet" href="assets/css/pay.css"/>
+  <link rel="stylesheet" href="assets/css/trust-tower.css"/>
+<style id="buyer-email-css">
+.buyer-email-field{margin:0 0 14px}
+.buyer-email-field label{display:block;font-size:.78rem;font-weight:600;margin:0 0 6px 2px;opacity:.85}
+.buyer-email-field input{width:100%;box-sizing:border-box;padding:14px 16px;border-radius:14px;border:1.5px solid rgba(139,134,255,.35);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:1rem;outline:none}
+.buyer-email-field input:focus{border-color:#5E68E6;box-shadow:0 0 0 3px rgba(94,104,230,.25)}
+.buyer-email-hint{font-size:.74rem;opacity:.65;margin:6px 2px 0}
+.buyer-email-err{font-size:.78rem;color:#ff7b72;margin:6px 2px 0}
+</style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       MINIMAL HEADER
+  ═══════════════════════════════════════════ -->
+  <header class="pay-header">
+    <a href="index.html" class="header-logo">
+      <svg class="logo-shield" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M16 3L5 7.5V15C5 21.075 9.85 26.745 16 28.5C22.15 26.745 27 21.075 27 15V7.5L16 3Z" fill="currentColor" opacity="0.15"/>
+        <path d="M16 3L5 7.5V15C5 21.075 9.85 26.745 16 28.5C22.15 26.745 27 21.075 27 15V7.5L16 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M11.5 15.5L14.5 18.5L20.5 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="logo-text">Safe<span>Gate</span></span>
+    </a>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+      <i data-lucide="sun" width="16" height="16" id="themeIconSun" style="display:none"></i>
+      <i data-lucide="moon" width="16" height="16" id="themeIconMoon"></i>
+    </button>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN CONTAINER
+  ═══════════════════════════════════════════ -->
+  <main class="pay-main">
+
+    <!-- ── LOADING STATE ── -->
+    <div class="state-card loading-card" id="loadingState">
+      <div class="state-spinner"></div>
+      <p>Loading transaction...</p>
+    </div>
+
+    <!-- ── ERROR STATE ── -->
+    <div class="state-card error-card" id="errorState" style="display:none">
+      <div class="state-icon error">
+        <i data-lucide="link-2-off" width="36" height="36"></i>
+      </div>
+      <h2 id="errorTitle">Invalid or Expired Link</h2>
+      <p id="errorMessage">This payment link doesn't exist or has expired. Please contact the seller for a new link.</p>
+      <a href="index.html" class="btn-primary state-btn">
+        <i data-lucide="home" width="15" height="15"></i>
+        Go to Home
+      </a>
+    </div>
+
+    <!-- ── ALREADY PAID STATE ── -->
+    <div class="state-card success-card" id="paidState" style="display:none">
+      <div class="state-icon success">
+        <svg viewBox="0 0 52 52" class="check-svg-lg">
+          <circle class="check-circle" cx="26" cy="26" r="24" fill="none"/>
+          <path class="check-path" fill="none" d="M14 27l7 7 16-16"/>
+        </svg>
+      </div>
+      <h2 id="paidTitle">Payment Received</h2>
+      <p id="paidMessage">Your payment is safely held in escrow. The seller will ship your item shortly.</p>
+
+      <div class="paid-meta">
+        <div class="paid-meta-row">
+          <span>Product</span>
+          <strong id="paidProduct">—</strong>
+        </div>
+        <div class="paid-meta-row">
+          <span>Amount paid</span>
+          <strong id="paidAmount">—</strong>
+        </div>
+        <div class="paid-meta-row">
+          <span>Reference</span>
+          <strong id="paidRef" class="mono">—</strong>
+        </div>
+      </div>
+
+      <!-- Post-payment account nudge -->
+      <div class="account-nudge" id="postPayNudge">
+        <div class="nudge-icon">
+          <i data-lucide="layout-dashboard" width="18" height="18"></i>
+        </div>
+        <div class="nudge-body">
+          <strong>Track your order on your dashboard</strong>
+          <p>Create a free SafeGate account using <span class="nudge-email" id="nudgeBuyerEmail">your email</span> to confirm delivery and release funds when your item arrives.</p>
+        </div>
+        <a href="auth.html?role=buyer" class="nudge-btn">
+          Create Account <i data-lucide="arrow-right" width="13" height="13"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- ── COMPLETED STATE ── -->
+    <div class="state-card success-card" id="completedState" style="display:none">
+      <div class="state-icon success">
+        <svg viewBox="0 0 52 52" class="check-svg-lg">
+          <circle class="check-circle" cx="26" cy="26" r="24" fill="none"/>
+          <path class="check-path" fill="none" d="M14 27l7 7 16-16"/>
+        </svg>
+      </div>
+      <h2>Transaction Complete</h2>
+      <p>This transaction has been completed. Funds have been released to the seller.</p>
+      <a href="index.html" class="btn-secondary state-btn">Back to Home</a>
+    </div>
+
+    <!-- ── FROZEN/DISPUTE STATE ── -->
+    <div class="state-card warn-card" id="frozenState" style="display:none">
+      <div class="state-icon warn">
+        <i data-lucide="alert-triangle" width="36" height="36"></i>
+      </div>
+      <h2 id="frozenTitle">Transaction On Hold</h2>
+      <p id="frozenMessage">This transaction is currently under review by SafeGate. We'll resolve this within 24 hours.</p>
+      <a href="index.html" class="btn-secondary state-btn">Back to Home</a>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         MAIN PAY VIEW (status = pending)
+    ═══════════════════════════════════════════ -->
+    <div class="pay-view" id="payView" style="display:none">
+
+      <!-- Status pill -->
+      <div class="status-pill" id="statusPill">
+        <span class="pill-dot"></span>
+        Awaiting Payment
+      </div>
+
+      <!-- Main payment card -->
+      <div class="pay-card">
+
+        <!-- Seller info -->
+        <div class="seller-block">
+          <div class="seller-avatar" id="sellerAvatar">--</div>
+          <div class="seller-info">
+            <span class="seller-label">Paying</span>
+            <div class="seller-name-row">
+              <span class="seller-name" id="sellerName">—</span>
+              <span class="verified-badge" id="verifiedBadge" style="display:none" title="Verified seller">
+                <i data-lucide="badge-check" width="14" height="14"></i>
+              </span>
+              <span class="vendor-badge" id="vendorBadge" style="display:none" title="Completed multiple transactions with no dispute against them">
+                <i data-lucide="shield-check" width="12" height="12"></i> Verified Vendor
+              </span>
+            </div>
+            <div class="seller-trust-row" id="sellerTrustRow" style="display:none"></div>
+            <span class="seller-since" id="sellerSince">—</span>
+            <span class="seller-rating-line" id="sellerRatingLine" style="display:none">
+              <i data-lucide="star" width="12" height="12"></i>
+              <span id="sellerRatingValue">—</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Product block -->
+        <div class="product-block">
+          <span class="block-label">Product</span>
+          <h2 class="product-name" id="productName">—</h2>
+          <p class="product-desc" id="productDesc" style="display:none"></p>
+          <div class="line-items-list" id="productLineItems" style="display:none"></div>
+        </div>
+
+        <!-- Amount breakdown -->
+        <div class="breakdown">
+          <div class="breakdown-row">
+            <span>Product amount</span>
+            <span id="breakdownAmount">—</span>
+          </div>
+          <div class="breakdown-row">
+            <span class="fee-label">
+              Escrow fee
+              <span class="fee-info" title="Protects your money until you confirm delivery">
+                <i data-lucide="info" width="11" height="11"></i>
+              </span>
+            </span>
+            <span id="breakdownFee">—</span>
+          </div>
+          <div class="breakdown-divider"></div>
+          <div class="breakdown-row total">
+            <span>Total to pay</span>
+            <span id="breakdownTotal">—</span>
+          </div>
+        </div>
+
+        <!-- Buyer confirms their own email (order lands in this account) -->
+        <div class="buyer-email-field" id="buyerEmailField">
+          <label for="buyerEmailInput">Your email</label>
+          <input type="email" id="buyerEmailInput" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="254">
+          <p class="buyer-email-hint">Your order appears in your SafeGate account under this email. Use the email you will sign up with.</p>
+          <p class="buyer-email-err" id="buyerEmailErr" style="display:none"></p>
+        </div>
+
+        <!-- Pay button -->
+        <button class="pay-btn" id="payBtn">
+          <span class="pay-btn-content">
+            <i data-lucide="lock" width="16" height="16"></i>
+            <span id="payBtnLabel">Pay Securely</span>
+          </span>
+          <div class="btn-spinner"></div>
+        </button>
+
+        <p class="pay-hint">
+          <i data-lucide="shield-check" width="13" height="13"></i>
+          Your money is held safely until you confirm delivery
+        </p>
+
+        <!-- Paystack badge -->
+        <div class="paystack-row">
+          <span>Powered by</span>
+          <strong>Paystack</strong>
+          <span class="dot-sep">•</span>
+          <span>CBN Licensed</span>
+        </div>
+      </div>
+
+      <!-- ── ACCOUNT REQUIRED NOTICE ── -->
+      <div class="account-notice">
+        <div class="notice-header">
+          <div class="notice-icon">
+            <i data-lucide="info" width="16" height="16"></i>
+          </div>
+          <strong>Important — You'll need a SafeGate account to confirm delivery</strong>
+        </div>
+        <p class="notice-body">
+          After you pay, the seller will ship your item. To confirm you received it and release the funds, 
+          you must log into your <strong>SafeGate buyer dashboard</strong>. 
+          Sign up using the <strong>same email address</strong> this payment link was sent to — 
+          that's how your transaction will appear in your dashboard automatically.
+        </p>
+        <div class="notice-email-hint" id="noticeEmailHint" style="display:none">
+          <i data-lucide="mail" width="13" height="13"></i>
+          <span>Use: <strong id="noticeEmailValue">—</strong></span>
+        </div>
+        <a href="auth.html?role=buyer" class="notice-cta" target="_blank">
+          <i data-lucide="user-plus" width="14" height="14"></i>
+          Create your buyer account now
+          <i data-lucide="external-link" width="12" height="12" class="ext-icon"></i>
+        </a>
+      </div>
+
+      <!-- ── HOW IT WORKS ── -->
+      <section class="how-section">
+        <h3 class="section-title">How this works</h3>
+        <div class="how-steps">
+
+          <div class="how-step">
+            <div class="how-num">01</div>
+            <div class="how-icon blue">
+              <i data-lucide="credit-card" width="18" height="18"></i>
+            </div>
+            <h4>You pay safely</h4>
+            <p>Funds go to SafeGate escrow — not directly to the seller.</p>
+          </div>
+
+          <div class="how-connector">
+            <div class="connector-line"></div>
+            <i data-lucide="chevron-right" width="14" height="14"></i>
+          </div>
+
+          <div class="how-step">
+            <div class="how-num">02</div>
+            <div class="how-icon blue">
+              <i data-lucide="truck" width="18" height="18"></i>
+            </div>
+            <h4>Seller ships item</h4>
+            <p>Seller gets notified and dispatches with proof of shipping.</p>
+          </div>
+
+          <div class="how-connector">
+            <div class="connector-line"></div>
+            <i data-lucide="chevron-right" width="14" height="14"></i>
+          </div>
+
+          <div class="how-step highlighted">
+            <div class="how-num">03</div>
+            <div class="how-icon amber">
+              <i data-lucide="layout-dashboard" width="18" height="18"></i>
+            </div>
+            <h4>You confirm on dashboard</h4>
+            <p>Log into your <strong>SafeGate buyer account</strong> using the same email this link was sent to. Click <em>"Confirm Delivery"</em> when your item arrives.</p>
+            <div class="step-badge">Requires account</div>
+          </div>
+
+          <div class="how-connector">
+            <div class="connector-line"></div>
+            <i data-lucide="chevron-right" width="14" height="14"></i>
+          </div>
+
+          <div class="how-step">
+            <div class="how-num">04</div>
+            <div class="how-icon green">
+              <i data-lucide="check-circle" width="18" height="18"></i>
+            </div>
+            <h4>Funds released</h4>
+            <p>SafeGate releases payment to seller. Transaction complete.</p>
+          </div>
+
+        </div>
+
+        <!-- Inline signup prompt inside how-it-works -->
+        <div class="how-signup-row">
+          <div class="how-signup-left">
+            <i data-lucide="user-check" width="15" height="15"></i>
+            <span>Don't have a SafeGate account yet?</span>
+          </div>
+          <a href="auth.html?role=buyer" class="how-signup-btn" target="_blank">
+            Sign up free →
+          </a>
+        </div>
+      </section>
+
+      <!-- ── TRUST BADGES ── -->
+      <section class="trust-section">
+        <div class="trust-badge">
+          <div class="trust-badge-icon blue"><i data-lucide="shield" width="18" height="18"></i></div>
+          <div>
+            <strong>Paystack Secured</strong>
+            <span>CBN-licensed processor</span>
+          </div>
+        </div>
+        <div class="trust-badge">
+          <div class="trust-badge-icon green"><i data-lucide="lock" width="18" height="18"></i></div>
+          <div>
+            <strong>256-bit Encryption</strong>
+            <span>Bank-level security</span>
+          </div>
+        </div>
+        <div class="trust-badge">
+          <div class="trust-badge-icon amber"><i data-lucide="clock" width="18" height="18"></i></div>
+          <div>
+            <strong>24hr Disputes</strong>
+            <span>Fair admin mediation</span>
+          </div>
+        </div>
+        <div class="trust-badge">
+          <div class="trust-badge-icon blue"><i data-lucide="rotate-ccw" width="18" height="18"></i></div>
+          <div>
+            <strong>100% Refund</strong>
+            <span>If item not delivered</span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer class="pay-footer">
+    <div class="footer-inner">
+      <div class="payment-icons" aria-label="Accepted payment methods">
+        <span class="pay-icon pay-visa">VISA</span>
+        <span class="pay-icon pay-mastercard" aria-label="Mastercard">
+          <svg viewBox="0 0 40 24" width="34" height="20" aria-hidden="true">
+            <circle cx="15" cy="12" r="10" fill="#EB001B"/>
+            <circle cx="25" cy="12" r="10" fill="#F79E1B" fill-opacity="0.85"/>
+          </svg>
+        </span>
+        <span class="pay-icon pay-verve">VERVE</span>
+        <span class="pay-icon pay-paystack">Paystack</span>
+      </div>
+      <div class="footer-bottom-row">
+        <p>© 2025 SafeGate</p>
+        <div class="footer-links">
+          <a href="terms.html">Terms</a>
+          <a href="dispute-policy.html">Dispute Policy</a>
+          <a href="support.html" id="supportLink">Support</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" aria-live="polite">
+    <i data-lucide="check-circle" width="15" height="15"></i>
+    <span id="toastMsg">Done!</span>
+  </div>
+
+  <script src="assets/js/trust-tower.js"></script>
+  <script src="assets/js/pay.js?v=20261201"></script>
+</body>
+</html>

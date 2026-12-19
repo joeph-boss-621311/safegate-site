@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <!-- Favicon / Home Screen Icons -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Privacy Policy — SafeGate</title>
+  <meta name="description" content="How SafeGate collects, uses, and protects your personal data as a buyer or seller on the platform."/>
+  <link rel="canonical" href="https://safegate.com.ng/privacy-policy.html"/>
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="SafeGate" />
+<meta property="og:locale" content="en_NG" />
+<meta property="og:title" content="Privacy Policy — SafeGate" />
+<meta property="og:description" content="How SafeGate collects, uses, and protects your personal data as a buyer or seller on the platform." />
+<meta property="og:url" content="https://safegate.com.ng/privacy-policy.html" />
+<meta property="og:image" content="https://safegate.com.ng/android-chrome-512x512.png" />
+<meta property="og:image:alt" content="SafeGate logo" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Privacy Policy — SafeGate" />
+<meta name="twitter:description" content="How SafeGate collects, uses, and protects your personal data as a buyer or seller on the platform." />
+<meta name="twitter:image" content="https://safegate.com.ng/android-chrome-512x512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="assets/css/styles.css?v=2"/>
+  <style>
+    .legal-hero {
+      padding: 140px 0 60px;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .legal-hero::before {
+      content: '';
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 400px;
+      background: radial-gradient(ellipse, rgba(46,204,138,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .legal-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 16px; border-radius: 999px;
+      border: 1px solid rgba(46,204,138,0.3); background: var(--green-dim);
+      font-size: 0.78rem; color: var(--green); font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 20px;
+    }
+    .legal-hero h1 {
+      font-family: var(--font-head); font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800; color: var(--text-1); margin-bottom: 14px;
+    }
+    .legal-hero p {
+      color: var(--text-2); font-size: 1rem; line-height: 1.7;
+      max-width: 520px; margin: 0 auto 24px;
+    }
+    .legal-meta {
+      display: inline-flex; align-items: center; gap: 20px;
+      padding: 10px 20px; border-radius: var(--radius-md);
+      background: var(--bg-card); border: 1px solid var(--border);
+      font-size: 0.82rem; color: var(--text-3);
+    }
+    .legal-meta span { display: flex; align-items: center; gap: 6px; }
+    .legal-meta i { color: var(--green); }
+
+    .legal-layout {
+      max-width: 1100px; margin: 0 auto; padding: 0 28px 100px;
+      display: grid; grid-template-columns: 240px 1fr;
+      gap: 48px; align-items: start;
+    }
+    .toc-sidebar { position: sticky; top: 100px; }
+    .toc-label {
+      font-family: var(--font-head); font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); margin-bottom: 14px;
+    }
+    .toc-list { display: flex; flex-direction: column; gap: 2px; }
+    .toc-list a {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 12px; border-radius: var(--radius-sm);
+      font-size: 0.83rem; color: var(--text-2); font-weight: 500;
+      transition: all var(--tr); border-left: 2px solid transparent;
+    }
+    .toc-list a:hover { color: var(--text-1); background: var(--bg-subtle); }
+    .toc-list a.active { color: var(--green); border-left-color: var(--green); background: var(--green-dim); }
+    .toc-num { font-family: var(--font-head); font-size: 0.68rem; color: var(--text-3); font-weight: 700; min-width: 18px; }
+
+    .legal-content { min-width: 0; }
+    .legal-section { margin-bottom: 48px; padding-bottom: 48px; border-bottom: 1px solid var(--border); }
+    .legal-section:last-child { border-bottom: none; margin-bottom: 0; }
+    .section-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--font-head); font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--green); margin-bottom: 10px;
+    }
+    .section-tag::before { content: ''; width: 14px; height: 2px; background: var(--green); border-radius: 2px; }
+    .legal-section h2 {
+      font-family: var(--font-head); font-size: 1.4rem; font-weight: 700;
+      color: var(--text-1); margin-bottom: 16px; line-height: 1.3;
+    }
+    .legal-section p { color: var(--text-2); font-size: 0.95rem; line-height: 1.8; margin-bottom: 14px; }
+    .legal-section p:last-child { margin-bottom: 0; }
+    .legal-list { margin: 14px 0; padding-left: 0; display: flex; flex-direction: column; gap: 10px; }
+    .legal-list li {
+      display: flex; gap: 12px; align-items: flex-start;
+      color: var(--text-2); font-size: 0.95rem; line-height: 1.7;
+    }
+    .legal-list li::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--green); flex-shrink: 0; margin-top: 8px;
+    }
+    .legal-highlight {
+      padding: 18px 20px; border-radius: var(--radius-md);
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+      box-shadow: var(--glass-shadow);
+      border-left: 3px solid var(--green);
+      color: var(--text-2); font-size: 0.92rem; line-height: 1.7; margin: 20px 0;
+    }
+    .legal-highlight.blue { border-left-color: var(--blue); }
+    .legal-highlight.amber { border-left-color: var(--amber); }
+    .legal-highlight.red { border-left-color: var(--red); }
+    .legal-highlight strong { color: var(--text-1); }
+
+    /* DATA GRID */
+    .data-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px; margin: 20px 0;
+    }
+    .data-card {
+      padding: 20px; border-radius: var(--radius-md);
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+      box-shadow: var(--glass-shadow);
+    }
+    .data-card-icon {
+      width: 40px; height: 40px; border-radius: var(--radius-sm);
+      background: var(--green-dim); color: var(--green);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; margin-bottom: 12px;
+    }
+    .data-card h4 {
+      font-family: var(--font-head); font-size: 0.88rem; font-weight: 700;
+      color: var(--text-1); margin-bottom: 6px;
+    }
+    .data-card p { font-size: 0.82rem; color: var(--text-2); line-height: 1.5; margin: 0; }
+
+    /* RIGHTS GRID */
+    .rights-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px; margin: 20px 0;
+    }
+    .right-item {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 16px; border-radius: var(--radius-md);
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+      box-shadow: var(--glass-shadow);
+    }
+    .right-icon {
+      width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0;
+      background: var(--green-dim); color: var(--green);
+      display: flex; align-items: center; justify-content: center; font-size: 0.85rem;
+    }
+    .right-body h4 {
+      font-family: var(--font-head); font-size: 0.83rem; font-weight: 700;
+      color: var(--text-1); margin-bottom: 3px;
+    }
+    .right-body p { font-size: 0.8rem; color: var(--text-2); line-height: 1.4; margin: 0; }
+
+    .legal-table {
+      width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 0.88rem;
+    }
+    .legal-table th {
+      padding: 12px 16px; text-align: left; background: var(--bg-subtle);
+      color: var(--text-1); font-weight: 600; font-family: var(--font-head);
+      border-bottom: 1px solid var(--border);
+    }
+    .legal-table td {
+      padding: 12px 16px; color: var(--text-2); border-bottom: 1px solid var(--border);
+      line-height: 1.6; vertical-align: top;
+    }
+    .legal-table tr:last-child td { border-bottom: none; }
+    .legal-table tr:hover td { background: var(--bg-subtle); }
+
+    .legal-contact-card {
+      margin-top: 60px; padding: 32px; background: var(--glass-bg);
+      border: 1px solid var(--glass-border); border-radius: var(--radius-lg); text-align: center;
+      backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+      box-shadow: var(--glass-shadow);
+    }
+    .legal-contact-card h3 {
+      font-family: var(--font-head); font-size: 1.2rem; font-weight: 700;
+      color: var(--text-1); margin-bottom: 10px;
+    }
+    .legal-contact-card p { color: var(--text-2); font-size: 0.92rem; margin-bottom: 20px; }
+    .contact-links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    .btn-green {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 22px; border-radius: var(--radius-md);
+      font-family: var(--font-body); font-weight: 600; font-size: 0.9rem;
+      cursor: pointer; border: none; transition: all var(--tr);
+      background: var(--green); color: #fff;
+      box-shadow: 0 4px 20px rgba(46,204,138,0.3);
+    }
+    .btn-green:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    @media (max-width: 768px) {
+      .legal-layout { grid-template-columns: 1fr; gap: 32px; }
+      .toc-sidebar { position: static; }
+      .toc-list { flex-direction: row; flex-wrap: wrap; }
+      .toc-list a { font-size: 0.78rem; padding: 6px 10px; }
+      .legal-hero { padding: 120px 0 40px; }
+      .data-grid { grid-template-columns: 1fr 1fr; }
+      .rights-grid { grid-template-columns: 1fr; }
+      .legal-meta { flex-direction: column; gap: 8px; }
+    }
+
+    /* Browsers without backdrop-filter support fall back to a solid card. */
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .legal-highlight, .data-card, .right-item, .legal-contact-card { background: var(--bg-card); }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon"><i class="fas fa-shield-alt"></i></div>
+        <span class="logo-text">Safe<span>Gate</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html#how">How It Works</a></li>
+        <li><a href="index.html#who">For You</a></li>
+        <li><a href="index.html#security">Security</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <i class="fas fa-sun" id="themeIcon"></i>
+        </button>
+        <a href="auth.html" class="btn-ghost">Login</a>
+        <a href="auth.html" class="btn-primary">Get Started</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mob-overlay" id="mobile-overlay">
+    <div class="mob-header">
+      <span class="mob-logo">Safe<span>Gate</span></span>
+      <div class="mob-controls">
+        <button class="mob-theme-btn" id="mobThemeBtn"><i class="fas fa-sun" id="mobThemeIcon"></i></button>
+        <button class="mob-close" id="closeMenu"><i class="fas fa-times"></i></button>
+      </div>
+    </div>
+    <nav class="mob-nav">
+      <a href="index.html#how"><span>01</span> How It Works</a>
+      <a href="index.html#who"><span>02</span> For You</a>
+      <a href="index.html#security"><span>03</span> Security</a>
+      <a href="index.html#faq"><span>04</span> FAQ</a>
+      <a href="terms.html"><span>05</span> Terms &amp; Conditions</a>
+      <a href="privacy-policy.html"><span>06</span> Privacy Policy</a>
+      <a href="dispute-policy.html"><span>07</span> Dispute Policy</a>
+      <a href="trust-safety.html"><span>08</span> Trust &amp; Safety</a>
+      <a href="contact.html"><span>09</span> Contact</a>
+    </nav>
+    <div class="mob-ctas">
+      <a href="auth.html" class="btn-ghost">Login</a>
+      <a href="auth.html" class="btn-primary">Get Started</a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="legal-hero">
+    <div class="container">
+      <div class="legal-badge"><i class="fas fa-user-shield"></i> Privacy Document</div>
+      <h1>Privacy Policy</h1>
+      <p>Your data belongs to you. This policy explains exactly what we collect, why we collect it, how we protect it, and the rights you have over your personal information.</p>
+      <div class="legal-meta">
+        <span><i class="fas fa-calendar-alt"></i> Effective: April 1, 2025</span>
+        <span><i class="fas fa-lock"></i> NDPR Compliant</span>
+        <span><i class="fas fa-map-marker-alt"></i> Nigeria Data Protection</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="legal-layout">
+    <aside class="toc-sidebar">
+      <p class="toc-label">On this page</p>
+      <nav class="toc-list" id="toc">
+        <a href="#intro" class="active"><span class="toc-num">01</span> Introduction</a>
+        <a href="#what-we-collect"><span class="toc-num">02</span> What We Collect</a>
+        <a href="#why-we-collect"><span class="toc-num">03</span> Why We Collect</a>
+        <a href="#how-we-use"><span class="toc-num">04</span> How We Use It</a>
+        <a href="#sharing"><span class="toc-num">05</span> Who We Share With</a>
+        <a href="#security"><span class="toc-num">06</span> How We Protect It</a>
+        <a href="#retention"><span class="toc-num">07</span> Data Retention</a>
+        <a href="#rights"><span class="toc-num">08</span> Your Rights</a>
+        <a href="#cookies"><span class="toc-num">09</span> Cookies</a>
+        <a href="#updates"><span class="toc-num">10</span> Policy Updates</a>
+        <a href="#contact"><span class="toc-num">11</span> Contact</a>
+      </nav>
+    </aside>
+
+    <main class="legal-content">
+
+      <div class="legal-section" id="intro">
+        <div class="section-tag">Section 01</div>
+        <h2>Introduction</h2>
+        <p>SafeGate, operated by JKB Global, is committed to protecting your privacy. This Privacy Policy explains how we collect, use, store, and protect personal information when you use our escrow platform.</p>
+        <p>We comply with the Nigeria Data Protection Regulation (NDPR) and are committed to treating your personal data with the highest level of care. By using SafeGate, you consent to the practices described in this policy.</p>
+        <div class="legal-highlight">
+          <strong>Plain English commitment:</strong> We only collect data that we genuinely need to operate the platform. We do not sell your data. We do not use it for advertising. We do not share it with anyone except the partners required to process your transaction.
+        </div>
+      </div>
+
+      <div class="legal-section" id="what-we-collect">
+        <div class="section-tag">Section 02</div>
+        <h2>What We Collect</h2>
+        <p>We collect different types of information depending on how you use the platform:</p>
+        <div class="data-grid">
+          <div class="data-card">
+            <div class="data-card-icon"><i class="fas fa-user"></i></div>
+            <h4>Identity Data</h4>
+            <p>Full name, email address, phone number, and role (buyer or seller).</p>
+          </div>
+          <div class="data-card">
+            <div class="data-card-icon"><i class="fas fa-university"></i></div>
+            <h4>Financial Data</h4>
+            <p>Bank name, account number, account name (sellers only). We never store card details.</p>
+          </div>
+          <div class="data-card">
+            <div class="data-card-icon"><i class="fas fa-shopping-bag"></i></div>
+            <h4>Transaction Data</h4>
+            <p>Product details, amounts, payment references, shipping info, and transaction history.</p>
+          </div>
+          <div class="data-card">
+            <div class="data-card-icon"><i class="fas fa-images"></i></div>
+            <h4>Uploaded Files</h4>
+            <p>Dispatch proofs, dispute evidence, and verification documents you submit.</p>
+          </div>
+          <div class="data-card">
+            <div class="data-card-icon"><i class="fas fa-globe"></i></div>
+            <h4>Technical Data</h4>
+            <p>IP address, browser type, device info, and pages visited on the platform.</p>
+          </div>
+          <div class="data-card">
+            <div class="data-card-icon"><i class="fas fa-comments"></i></div>
+            <h4>Communications</h4>
+            <p>Support tickets, dispute messages, and any correspondence with our team.</p>
+          </div>
+        </div>
+        <div class="legal-highlight amber">
+          <strong>We do NOT collect:</strong> Card numbers, CVV codes, or any raw payment credentials. All payment data flows directly through Paystack and is never stored on SafeGate servers.
+        </div>
+      </div>
+
+      <div class="legal-section" id="why-we-collect">
+        <div class="section-tag">Section 03</div>
+        <h2>Why We Collect This Data</h2>
+        <table class="legal-table">
+          <thead>
+            <tr><th>Data Type</th><th>Why We Need It</th><th>Legal Basis</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Name, Email, Phone</td><td>Account creation, identity verification, notifications</td><td>Contract performance</td></tr>
+            <tr><td>Bank details (sellers)</td><td>Fund disbursement after transaction completion</td><td>Contract performance</td></tr>
+            <tr><td>Transaction data</td><td>Escrow processing, dispute resolution, audit trail</td><td>Contract performance</td></tr>
+            <tr><td>IP address, device info</td><td>Fraud detection, security monitoring</td><td>Legitimate interest</td></tr>
+            <tr><td>Uploaded files</td><td>Shipping verification, dispute evidence review</td><td>Contract performance</td></tr>
+            <tr><td>Support communications</td><td>Customer service, complaint resolution</td><td>Legitimate interest</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="legal-section" id="how-we-use">
+        <div class="section-tag">Section 04</div>
+        <h2>How We Use Your Data</h2>
+        <p>Your data is used exclusively for operating the SafeGate platform. Specifically:</p>
+        <ul class="legal-list">
+          <li>Processing and managing escrow transactions from creation to fund release.</li>
+          <li>Sending transaction notifications — payment confirmations, shipping updates, dispute alerts.</li>
+          <li>Verifying seller bank accounts before disbursing funds.</li>
+          <li>Resolving disputes by reviewing evidence submitted by both parties.</li>
+          <li>Detecting and preventing fraudulent activity on the platform.</li>
+          <li>Responding to support tickets and resolving user complaints.</li>
+          <li>Maintaining audit logs for legal and compliance purposes.</li>
+          <li>Improving platform performance and user experience.</li>
+        </ul>
+        <div class="legal-highlight red">
+          <strong>We will never:</strong> Sell your data to third parties, use it for advertising or marketing profiling, share it with other users beyond what is necessary for a transaction, or transfer it to countries with inadequate data protection laws.
+        </div>
+      </div>
+
+      <div class="legal-section" id="sharing">
+        <div class="section-tag">Section 05</div>
+        <h2>Who We Share Your Data With</h2>
+        <p>We only share personal data with trusted service providers who are essential to platform operation. All third parties are bound by data processing agreements.</p>
+        <table class="legal-table">
+          <thead>
+            <tr><th>Partner</th><th>What They Receive</th><th>Purpose</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Paystack</td><td>Email, transaction amount, payment reference</td><td>Payment processing</td></tr>
+            <tr><td>Supabase</td><td>All platform data (encrypted at rest)</td><td>Database & file storage hosting</td></tr>
+            <tr><td>SendGrid / Email provider</td><td>Email address, notification content</td><td>Transactional emails</td></tr>
+            <tr><td>Dojah (future)</td><td>NIN, name (seller verification only)</td><td>Identity verification</td></tr>
+          </tbody>
+        </table>
+        <p>We may also disclose personal data to Nigerian law enforcement or regulatory authorities if required by law, court order, or to prevent fraud and illegal activity.</p>
+      </div>
+
+      <div class="legal-section" id="security">
+        <div class="section-tag">Section 06</div>
+        <h2>How We Protect Your Data</h2>
+        <p>We take data security seriously. SafeGate implements multiple layers of protection to keep your information safe:</p>
+        <ul class="legal-list">
+          <li><strong style="color:var(--text-1)">Encryption at rest:</strong> All database data is encrypted by Supabase using AES-256 encryption.</li>
+          <li><strong style="color:var(--text-1)">Encryption in transit:</strong> All platform traffic uses HTTPS with TLS 1.2 or higher. No HTTP connections are allowed.</li>
+          <li><strong style="color:var(--text-1)">Password hashing:</strong> All passwords are hashed using bcrypt with a minimum of 10 salt rounds. Plain text passwords are never stored or logged.</li>
+          <li><strong style="color:var(--text-1)">Access control:</strong> Role-based access ensures buyers cannot see seller data and vice versa. Admin access is restricted to JKB Global staff only.</li>
+          <li><strong style="color:var(--text-1)">Row-Level Security:</strong> Supabase RLS policies ensure users can only access data belonging to their own account.</li>
+          <li><strong style="color:var(--text-1)">Webhook verification:</strong> All Paystack webhook calls are verified using HMAC-SHA512 signature validation before any action is taken.</li>
+          <li><strong style="color:var(--text-1)">Rate limiting:</strong> Login and payment endpoints are rate-limited to prevent brute-force attacks.</li>
+        </ul>
+        <div class="legal-highlight">
+          <strong>Data breach protocol:</strong> In the unlikely event of a data breach affecting your personal information, we will notify affected users within 72 hours of becoming aware of the breach, as required by NDPR.
+        </div>
+      </div>
+
+      <div class="legal-section" id="retention">
+        <div class="section-tag">Section 07</div>
+        <h2>Data Retention</h2>
+        <p>We retain your data for as long as necessary to provide our services and comply with legal obligations:</p>
+        <table class="legal-table">
+          <thead>
+            <tr><th>Data Type</th><th>Retention Period</th><th>Reason</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Account information</td><td>Duration of account + 2 years</td><td>Customer service, re-registration</td></tr>
+            <tr><td>Transaction records</td><td>7 years</td><td>Financial audit trail, legal compliance</td></tr>
+            <tr><td>Payment data</td><td>7 years</td><td>FIRS tax compliance requirements</td></tr>
+            <tr><td>Dispute evidence</td><td>3 years after resolution</td><td>Potential appeals, legal disputes</td></tr>
+            <tr><td>Technical logs</td><td>90 days</td><td>Security monitoring, debugging</td></tr>
+            <tr><td>Support tickets</td><td>2 years after closure</td><td>Quality assurance, reference</td></tr>
+          </tbody>
+        </table>
+        <p>When data is no longer required, it is securely deleted or anonymised so it can no longer be linked to you personally.</p>
+      </div>
+
+      <div class="legal-section" id="rights">
+        <div class="section-tag">Section 08</div>
+        <h2>Your Rights</h2>
+        <p>Under the Nigeria Data Protection Regulation (NDPR), you have the following rights over your personal data. To exercise any of these rights, contact us via the support ticket system.</p>
+        <div class="rights-grid">
+          <div class="right-item">
+            <div class="right-icon"><i class="fas fa-eye"></i></div>
+            <div class="right-body">
+              <h4>Right to Access</h4>
+              <p>Request a copy of all personal data we hold about you.</p>
+            </div>
+          </div>
+          <div class="right-item">
+            <div class="right-icon"><i class="fas fa-edit"></i></div>
+            <div class="right-body">
+              <h4>Right to Rectification</h4>
+              <p>Correct any inaccurate or incomplete personal data.</p>
+            </div>
+          </div>
+          <div class="right-item">
+            <div class="right-icon"><i class="fas fa-trash-alt"></i></div>
+            <div class="right-body">
+              <h4>Right to Erasure</h4>
+              <p>Request deletion of your data (subject to legal retention obligations).</p>
+            </div>
+          </div>
+          <div class="right-item">
+            <div class="right-icon"><i class="fas fa-ban"></i></div>
+            <div class="right-body">
+              <h4>Right to Object</h4>
+              <p>Object to processing of your data for specific purposes.</p>
+            </div>
+          </div>
+          <div class="right-item">
+            <div class="right-icon"><i class="fas fa-download"></i></div>
+            <div class="right-body">
+              <h4>Data Portability</h4>
+              <p>Receive your data in a structured, machine-readable format.</p>
+            </div>
+          </div>
+          <div class="right-item">
+            <div class="right-icon"><i class="fas fa-pause-circle"></i></div>
+            <div class="right-body">
+              <h4>Right to Restriction</h4>
+              <p>Request we limit processing of your data in certain circumstances.</p>
+            </div>
+          </div>
+        </div>
+        <p style="margin-top: 16px;">We will respond to all data rights requests within <strong style="color:var(--text-1)">30 days</strong>. Some requests may not be fulfilled if they conflict with our legal obligations (for example, we cannot delete transaction records we are legally required to retain).</p>
+      </div>
+
+      <div class="legal-section" id="cookies">
+        <div class="section-tag">Section 09</div>
+        <h2>Cookies & Local Storage</h2>
+        <p>SafeGate uses minimal browser storage to make the platform work correctly. We do not use advertising cookies or tracking pixels of any kind.</p>
+        <table class="legal-table">
+          <thead>
+            <tr><th>Storage Item</th><th>Purpose</th><th>Duration</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Auth session token</td><td>Keep you logged in between page visits</td><td>Until logout</td></tr>
+            <tr><td>Theme preference</td><td>Remember your dark/light mode choice</td><td>Permanent (until cleared)</td></tr>
+            <tr><td>Supabase auth cookie</td><td>Secure session management</td><td>Session-based</td></tr>
+          </tbody>
+        </table>
+        <p>We do not use Google Analytics, Facebook Pixel, or any third-party tracking scripts. The only external scripts loaded are from Paystack (for payment processing) and Tawk.to (for live support chat), both of which have their own privacy policies.</p>
+      </div>
+
+      <div class="legal-section" id="updates">
+        <div class="section-tag">Section 10</div>
+        <h2>Policy Updates</h2>
+        <p>We may update this Privacy Policy from time to time to reflect changes in how we operate or new legal requirements. When we make material changes, we will:</p>
+        <ul class="legal-list">
+          <li>Post the updated policy on this page with a revised effective date.</li>
+          <li>Send an email notification to all registered users explaining what changed and why.</li>
+          <li>Where required by law, request fresh consent before processing your data under new terms.</li>
+        </ul>
+        <p>We encourage you to review this policy periodically. Your continued use of SafeGate after notification of changes constitutes acceptance of the updated policy.</p>
+      </div>
+
+      <div class="legal-section" id="contact">
+        <div class="section-tag">Section 11</div>
+        <h2>Contact & Data Requests</h2>
+        <p>For privacy-related questions, data access requests, or complaints about how we handle your personal data, contact our Data Protection team through any of the channels below. We commit to responding within 30 days.</p>
+        <p>If you are not satisfied with our response, you have the right to lodge a complaint with the Nigeria Data Protection Bureau (NDPB).</p>
+      </div>
+
+      <div class="legal-contact-card">
+        <h3>Questions about your data?</h3>
+        <p>Submit a data request or privacy concern through our support system and we'll respond within 30 days.</p>
+        <div class="contact-links">
+          <a href="support.html" class="btn-green"><i class="fas fa-shield-alt"></i> Submit a Data Request</a>
+          <a href="mailto:safe.gate@outlook.com" class="btn-ghost"><i class="fas fa-envelope"></i> safe.gate@outlook.com</a>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <div class="logo-icon sm"><i class="fas fa-shield-alt"></i></div>
+            Safe<span>Gate</span>
+          </div>
+          <p>Nigeria's secure escrow service for WhatsApp and Instagram commerce. Buy and sell with confidence.</p>
+          <div class="footer-trust"><i class="fas fa-lock"></i> Payments secured by Paystack</div>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <a href="index.html#how">How It Works</a>
+          <a href="index.html#who">For Sellers</a>
+          <a href="index.html#who">For Buyers</a>
+          <a href="index.html#security">Security</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="trust-safety.html">Trust & Safety</a>
+          <a href="terms.html">Terms & Conditions</a>
+          <a href="dispute-policy.html">Dispute Policy</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="support.html">Contact Us</a>
+        </div>
+        <div class="footer-col">
+          <h4>Get Started</h4>
+          <a href="auth.html">Sell Safely</a>
+          <a href="auth.html">Buy Safely</a>
+          <a href="auth.html">Login</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 SafeGate Tech Innovations (STI). All rights reserved.</p>
+        <div class="footer-links">
+          <a href="trust-safety.html">Trust & Safety</a>
+          <a href="terms.html">Terms</a>
+          <a href="dispute-policy.html">Dispute Policy</a>
+          <a href="privacy-policy.html">Privacy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    const sections = document.querySelectorAll('.legal-section');
+    const tocLinks = document.querySelectorAll('.toc-list a');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          tocLinks.forEach(l => l.classList.remove('active'));
+          const active = document.querySelector(`.toc-list a[href="#${entry.target.id}"]`);
+          if (active) active.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    sections.forEach(s => observer.observe(s));
+  </script>
+</body>
+</html>

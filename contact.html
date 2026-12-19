@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <!-- Favicon / Home Screen Icons -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us — SafeGate</title>
+  <meta name="description" content="Get in touch with the SafeGate team. We're here for support, partnerships, and general enquiries."/>
+  <link rel="canonical" href="https://safegate.com.ng/contact.html"/>
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="SafeGate" />
+<meta property="og:locale" content="en_NG" />
+<meta property="og:title" content="Contact Us — SafeGate" />
+<meta property="og:description" content="Get in touch with the SafeGate team. We're here for support, partnerships, and general enquiries." />
+<meta property="og:url" content="https://safegate.com.ng/contact.html" />
+<meta property="og:image" content="https://safegate.com.ng/android-chrome-512x512.png" />
+<meta property="og:image:alt" content="SafeGate logo" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Contact Us — SafeGate" />
+<meta name="twitter:description" content="Get in touch with the SafeGate team. We're here for support, partnerships, and general enquiries." />
+<meta name="twitter:image" content="https://safegate.com.ng/android-chrome-512x512.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:          #0a0c0f;
+      --bg-card:     #111418;
+      --bg-subtle:   #161a1f;
+      --bg-input:    #13161b;
+      --border:      rgba(255,255,255,0.07);
+      --border-hover:rgba(255,255,255,0.13);
+      --blue:        #5E68E6;
+      --blue-dim:    rgba(94,104,230,0.12);
+      --blue-mid:    rgba(94,104,230,0.25);
+      --amber:       #CD873C;
+      --amber-dim:   rgba(205,135,60,0.12);
+      --success:     #2ecc8a;
+      --success-dim: rgba(46,204,138,0.12);
+      --error:       #e05c6e;
+      --error-dim:   rgba(224,92,110,0.1);
+      --text-1:      #f0f2f5;
+      --text-2:      #8a95a3;
+      --text-3:      #4a5260;
+      --font-h:      'Space Grotesk', sans-serif;
+      --font-b:      'Inter', sans-serif;
+      --radius-sm:   8px;
+      --radius-md:   12px;
+      --radius-lg:   16px;
+      --radius-xl:   22px;
+      --tr:          0.22s ease;
+      --ease:        cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Liquid glass — same recipe as index.html/auth.css */
+      --glass-bg:
+        linear-gradient(160deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0) 22%, rgba(255,255,255,0) 78%, rgba(255,255,255,0.1) 100%),
+        linear-gradient(135deg, rgba(126,113,250,0.22) 0%, rgba(94,104,230,0.16) 50%, rgba(126,113,250,0.2) 100%);
+      --glass-border: rgba(190,185,255,0.28);
+      --glass-shadow: 0 1px 0 rgba(255,255,255,0.16) inset, 0 8px 32px rgba(0,0,0,0.5);
+      --glass-blur: 22px;
+    }
+
+    [data-theme="light"] {
+      --bg:         #f5f6f8;
+      --bg-card:    #ffffff;
+      --bg-subtle:  #eef0f3;
+      --bg-input:   #f8f9fb;
+      --border:     rgba(0,0,0,0.08);
+      --border-hover:rgba(0,0,0,0.15);
+      --text-1:     #0f1114;
+      --text-2:     #5a6070;
+      --text-3:     #9aa0ad;
+
+      /* Liquid glass — same recipe as index.html/auth.css light theme */
+      --glass-bg:
+        linear-gradient(160deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 22%, rgba(255,255,255,0) 78%, rgba(255,255,255,0.15) 100%),
+        linear-gradient(135deg, rgba(94,104,230,0.28) 0%, rgba(94,104,230,0.2) 50%, rgba(94,104,230,0.26) 100%);
+      --glass-border: rgba(94,104,230,0.32);
+      --glass-shadow: 0 1px 0 rgba(255,255,255,0.85) inset, 0 8px 32px rgba(94,104,230,0.14);
+      --glass-blur: 22px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text-1);
+      font-family: var(--font-b);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE + ORBS ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.025;
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb-1 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(94,104,230,0.1) 0%, transparent 70%);
+      top: -180px; right: -100px;
+    }
+    .orb-2 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(205,135,60,0.07) 0%, transparent 70%);
+      bottom: 0; left: -120px;
+    }
+
+    /* ── HEADER ── */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(10,12,15,0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    [data-theme="light"] .site-header {
+      background: rgba(245,246,248,0.88);
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-shield {
+      width: 32px; height: 32px;
+      color: var(--blue);
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      font-family: var(--font-h);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-1);
+      letter-spacing: -0.03em;
+    }
+
+    .logo-text span { color: var(--blue); }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .nav-link {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-2);
+      text-decoration: none;
+      transition: color var(--tr);
+    }
+    .nav-link:hover { color: var(--text-1); }
+
+    .theme-toggle {
+      width: 34px; height: 34px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--tr);
+    }
+    .theme-toggle:hover { border-color: var(--border-hover); color: var(--text-1); }
+    .theme-toggle svg { width: 15px; height: 15px; }
+
+    /* ── PAGE WRAPPER ── */
+    .page {
+      position: relative;
+      z-index: 2;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 64px 32px 100px;
+    }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      margin-bottom: 64px;
+      animation: fadeUp 0.8s var(--ease) both;
+    }
+
+    .page-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow-line {
+      width: 28px; height: 2px;
+      background: linear-gradient(90deg, var(--amber), transparent);
+      border-radius: 2px;
+    }
+
+    .eyebrow-text {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--amber);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .page-title {
+      font-family: var(--font-h);
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.06;
+      color: var(--text-1);
+      margin-bottom: 18px;
+    }
+
+    .page-title .accent {
+      background: linear-gradient(135deg, var(--blue) 0%, #8b93f5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .page-subtitle {
+      font-size: 1rem;
+      color: var(--text-2);
+      line-height: 1.75;
+      max-width: 520px;
+      font-weight: 300;
+    }
+
+    /* ── MAIN GRID ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* ── LEFT PANEL ── */
+    .contact-left {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      animation: fadeUp 0.8s var(--ease) 0.15s both;
+    }
+
+    /* Info cards */
+    .info-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+      box-shadow: var(--glass-shadow);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color var(--tr), transform var(--tr);
+    }
+
+    .info-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+    }
+
+    .info-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    .info-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .info-icon {
+      width: 38px; height: 38px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .info-icon svg { width: 18px; height: 18px; }
+    .ii-blue  { background: var(--blue-dim);    color: var(--blue); }
+    .ii-amber { background: var(--amber-dim);   color: var(--amber); }
+    .ii-green { background: var(--success-dim); color: var(--success); }
+
+    .info-card-title {
+      font-family: var(--font-h);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-1);
+      letter-spacing: -0.02em;
+    }
+
+    .info-card-sub {
+      font-size: 0.72rem;
+      color: var(--text-3);
+      margin-top: 2px;
+    }
+
+    .info-card-body {
+      font-size: 0.83rem;
+      color: var(--text-2);
+      line-height: 1.65;
+    }
+
+    .info-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--blue);
+      text-decoration: none;
+      transition: gap var(--tr), opacity var(--tr);
+    }
+    .info-link:hover { gap: 9px; opacity: 0.85; }
+    .info-link svg { width: 13px; height: 13px; }
+
+    /* Response time badge */
+    .response-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      background: var(--success-dim);
+      border: 1px solid rgba(46,204,138,0.18);
+      border-radius: 100px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--success);
+      width: fit-content;
+    }
+
+    .response-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--success);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.4; transform: scale(0.7); }
+    }
+
+    /* Social links */
+    .socials-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+      box-shadow: var(--glass-shadow);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+    }
+
+    .socials-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--text-3);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .social-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .social-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      transition: background var(--tr), transform var(--tr);
+      border: 1px solid transparent;
+    }
+
+    .social-item:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border);
+      transform: translateX(3px);
+    }
+
+    .social-icon {
+      width: 32px; height: 32px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .social-icon svg { width: 15px; height: 15px; }
+    .si-ig   { background: rgba(225,48,108,0.12);  color: #e1306c; }
+    .si-x    { background: rgba(255,255,255,0.07);  color: var(--text-1); }
+    .si-wa   { background: rgba(37,211,102,0.12);   color: #25d366; }
+    .si-mail { background: var(--blue-dim);          color: var(--blue); }
+
+    .social-info { display: flex; flex-direction: column; gap: 1px; }
+    .social-name { font-size: 0.84rem; font-weight: 500; color: var(--text-1); }
+    .social-handle { font-size: 0.72rem; color: var(--text-3); }
+
+    /* FAQ mini */
+    .faq-mini {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+      box-shadow: var(--glass-shadow);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+    }
+
+    .faq-mini-title {
+      font-family: var(--font-h);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-1);
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .faq-mini-items { display: flex; flex-direction: column; gap: 0; }
+
+    .faq-mini-item {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .faq-mini-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .faq-mini-item:first-child { padding-top: 0; }
+
+    .faq-mini-q {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .faq-mini-q span {
+      font-size: 0.8rem;
+      color: var(--text-2);
+      line-height: 1.4;
+      transition: color var(--tr);
+    }
+
+    .faq-mini-item:hover .faq-mini-q span { color: var(--text-1); }
+
+    .faq-mini-chevron {
+      width: 14px; height: 14px;
+      flex-shrink: 0;
+      color: var(--text-3);
+      transition: transform var(--tr);
+    }
+
+    .faq-mini-item.open .faq-mini-chevron { transform: rotate(180deg); }
+
+    .faq-mini-a {
+      font-size: 0.78rem;
+      color: var(--text-3);
+      line-height: 1.6;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s var(--ease), padding var(--tr);
+    }
+
+    .faq-mini-item.open .faq-mini-a {
+      max-height: 120px;
+      padding-top: 8px;
+    }
+
+    /* ── FORM CARD ── */
+    .form-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+      box-shadow: var(--glass-shadow);
+      border-radius: var(--radius-xl);
+      padding: 40px 44px;
+      position: relative;
+      overflow: hidden;
+      animation: fadeUp 0.8s var(--ease) 0.25s both;
+    }
+
+    .form-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--blue), var(--amber), var(--blue));
+      background-size: 200% 100%;
+      animation: shimmer 3s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0%   { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .form-card-header {
+      margin-bottom: 36px;
+    }
+
+    .form-card-title {
+      font-family: var(--font-h);
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text-1);
+      letter-spacing: -0.03em;
+      margin-bottom: 6px;
+    }
+
+    .form-card-sub {
+      font-size: 0.83rem;
+      color: var(--text-2);
+      font-weight: 300;
+    }
+
+    /* ── TOPIC SELECTOR ── */
+    .topic-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-3);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .topic-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+
+    .topic-chip {
+      padding: 7px 14px;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      border: 1.5px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all var(--tr);
+      user-select: none;
+    }
+
+    .topic-chip:hover {
+      border-color: var(--border-hover);
+      color: var(--text-1);
+    }
+
+    .topic-chip.active {
+      background: var(--blue-dim);
+      border-color: var(--blue-mid);
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    /* ── FORM FIELDS ── */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .form-group:last-of-type { margin-bottom: 0; }
+
+    .form-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-2);
+      letter-spacing: 0.01em;
+    }
+
+    .form-label .required {
+      color: var(--amber);
+      margin-left: 3px;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-3);
+      pointer-events: none;
+      transition: color var(--tr);
+    }
+
+    .input-icon svg { width: 15px; height: 15px; }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px 12px 42px;
+      font-family: var(--font-b);
+      font-size: 0.88rem;
+      font-weight: 400;
+      color: var(--text-1);
+      transition: border-color var(--tr), box-shadow var(--tr), background var(--tr);
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder { color: var(--text-3); font-weight: 300; }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--blue);
+      background: var(--bg-card);
+      box-shadow: 0 0 0 3px rgba(94,104,230,0.1);
+    }
+
+    .form-input:focus + .input-icon,
+    .form-select:focus + .input-icon {
+      color: var(--blue);
+    }
+
+    .form-input.error,
+    .form-textarea.error { border-color: var(--error) !important; box-shadow: 0 0 0 3px var(--error-dim) !important; }
+
+    .field-error {
+      font-size: 0.72rem;
+      color: var(--error);
+      display: none;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .field-error.visible { display: flex; }
+    .field-error svg { width: 12px; height: 12px; flex-shrink: 0; }
+
+    /* Select no icon */
+    .form-select {
+      padding-left: 42px;
+      cursor: pointer;
+    }
+
+    [data-theme="dark"] .form-select option { background: #1a1e24; }
+
+    .form-textarea {
+      min-height: 130px;
+      resize: vertical;
+      padding-top: 12px;
+      line-height: 1.65;
+    }
+
+    /* No icon inputs */
+    .no-icon .form-input,
+    .no-icon .form-select { padding-left: 16px; }
+
+    /* Char count */
+    .char-count {
+      font-size: 0.7rem;
+      color: var(--text-3);
+      text-align: right;
+      margin-top: 4px;
+      transition: color var(--tr);
+    }
+    .char-count.warn { color: var(--amber); }
+    .char-count.over { color: var(--error); }
+
+    /* ── ROLE SELECT ── */
+    .role-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 0;
+    }
+
+    .role-option {
+      position: relative;
+    }
+
+    .role-option input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .role-label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 10px;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all var(--tr);
+      text-align: center;
+    }
+
+    .role-label:hover {
+      border-color: var(--border-hover);
+    }
+
+    .role-option input:checked + .role-label {
+      background: var(--blue-dim);
+      border-color: var(--blue-mid);
+    }
+
+    .role-label-icon {
+      width: 32px; height: 32px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--tr);
+    }
+
+    .role-label-icon svg { width: 15px; height: 15px; color: var(--text-2); }
+
+    .role-option input:checked + .role-label .role-label-icon {
+      background: var(--blue-dim);
+    }
+
+    .role-option input:checked + .role-label .role-label-icon svg {
+      color: var(--blue);
+    }
+
+    .role-label-text {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-2);
+      transition: color var(--tr);
+    }
+
+    .role-option input:checked + .role-label .role-label-text {
+      color: var(--blue);
+    }
+
+    /* ── ATTACHMENT ── */
+    .attachment-zone {
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color var(--tr), background var(--tr);
+    }
+
+    .attachment-zone:hover {
+      border-color: rgba(94,104,230,0.35);
+      background: var(--blue-dim);
+    }
+
+    .attachment-icon {
+      width: 32px; height: 32px;
+      margin: 0 auto 8px;
+      color: var(--text-3);
+    }
+
+    .attachment-icon svg { width: 100%; height: 100%; }
+
+    .attachment-text {
+      font-size: 0.78rem;
+      color: var(--text-3);
+    }
+
+    .attachment-text strong {
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .attachment-note {
+      font-size: 0.68rem;
+      color: var(--text-3);
+      margin-top: 4px;
+    }
+
+    /* ── PRIVACY CONSENT ── */
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 14px 16px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+    }
+
+    .consent-checkbox {
+      width: 18px; height: 18px;
+      border: 1.5px solid var(--border-hover);
+      border-radius: 5px;
+      background: var(--bg-input);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+      transition: all var(--tr);
+      cursor: pointer;
+    }
+
+    .consent-checkbox.checked {
+      background: var(--blue);
+      border-color: var(--blue);
+    }
+
+    .consent-checkbox svg {
+      width: 10px; height: 10px;
+      color: #fff;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: all 0.15s var(--ease);
+    }
+
+    .consent-checkbox.checked svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .consent-text {
+      font-size: 0.76rem;
+      color: var(--text-3);
+      line-height: 1.55;
+    }
+
+    .consent-text a { color: var(--blue); text-decoration: none; }
+    .consent-text a:hover { text-decoration: underline; }
+
+    /* ── SUBMIT BUTTON ── */
+    .submit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+
+    .submit-note {
+      font-size: 0.75rem;
+      color: var(--text-3);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .submit-note svg { width: 13px; height: 13px; color: var(--success); }
+
+    .submit-btn {
+      padding: 14px 32px;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-md);
+      font-family: var(--font-h);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: background var(--tr), transform var(--tr), box-shadow var(--tr);
+      box-shadow: 0 4px 20px rgba(94,104,230,0.35);
+      letter-spacing: -0.01em;
+      position: relative;
+      overflow: hidden;
+      min-width: 180px;
+      justify-content: center;
+    }
+
+    .submit-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      background: #6e79f0;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(94,104,230,0.45);
+    }
+
+    .submit-btn:active:not(:disabled) { transform: translateY(0); }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .submit-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    .btn-spinner {
+      width: 16px; height: 16px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .submit-btn.loading .btn-text { display: none; }
+    .submit-btn.loading .btn-arrow { display: none; }
+    .submit-btn.loading .btn-spinner { display: block; }
+
+    /* ── SUCCESS STATE ── */
+    .form-success {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 48px 0 24px;
+      gap: 16px;
+    }
+
+    .form-success.visible { display: flex; }
+
+    .success-ring {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: var(--success-dim);
+      border: 1px solid rgba(46,204,138,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: popIn 0.5s var(--ease) both;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.5); opacity: 0; }
+      to   { transform: scale(1);   opacity: 1; }
+    }
+
+    .check-svg {
+      width: 40px; height: 40px;
+    }
+
+    .check-circle {
+      stroke: var(--success);
+      stroke-width: 2;
+      stroke-dasharray: 152;
+      stroke-dashoffset: 152;
+      animation: drawCircle 0.5s var(--ease) 0.2s forwards;
+    }
+
+    .check-path {
+      stroke: var(--success);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 40;
+      stroke-dashoffset: 40;
+      animation: drawCheck 0.35s var(--ease) 0.6s forwards;
+    }
+
+    @keyframes drawCircle { to { stroke-dashoffset: 0; } }
+    @keyframes drawCheck  { to { stroke-dashoffset: 0; } }
+
+    .success-title {
+      font-family: var(--font-h);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text-1);
+      letter-spacing: -0.03em;
+    }
+
+    .success-body {
+      font-size: 0.88rem;
+      color: var(--text-2);
+      line-height: 1.65;
+      max-width: 340px;
+    }
+
+    .success-ref {
+      font-size: 0.72rem;
+      color: var(--text-3);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 6px 14px;
+      font-family: monospace;
+      letter-spacing: 0.05em;
+    }
+
+    .success-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 22px;
+      background: var(--blue);
+      color: #fff;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background var(--tr);
+      font-family: var(--font-h);
+      margin-top: 8px;
+    }
+    .success-back:hover { background: #6e79f0; }
+    .success-back svg { width: 14px; height: 14px; }
+
+    /* ── FOOTER ── */
+    .site-footer {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--border);
+      padding: 28px 32px;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-copy {
+      font-size: 0.77rem;
+      color: var(--text-3);
+    }
+
+    .footer-copy strong { color: var(--text-2); font-weight: 500; }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      font-size: 0.77rem;
+      color: var(--text-3);
+      text-decoration: none;
+      transition: color var(--tr);
+    }
+
+    .footer-links a:hover { color: var(--text-1); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 860px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-left {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .socials-card, .faq-mini {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner { padding: 0 20px; }
+      .page { padding: 40px 20px 80px; }
+      .form-card { padding: 28px 24px; }
+      .form-row { grid-template-columns: 1fr; }
+      .role-group { grid-template-columns: 1fr 1fr 1fr; }
+      .submit-row { flex-direction: column; align-items: stretch; }
+      .submit-btn { width: 100%; }
+      .contact-left { grid-template-columns: 1fr; }
+      .socials-card, .faq-mini { grid-column: span 1; }
+      .page-title { font-size: 2rem; }
+    }
+
+    /* iOS Safari zooms the whole page when a tapped input/select/textarea has
+       a computed font-size under 16px. Force 16px on mobile to stop it. */
+    @media (max-width: 768px) {
+      .form-input, .form-select, .form-textarea { font-size: 16px; }
+    }
+
+    /* Browsers without backdrop-filter support fall back to a solid card. */
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .info-card, .socials-card, .faq-mini, .form-card {
+        background: var(--bg-card);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <!-- ═══ HEADER ═══ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html">
+        <svg class="logo-shield" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M16 3L5 7.5V15C5 21.075 9.85 26.745 16 28.5C22.15 26.745 27 21.075 27 15V7.5L16 3Z" fill="currentColor" opacity="0.15"/>
+          <path d="M16 3L5 7.5V15C5 21.075 9.85 26.745 16 28.5C22.15 26.745 27 21.075 27 15V7.5L16 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M11.5 15.5L14.5 18.5L20.5 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="logo-text">Safe<span>Gate</span></span>
+      </a>
+      <div class="header-right">
+        <a href="index.html" class="nav-link">Home</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══ PAGE ═══ -->
+  <div class="page">
+
+    <!-- Page header -->
+    <div class="page-header">
+      <div class="page-eyebrow">
+        <div class="eyebrow-line"></div>
+        <span class="eyebrow-text">Get in touch</span>
+      </div>
+      <h1 class="page-title">
+        We're here to <span class="accent">help.</span>
+      </h1>
+      <p class="page-subtitle">
+        Whether you have a question about a transaction, need support as a buyer or seller, or want to partner with us — our team is ready.
+      </p>
+    </div>
+
+    <!-- Main grid -->
+    <div class="contact-grid">
+
+      <!-- ══ LEFT ══ -->
+      <div class="contact-left">
+
+        <!-- Email -->
+        <div class="info-card">
+          <div class="info-card-header">
+            <div class="info-icon ii-blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </div>
+            <div>
+              <div class="info-card-title">Email Support</div>
+              <div class="info-card-sub">Best for detailed queries</div>
+            </div>
+          </div>
+          <div class="info-card-body">
+            For transaction issues, account problems, or any platform-related queries.
+          </div>
+          <a href="mailto:safe.gate@outlook.com" class="info-link">
+            safe.gate@outlook.com
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </a>
+          <div class="response-badge">
+            <div class="response-dot"></div>
+            Responds within 24 hours
+          </div>
+          <div class="info-card-body" style="margin-top:10px;">
+            Alternatively: <a href="mailto:support@safegate.com.ng" style="text-decoration:underline;">support@safegate.com.ng</a> (replies may take longer)
+          </div>
+        </div>
+
+        <!-- WhatsApp -->
+        <div class="info-card">
+          <div class="info-card-header">
+            <div class="info-icon ii-green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="info-card-title">WhatsApp</div>
+              <div class="info-card-sub">Fastest response channel</div>
+            </div>
+          </div>
+          <div class="info-card-body">
+            Reach us directly on WhatsApp for quick questions and urgent transaction issues.
+          </div>
+          <a href="https://wa.me/2348084494096" class="info-link" target="_blank">
+            Chat on WhatsApp
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Business -->
+        <div class="info-card">
+          <div class="info-card-header">
+            <div class="info-icon ii-amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+              </svg>
+            </div>
+            <div>
+              <div class="info-card-title">Business & Partnerships</div>
+              <div class="info-card-sub">For brands & integrations</div>
+            </div>
+          </div>
+          <div class="info-card-body">
+            Interested in integrating SafeGate into your platform, or exploring a partnership?
+          </div>
+          <a href="mailto:business@safegate.com.ng" class="info-link">
+            business@safegate.com.ng
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Socials -->
+        <div class="socials-card">
+          <div class="socials-label">Find us on</div>
+          <div class="social-links">
+            <a href="https://instagram.com/safegate_tech" class="social-item" target="_blank">
+              <div class="social-icon si-ig">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                </svg>
+              </div>
+              <div class="social-info">
+                <span class="social-name">Instagram</span>
+                <span class="social-handle">@safegate_tech</span>
+              </div>
+            </a>
+            <a href="https://x.com/safegate_ng" class="social-item" target="_blank">
+              <div class="social-icon si-x">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+              </div>
+              <div class="social-info">
+                <span class="social-name">X (Twitter)</span>
+                <span class="social-handle">@safegate_ng</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- FAQ mini -->
+        <div class="faq-mini">
+          <div class="faq-mini-title">Quick answers</div>
+          <div class="faq-mini-items">
+            <div class="faq-mini-item" onclick="toggleFaq(this)">
+              <div class="faq-mini-q">
+                <span>How long does dispute resolution take?</span>
+                <svg class="faq-mini-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <div class="faq-mini-a">Disputes are reviewed and resolved within 24 hours of submission. Both parties are notified of the outcome by email.</div>
+            </div>
+            <div class="faq-mini-item" onclick="toggleFaq(this)">
+              <div class="faq-mini-q">
+                <span>Can I get a refund if item isn't delivered?</span>
+                <svg class="faq-mini-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <div class="faq-mini-a">Yes. If the seller fails to deliver or delivers the wrong item and you raise a dispute with evidence, SafeGate will issue a full refund to you.</div>
+            </div>
+            <div class="faq-mini-item" onclick="toggleFaq(this)">
+              <div class="faq-mini-q">
+                <span>What is the escrow fee?</span>
+                <svg class="faq-mini-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <div class="faq-mini-a">SafeGate charges a 1.5% escrow fee (₦200 minimum) on every transaction. This is added to the product price and paid by the buyer. Paystack's processing fee is separate.</div>
+            </div>
+            <div class="faq-mini-item" onclick="toggleFaq(this)">
+              <div class="faq-mini-q">
+                <span>How do sellers receive payment?</span>
+                <svg class="faq-mini-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <div class="faq-mini-a">Once a buyer confirms delivery, the admin reviews and manually releases funds to the seller's registered bank account. This happens within 24 hours of the buyer confirming delivery.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ══ FORM CARD ══ -->
+      <div class="form-card" id="formCard">
+
+        <div id="formInner">
+          <div class="form-card-header">
+            <div class="form-card-title">Send us a message</div>
+            <div class="form-card-sub">Fill in the form and we'll get back to you as soon as possible.</div>
+          </div>
+
+          <!-- Topic chips -->
+          <div class="topic-label">What's this about?</div>
+          <div class="topic-chips" id="topicChips">
+            <div class="topic-chip active" data-topic="general">General enquiry</div>
+            <div class="topic-chip" data-topic="support">Transaction support</div>
+            <div class="topic-chip" data-topic="dispute">Dispute help</div>
+            <div class="topic-chip" data-topic="seller">Seller account</div>
+            <div class="topic-chip" data-topic="buyer">Buyer account</div>
+            <div class="topic-chip" data-topic="partnership">Partnership</div>
+            <div class="topic-chip" data-topic="technical">Technical issue</div>
+          </div>
+
+          <!-- Name row -->
+          <div class="form-row">
+            <div class="form-group" style="margin-bottom:0">
+              <label class="form-label">First Name <span class="required">*</span></label>
+              <div class="input-wrap">
+                <div class="input-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                  </svg>
+                </div>
+                <input type="text" class="form-input" id="firstName" placeholder="e.g. Chukwuemeka" autocomplete="given-name"/>
+              </div>
+              <div class="field-error" id="firstNameErr">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                Please enter your first name
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:0">
+              <label class="form-label">Last Name <span class="required">*</span></label>
+              <div class="input-wrap">
+                <div class="input-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                  </svg>
+                </div>
+                <input type="text" class="form-input" id="lastName" placeholder="e.g. Okonkwo" autocomplete="family-name"/>
+              </div>
+              <div class="field-error" id="lastNameErr">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                Please enter your last name
+              </div>
+            </div>
+          </div>
+
+          <!-- Email + Phone row -->
+          <div class="form-row">
+            <div class="form-group" style="margin-bottom:0">
+              <label class="form-label">Email Address <span class="required">*</span></label>
+              <div class="input-wrap">
+                <div class="input-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+                  </svg>
+                </div>
+                <input type="email" class="form-input" id="email" placeholder="you@example.com" autocomplete="email"/>
+              </div>
+              <div class="field-error" id="emailErr">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                Please enter a valid email address
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:0">
+              <label class="form-label">Phone Number</label>
+              <div class="input-wrap">
+                <div class="input-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.82a16 16 0 0 0 5.55 5.55l1.79-1.79a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.02z"/>
+                  </svg>
+                </div>
+                <input type="tel" class="form-input" id="phone" placeholder="+234 800 000 0000" autocomplete="tel"/>
+              </div>
+            </div>
+          </div>
+
+          <!-- Role -->
+          <div class="form-group">
+            <label class="form-label">I am a <span class="required">*</span></label>
+            <div class="role-group">
+              <label class="role-option">
+                <input type="radio" name="role" value="buyer" checked/>
+                <div class="role-label">
+                  <div class="role-label-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+                      <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                    </svg>
+                  </div>
+                  <span class="role-label-text">Buyer</span>
+                </div>
+              </label>
+              <label class="role-option">
+                <input type="radio" name="role" value="seller"/>
+                <div class="role-label">
+                  <div class="role-label-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+                      <line x1="7" y1="7" x2="7.01" y2="7"/>
+                    </svg>
+                  </div>
+                  <span class="role-label-text">Seller</span>
+                </div>
+              </label>
+              <label class="role-option">
+                <input type="radio" name="role" value="other"/>
+                <div class="role-label">
+                  <div class="role-label-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"/>
+                      <line x1="12" y1="8" x2="12" y2="12"/>
+                      <line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>
+                  </div>
+                  <span class="role-label-text">Other</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Transaction ID (conditional) -->
+          <div class="form-group" id="txnGroup" style="display:none">
+            <label class="form-label">Transaction ID <span style="color:var(--text-3);font-weight:400">(optional)</span></label>
+            <div class="input-wrap">
+              <div class="input-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                  <line x1="3" y1="9" x2="21" y2="9"/>
+                  <line x1="3" y1="15" x2="21" y2="15"/>
+                  <line x1="9" y1="9" x2="9" y2="21"/>
+                </svg>
+              </div>
+              <input type="text" class="form-input" id="txnId" placeholder="e.g. TXN-XXXXXXXX" autocomplete="off"/>
+            </div>
+          </div>
+
+          <!-- Message -->
+          <div class="form-group">
+            <label class="form-label">Message <span class="required">*</span></label>
+            <div class="input-wrap" style="position:relative">
+              <textarea class="form-textarea" id="message" placeholder="Describe your issue or question in detail. The more context you provide, the faster we can help you." maxlength="1000" oninput="updateCharCount()"></textarea>
+            </div>
+            <div class="char-count" id="charCount">0 / 1000</div>
+            <div class="field-error" id="messageErr">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Please enter your message (at least 20 characters)
+            </div>
+          </div>
+
+          <!-- Attachment -->
+          <div class="form-group">
+            <label class="form-label">Attachment <span style="color:var(--text-3);font-weight:400">(optional)</span></label>
+            <div class="attachment-zone" onclick="document.getElementById('fileInput').click()">
+              <input type="file" id="fileInput" style="display:none" accept="image/*,.pdf" onchange="handleFile(this)"/>
+              <div class="attachment-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+                </svg>
+              </div>
+              <div class="attachment-text" id="attachText"><strong>Click to upload</strong> or drag and drop</div>
+              <div class="attachment-note">PNG, JPG, PDF up to 5MB</div>
+            </div>
+          </div>
+
+          <!-- Consent -->
+          <div class="form-group">
+            <div class="consent-row" onclick="toggleConsent()">
+              <div class="consent-checkbox" id="consentBox">
+                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="2 6 5 9 10 3"/>
+                </svg>
+              </div>
+              <div class="consent-text">
+                I agree to SafeGate's <a href="privacy-policy.html" target="_blank">Privacy Policy</a> and consent to my data being used to respond to this enquiry.
+              </div>
+            </div>
+            <div class="field-error" id="consentErr">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Please accept the privacy policy to continue
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <div class="submit-row">
+            <div class="submit-note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              Your data is safe with us
+            </div>
+            <button class="submit-btn" id="submitBtn" onclick="handleSubmit()">
+              <span class="btn-text">Send Message</span>
+              <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+              <div class="btn-spinner"></div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Success state -->
+        <div class="form-success" id="formSuccess">
+          <div class="success-ring">
+            <svg class="check-svg" viewBox="0 0 52 52">
+              <circle class="check-circle" cx="26" cy="26" r="24" fill="none"/>
+              <path class="check-path" fill="none" d="M14 27l7 7 16-16"/>
+            </svg>
+          </div>
+          <div class="success-title">Message Sent!</div>
+          <div class="success-body">
+            Thanks for reaching out. We've received your message and will get back to you within 24 hours.
+          </div>
+          <div class="success-ref" id="successRef">REF-000000</div>
+          <a href="index.html" class="success-back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+            </svg>
+            Back to Home
+          </a>
+        </div>
+
+      </div><!-- /form-card -->
+    </div><!-- /contact-grid -->
+  </div><!-- /page -->
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-copy">© 2026 SafeGate Tech Innovations (STI). All rights reserved.</div>
+    <div class="footer-links">
+      <a href="trust-safety.html">Trust &amp; Safety</a>
+      <a href="support.html">Support</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="dispute-policy.html">Dispute Policy</a>
+    </div>
+  </footer>
+
+  <script>
+  (() => {
+    'use strict'
+
+    // ── THEME ────────────────────────────────────────────
+    const html   = document.documentElement
+    const toggle = document.getElementById('themeToggle')
+    const sun    = document.getElementById('iconSun')
+    const moon   = document.getElementById('iconMoon')
+
+    function setTheme(t) {
+      html.setAttribute('data-theme', t)
+      localStorage.setItem('sg-theme', t)
+      sun.style.display  = t === 'light' ? 'block' : 'none'
+      moon.style.display = t === 'dark'  ? 'block' : 'none'
+    }
+
+    setTheme(localStorage.getItem('sg-theme') || 'dark')
+    toggle.addEventListener('click', () => {
+      setTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark')
+    })
+
+    // ── TOPIC CHIPS ──────────────────────────────────────
+    const chips   = document.querySelectorAll('.topic-chip')
+    const txnGroup = document.getElementById('txnGroup')
+    let   activeTopic = 'general'
+
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => c.classList.remove('active'))
+        chip.classList.add('active')
+        activeTopic = chip.dataset.topic
+
+        // Show transaction ID for relevant topics
+        const showTxn = ['support','dispute','seller','buyer'].includes(activeTopic)
+        txnGroup.style.display = showTxn ? 'flex' : 'none'
+      })
+    })
+
+    // ── FAQ MINI ─────────────────────────────────────────
+    window.toggleFaq = function(el) {
+      const isOpen = el.classList.contains('open')
+      document.querySelectorAll('.faq-mini-item').forEach(i => i.classList.remove('open'))
+      if (!isOpen) el.classList.add('open')
+    }
+
+    // ── CHAR COUNT ───────────────────────────────────────
+    window.updateCharCount = function() {
+      const ta  = document.getElementById('message')
+      const el  = document.getElementById('charCount')
+      const len = ta.value.length
+      el.textContent = `${len} / 1000`
+      el.className   = 'char-count' + (len > 900 ? ' over' : len > 750 ? ' warn' : '')
+    }
+
+    // ── CONSENT ──────────────────────────────────────────
+    let consentChecked = false
+    window.toggleConsent = function() {
+      consentChecked = !consentChecked
+      document.getElementById('consentBox').classList.toggle('checked', consentChecked)
+      if (consentChecked) hideErr('consentErr')
+    }
+
+    // ── FILE UPLOAD ──────────────────────────────────────
+    window.handleFile = function(input) {
+      const file = input.files[0]
+      if (!file) return
+      document.getElementById('attachText').innerHTML =
+        `<strong>${file.name}</strong> (${(file.size / 1024).toFixed(0)} KB)`
+    }
+
+    // ── DRAG & DROP ──────────────────────────────────────
+    const zone = document.querySelector('.attachment-zone')
+    zone.addEventListener('dragover', e => { e.preventDefault(); zone.style.borderColor = 'var(--blue)' })
+    zone.addEventListener('dragleave', () => { zone.style.borderColor = '' })
+    zone.addEventListener('drop', e => {
+      e.preventDefault()
+      zone.style.borderColor = ''
+      const file = e.dataTransfer.files[0]
+      if (file) {
+        document.getElementById('attachText').innerHTML =
+          `<strong>${file.name}</strong> (${(file.size / 1024).toFixed(0)} KB)`
+      }
+    })
+
+    // ── VALIDATION ───────────────────────────────────────
+    function showErr(id) { document.getElementById(id).classList.add('visible') }
+    function hideErr(id) { document.getElementById(id).classList.remove('visible') }
+    window.hideErr = hideErr
+
+    function setFieldState(inputId, errId, valid) {
+      const el = document.getElementById(inputId)
+      if (valid) { el.classList.remove('error'); hideErr(errId) }
+      else        { el.classList.add('error');    showErr(errId) }
+      return valid
+    }
+
+    // Live validation
+    ;['firstName','lastName','email','message'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => validateField(id))
+    })
+
+    function validateField(id) {
+      const val = document.getElementById(id).value.trim()
+      if (id === 'firstName')  return setFieldState('firstName',  'firstNameErr', val.length >= 2)
+      if (id === 'lastName')   return setFieldState('lastName',   'lastNameErr',  val.length >= 2)
+      if (id === 'email')      return setFieldState('email',      'emailErr',     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val))
+      if (id === 'message')    return setFieldState('message',    'messageErr',   val.length >= 20)
+    }
+
+    function validateAll() {
+      const a = validateField('firstName')
+      const b = validateField('lastName')
+      const c = validateField('email')
+      const d = validateField('message')
+      let   e = true
+      if (!consentChecked) { showErr('consentErr'); e = false }
+      return a && b && c && d && e
+    }
+
+    // ── SUBMIT ───────────────────────────────────────────
+    window.handleSubmit = function() {
+      if (!validateAll()) {
+        // Scroll to first error
+        const firstErr = document.querySelector('.form-input.error, .form-textarea.error')
+        if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' })
+        return
+      }
+
+      const btn = document.getElementById('submitBtn')
+      btn.classList.add('loading')
+      btn.disabled = true
+
+      // Simulate send (replace with real fetch to your backend)
+      setTimeout(() => {
+        document.getElementById('formInner').style.display = 'none'
+        const success = document.getElementById('formSuccess')
+        success.classList.add('visible')
+
+        // Generate ref
+        const ref = 'REF-' + Math.random().toString(36).substr(2,8).toUpperCase()
+        document.getElementById('successRef').textContent = ref
+      }, 1600)
+    }
+
+    // ── PHONE FORMATTING ─────────────────────────────────
+    document.getElementById('phone').addEventListener('input', function() {
+      let v = this.value.replace(/\D/g, '')
+      if (v.startsWith('0')) v = '234' + v.slice(1)
+      if (v.length > 0 && !v.startsWith('+')) v = '+' + v
+      // Don't overwrite if typing
+    })
+
+  })()
+  </script>
+</body>
+</html>

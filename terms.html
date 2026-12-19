@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <!-- Favicon / Home Screen Icons -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Terms & Conditions — SafeGate</title>
+  <meta name="description" content="The terms and conditions governing use of SafeGate's escrow platform for buyers and sellers."/>
+  <link rel="canonical" href="https://safegate.com.ng/terms.html"/>
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="SafeGate" />
+<meta property="og:locale" content="en_NG" />
+<meta property="og:title" content="Terms & Conditions — SafeGate" />
+<meta property="og:description" content="The terms and conditions governing use of SafeGate's escrow platform for buyers and sellers." />
+<meta property="og:url" content="https://safegate.com.ng/terms.html" />
+<meta property="og:image" content="https://safegate.com.ng/android-chrome-512x512.png" />
+<meta property="og:image:alt" content="SafeGate logo" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Terms & Conditions — SafeGate" />
+<meta name="twitter:description" content="The terms and conditions governing use of SafeGate's escrow platform for buyers and sellers." />
+<meta name="twitter:image" content="https://safegate.com.ng/android-chrome-512x512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="assets/css/styles.css?v=2"/>
+  <style>
+    /* ── LEGAL PAGE LAYOUT ── */
+    .legal-hero {
+      padding: 140px 0 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .legal-hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 400px;
+      background: radial-gradient(ellipse, rgba(94,104,230,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .legal-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 16px; border-radius: 999px;
+      border: 1px solid var(--border-hi); background: var(--blue-dim);
+      font-size: 0.78rem; color: var(--blue); font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .legal-hero h1 {
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800; color: var(--text-1);
+      margin-bottom: 14px;
+    }
+    .legal-hero p {
+      color: var(--text-2); font-size: 1rem; line-height: 1.7;
+      max-width: 520px; margin: 0 auto 24px;
+    }
+    .legal-meta {
+      display: inline-flex; align-items: center; gap: 20px;
+      padding: 10px 20px; border-radius: var(--radius-md);
+      background: var(--bg-card); border: 1px solid var(--border);
+      font-size: 0.82rem; color: var(--text-3);
+    }
+    .legal-meta span { display: flex; align-items: center; gap: 6px; }
+    .legal-meta i { color: var(--blue); }
+
+    /* ── LAYOUT ── */
+    .legal-layout {
+      max-width: 1100px; margin: 0 auto; padding: 0 28px 100px;
+      display: grid; grid-template-columns: 240px 1fr;
+      gap: 48px; align-items: start;
+    }
+
+    /* ── SIDEBAR TOC ── */
+    .toc-sidebar {
+      position: sticky; top: 100px;
+    }
+    .toc-label {
+      font-family: var(--font-head); font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text-3); margin-bottom: 14px;
+    }
+    .toc-list { display: flex; flex-direction: column; gap: 2px; }
+    .toc-list a {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 12px; border-radius: var(--radius-sm);
+      font-size: 0.83rem; color: var(--text-2); font-weight: 500;
+      transition: all var(--tr); border-left: 2px solid transparent;
+    }
+    .toc-list a:hover { color: var(--text-1); background: var(--bg-subtle); }
+    .toc-list a.active { color: var(--blue); border-left-color: var(--blue); background: var(--blue-dim); }
+    .toc-list a .toc-num {
+      font-family: var(--font-head); font-size: 0.68rem;
+      color: var(--text-3); font-weight: 700; min-width: 18px;
+    }
+
+    /* ── CONTENT ── */
+    .legal-content { min-width: 0; }
+    .legal-section {
+      margin-bottom: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--border);
+    }
+    .legal-section:last-child { border-bottom: none; margin-bottom: 0; }
+
+    .section-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--font-head); font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--blue); margin-bottom: 10px;
+    }
+    .section-tag::before {
+      content: ''; width: 14px; height: 2px;
+      background: var(--blue); border-radius: 2px;
+    }
+    .legal-section h2 {
+      font-family: var(--font-head); font-size: 1.4rem; font-weight: 700;
+      color: var(--text-1); margin-bottom: 16px; line-height: 1.3;
+    }
+    .legal-section p {
+      color: var(--text-2); font-size: 0.95rem; line-height: 1.8;
+      margin-bottom: 14px;
+    }
+    .legal-section p:last-child { margin-bottom: 0; }
+
+    .legal-list {
+      margin: 14px 0; padding-left: 0;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .legal-list li {
+      display: flex; gap: 12px; align-items: flex-start;
+      color: var(--text-2); font-size: 0.95rem; line-height: 1.7;
+    }
+    .legal-list li::before {
+      content: '';
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--blue); flex-shrink: 0; margin-top: 8px;
+    }
+
+    .legal-highlight {
+      padding: 18px 20px; border-radius: var(--radius-md);
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+      box-shadow: var(--glass-shadow);
+      border-left: 3px solid var(--blue);
+      color: var(--text-2); font-size: 0.92rem; line-height: 1.7;
+      margin: 20px 0;
+    }
+    .legal-highlight.amber { border-left-color: var(--amber); }
+    .legal-highlight.red { border-left-color: var(--red); }
+    .legal-highlight strong { color: var(--text-1); }
+
+    .legal-table {
+      width: 100%; border-collapse: collapse; margin: 20px 0;
+      font-size: 0.88rem;
+    }
+    .legal-table th {
+      padding: 12px 16px; text-align: left;
+      background: var(--bg-subtle); color: var(--text-1);
+      font-weight: 600; font-family: var(--font-head);
+      border-bottom: 1px solid var(--border);
+    }
+    .legal-table td {
+      padding: 12px 16px; color: var(--text-2);
+      border-bottom: 1px solid var(--border);
+      line-height: 1.6; vertical-align: top;
+    }
+    .legal-table tr:last-child td { border-bottom: none; }
+    .legal-table tr:hover td { background: var(--bg-subtle); }
+
+    /* ── CONTACT CARD ── */
+    .legal-contact-card {
+      margin-top: 60px; padding: 32px;
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+      box-shadow: var(--glass-shadow);
+      border-radius: var(--radius-lg); text-align: center;
+    }
+    .legal-contact-card h3 {
+      font-family: var(--font-head); font-size: 1.2rem; font-weight: 700;
+      color: var(--text-1); margin-bottom: 10px;
+    }
+    .legal-contact-card p { color: var(--text-2); font-size: 0.92rem; margin-bottom: 20px; }
+    .contact-links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .legal-layout { grid-template-columns: 1fr; gap: 32px; }
+      .toc-sidebar { position: static; }
+      .toc-list { flex-direction: row; flex-wrap: wrap; }
+      .toc-list a { font-size: 0.78rem; padding: 6px 10px; }
+      .legal-hero { padding: 120px 0 40px; }
+    }
+
+    /* Browsers without backdrop-filter support fall back to a solid card. */
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .legal-highlight, .legal-contact-card { background: var(--bg-card); }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon"><i class="fas fa-shield-alt"></i></div>
+        <span class="logo-text">Safe<span>Gate</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html#how">How It Works</a></li>
+        <li><a href="index.html#who">For You</a></li>
+        <li><a href="index.html#security">Security</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <i class="fas fa-sun" id="themeIcon"></i>
+        </button>
+        <a href="auth.html" class="btn-ghost">Login</a>
+        <a href="auth.html" class="btn-primary">Get Started</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE OVERLAY -->
+  <div class="mob-overlay" id="mobile-overlay">
+    <div class="mob-header">
+      <span class="mob-logo">Safe<span>Gate</span></span>
+      <div class="mob-controls">
+        <button class="mob-theme-btn" id="mobThemeBtn"><i class="fas fa-sun" id="mobThemeIcon"></i></button>
+        <button class="mob-close" id="closeMenu"><i class="fas fa-times"></i></button>
+      </div>
+    </div>
+    <nav class="mob-nav">
+      <a href="index.html#how"><span>01</span> How It Works</a>
+      <a href="index.html#who"><span>02</span> For You</a>
+      <a href="index.html#security"><span>03</span> Security</a>
+      <a href="index.html#faq"><span>04</span> FAQ</a>
+      <a href="terms.html"><span>05</span> Terms &amp; Conditions</a>
+      <a href="privacy-policy.html"><span>06</span> Privacy Policy</a>
+      <a href="dispute-policy.html"><span>07</span> Dispute Policy</a>
+      <a href="trust-safety.html"><span>08</span> Trust &amp; Safety</a>
+      <a href="contact.html"><span>09</span> Contact</a>
+    </nav>
+    <div class="mob-ctas">
+      <a href="auth.html" class="btn-ghost">Login</a>
+      <a href="auth.html" class="btn-primary">Get Started</a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="legal-hero">
+    <div class="container">
+      <div class="legal-badge"><i class="fas fa-file-contract"></i> Legal Document</div>
+      <h1>Terms & Conditions</h1>
+      <p>Please read these terms carefully before using SafeGate. By creating an account or making a transaction, you agree to be bound by these terms.</p>
+      <div class="legal-meta">
+        <span><i class="fas fa-calendar-alt"></i> Effective: April 1, 2025</span>
+        <span><i class="fas fa-sync-alt"></i> Last Updated: November 2026</span>
+        <span><i class="fas fa-map-marker-alt"></i> Governed by Nigerian Law</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT -->
+  <div class="legal-layout">
+
+    <!-- TOC SIDEBAR -->
+    <aside class="toc-sidebar">
+      <p class="toc-label">On this page</p>
+      <nav class="toc-list" id="toc">
+        <a href="#acceptance" class="active"><span class="toc-num">01</span> Acceptance</a>
+        <a href="#platform"><span class="toc-num">02</span> The Platform</a>
+        <a href="#accounts"><span class="toc-num">03</span> Accounts</a>
+        <a href="#transactions"><span class="toc-num">04</span> Transactions</a>
+        <a href="#payments"><span class="toc-num">05</span> Payments & Fees</a>
+        <a href="#obligations"><span class="toc-num">06</span> Obligations</a>
+        <a href="#prohibited"><span class="toc-num">07</span> Prohibited Acts</a>
+        <a href="#liability"><span class="toc-num">08</span> Liability</a>
+        <a href="#termination"><span class="toc-num">09</span> Termination</a>
+        <a href="#governing"><span class="toc-num">10</span> Governing Law</a>
+        <a href="#contact"><span class="toc-num">11</span> Contact</a>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="legal-content">
+
+      <div class="legal-section" id="acceptance">
+        <div class="section-tag">Section 01</div>
+        <h2>Acceptance of Terms</h2>
+        <p>These Terms and Conditions ("Terms") govern your access to and use of SafeGate ("Platform", "we", "us", "our"), operated by JKB Global. By registering an account, initiating a transaction, or accessing any part of SafeGate, you confirm that you have read, understood, and agree to be legally bound by these Terms.</p>
+        <p>If you do not agree to any part of these Terms, you must not use SafeGate. Continued use of the platform after any updates to these Terms constitutes your acceptance of the revised Terms.</p>
+        <div class="legal-highlight">
+          <strong>Minimum Age:</strong> You must be at least 18 years old to use SafeGate. By using the platform, you represent that you meet this requirement. SafeGate reserves the right to request age verification at any time.
+        </div>
+      </div>
+
+      <div class="legal-section" id="platform">
+        <div class="section-tag">Section 02</div>
+        <h2>The SafeGate Platform</h2>
+        <p>SafeGate is a digital escrow service designed to facilitate safe transactions between buyers and sellers in Nigerian social commerce. We act as a neutral third party that holds buyer funds securely until delivery is confirmed, then releases payment to the seller.</p>
+        <p>SafeGate is <strong>not</strong> a bank, financial institution, or payment processor. We are a technology platform that facilitates escrow transactions using Paystack as our licensed payment processing partner.</p>
+        <div class="legal-highlight amber">
+          <strong>Important:</strong> SafeGate does not guarantee the quality, safety, legality, or accuracy of any product or service listed on the platform. We are not responsible for the actions of buyers or sellers — we facilitate the transaction process only.
+        </div>
+        <p>The platform is available 24/7 subject to maintenance windows. We do not guarantee uninterrupted access and will not be liable for downtime caused by technical issues, third-party service failures, or scheduled maintenance.</p>
+      </div>
+
+      <div class="legal-section" id="accounts">
+        <div class="section-tag">Section 03</div>
+        <h2>User Accounts & Registration</h2>
+        <p>To use SafeGate as a buyer or seller, you must create an account with accurate and complete information. You are responsible for maintaining the security of your account credentials.</p>
+        <ul class="legal-list">
+          <li>You must provide a valid Nigerian phone number and email address during registration.</li>
+          <li>You may not create more than one account per person or business entity.</li>
+          <li>You must notify us immediately if you suspect unauthorized access to your account.</li>
+          <li>SafeGate reserves the right to verify your identity at any time using government-issued ID.</li>
+          <li>Sellers must provide valid bank account details before creating any transaction.</li>
+          <li>Account sharing with third parties is strictly prohibited.</li>
+        </ul>
+        <p>SafeGate reserves the right to suspend or permanently ban any account that violates these Terms, engages in fraudulent activity, or provides false registration information — without prior notice and without refund of any platform fees paid.</p>
+      </div>
+
+      <div class="legal-section" id="transactions">
+        <div class="section-tag">Section 04</div>
+        <h2>Transactions & Escrow Flow</h2>
+        <p>All transactions on SafeGate follow a strict sequential flow. No stage may be skipped. Attempting to circumvent this flow — including arranging payment outside of SafeGate after initiating a transaction — is a serious violation of these Terms.</p>
+
+        <table class="legal-table">
+          <thead>
+            <tr>
+              <th>Stage</th>
+              <th>Who Acts</th>
+              <th>Time Limit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Transaction Created</td><td>Seller</td><td>No limit</td></tr>
+            <tr><td>Buyer Payment</td><td>Buyer</td><td>Link valid for 72 hours</td></tr>
+            <tr><td>Seller Ships Item</td><td>Seller</td><td>Within 24–48 hours of payment</td></tr>
+            <tr><td>Buyer Confirms / Disputes</td><td>Buyer</td><td>Within 7 days of dispatch — after which the transaction auto-completes</td></tr>
+            <tr><td>Admin Releases Funds</td><td>Admin</td><td>Within 24 hours of confirmation</td></tr>
+          </tbody>
+        </table>
+
+        <div class="legal-highlight red">
+          <strong>Late response policy:</strong> If the buyer fails to confirm receipt or raise a dispute within the required window, SafeGate reserves the right to automatically approve fund release to the seller. If the seller fails to ship within the stated window, the buyer may contact Support to request a refund, which the SafeGate team will review.
+        </div>
+      </div>
+
+      <div class="legal-section" id="payments">
+        <div class="section-tag">Section 05</div>
+        <h2>Payments & Fees</h2>
+        <p>All payments on SafeGate are processed in Nigerian Naira (NGN) through Paystack, our licensed payment partner. By making a payment, you agree to Paystack's terms of service in addition to ours.</p>
+        <p>SafeGate charges an escrow service fee of <strong>1.5%</strong> of the transaction value (₦200 minimum), added to the buyer's total at checkout. This fee is non-refundable in the event of a successful transaction. In the event of a refund, the escrow fee may be partially or fully refunded at SafeGate's discretion.</p>
+        <ul class="legal-list">
+          <li>Paystack's own transaction fee (1.5% + ₦100, capped at ₦2,000) is separate from our fee and is borne by SafeGate internally.</li>
+          <li>Fund releases to sellers are processed manually by admin at MVP stage. Automated payouts will be introduced in a future update.</li>
+          <li>SafeGate does not charge sellers any fee for receiving funds — only buyers pay the escrow fee.</li>
+          <li>All fees are displayed clearly before payment is completed. By proceeding, you accept the stated fees.</li>
+        </ul>
+        <div class="legal-highlight">
+          <strong>Payment Security:</strong> SafeGate never stores card details. All payment data is handled exclusively by Paystack, a PCI-DSS compliant payment processor. We verify all payments via cryptographically signed webhooks before updating any transaction status.
+        </div>
+      </div>
+
+      <div class="legal-section" id="obligations">
+        <div class="section-tag">Section 06</div>
+        <h2>User Obligations</h2>
+        <p>By using SafeGate, both buyers and sellers agree to the following obligations:</p>
+
+        <p><strong style="color: var(--text-1);">Sellers must:</strong></p>
+        <ul class="legal-list">
+          <li>Accurately describe all products and services in transaction details.</li>
+          <li>Ship items within 24–48 hours of receiving payment confirmation.</li>
+          <li>Upload valid proof of dispatch (tracking number or dispatch receipt) to the platform.</li>
+          <li>Respond to dispute evidence requests within the timeframes specified by admin.</li>
+          <li>Maintain valid bank account details for fund disbursement.</li>
+        </ul>
+
+        <p style="margin-top: 16px;"><strong style="color: var(--text-1);">Buyers must:</strong></p>
+        <ul class="legal-list">
+          <li>Confirm receipt or raise a dispute within 7 days of the seller marking the item as shipped. If neither happens, the transaction completes automatically and the seller's payout is queued for release.</li>
+          <li>Provide honest and accurate information when raising disputes.</li>
+          <li>Submit photographic or documentary evidence via a Support ticket when claiming non-delivery or wrong item.</li>
+          <li>Not initiate chargebacks through their bank while a SafeGate dispute is in progress.</li>
+        </ul>
+      </div>
+
+      <div class="legal-section" id="prohibited">
+        <div class="section-tag">Section 07</div>
+        <h2>Prohibited Activities</h2>
+        <p>The following activities are strictly prohibited on SafeGate and will result in immediate account suspension, permanent banning, and where applicable, legal action:</p>
+        <ul class="legal-list">
+          <li>Providing false transaction details, fake product descriptions, or misleading information.</li>
+          <li>Arranging payment directly with the other party after initiating a SafeGate transaction (bypassing escrow).</li>
+          <li>Initiating fraudulent chargebacks through card networks while a dispute is active on SafeGate.</li>
+          <li>Creating multiple accounts to evade a ban or circumvent platform restrictions.</li>
+          <li>Using SafeGate for transactions involving illegal goods, counterfeit products, or prohibited services.</li>
+          <li>Attempting to manipulate, hack, or exploit any part of the SafeGate platform or API.</li>
+          <li>Harassing, threatening, or abusing other users or SafeGate staff.</li>
+          <li>Colluding with another party to defraud SafeGate or other users.</li>
+        </ul>
+        <div class="legal-highlight red">
+          <strong>Zero tolerance:</strong> SafeGate maintains a zero-tolerance policy for fraud. Evidence of any prohibited activity will be reported to appropriate Nigerian law enforcement agencies, including the EFCC, where applicable.
+        </div>
+
+        <h3 class="legal-sub" id="fraud-liability" style="margin-top:28px">Fraud and Financial Liability</h3>
+        <p>Where SafeGate determines, following a review of the available evidence, that a Buyer or Seller has committed or participated in fraud through the Platform, the following provisions apply:</p>
+        <ul class="legal-list">
+          <li><span><strong>Liability for the loss.</strong> The responsible party is liable to SafeGate for a sum equal to the full financial loss suffered by the affected user (the &ldquo;victim&rdquo;), and SafeGate may demand payment of that sum from the responsible party.</span></li>
+          <li><span><strong>Recovery.</strong> SafeGate may recover amounts due under this section by any lawful means. This includes withholding or setting off funds held in the responsible party&rsquo;s SafeGate account or due to them from other transactions, and pursuing civil recovery.</span></li>
+          <li><span><strong>Reimbursement of the victim.</strong> Sums recovered under this section may be applied towards reimbursing the victim in accordance with SafeGate&rsquo;s dispute resolution process. Recovery is subject to the amount actually collected and does not oblige SafeGate to compensate any user from its own funds.</span></li>
+          <li><span><strong>Additional measures.</strong> This liability is in addition to account suspension or permanent termination, referral to law enforcement and regulatory authorities, and any other remedy available to SafeGate or to the victim under Nigerian law.</span></li>
+          <li><span><strong>Fair process.</strong> Before a determination is made, the affected party will be notified and given a reasonable opportunity to respond through SafeGate&rsquo;s dispute process, except where notice would prejudice an investigation or where the law requires otherwise.</span></li>
+        </ul>
+      </div>
+
+      <div class="legal-section" id="liability">
+        <div class="section-tag">Section 08</div>
+        <h2>Limitation of Liability</h2>
+        <p>SafeGate's role is limited to holding and releasing funds based on transaction outcomes. We are not liable for:</p>
+        <ul class="legal-list">
+          <li>The quality, condition, or accuracy of products or services transacted through the platform.</li>
+          <li>Losses arising from delays by third-party logistics or courier services.</li>
+          <li>Losses caused by user error, including incorrect bank account details provided by sellers.</li>
+          <li>Service interruptions caused by Paystack, Supabase, or other third-party providers.</li>
+          <li>Indirect, consequential, or punitive damages of any kind.</li>
+        </ul>
+        <p>In no event shall SafeGate's total liability to any user exceed the value of the transaction in dispute. This limitation applies regardless of the form of action — whether in contract, tort, or otherwise.</p>
+      </div>
+
+      <div class="legal-section" id="termination">
+        <div class="section-tag">Section 09</div>
+        <h2>Account Suspension & Termination</h2>
+        <p>SafeGate reserves the right to suspend or permanently terminate any account at any time, with or without notice, for the following reasons:</p>
+        <ul class="legal-list">
+          <li>Violation of any provision of these Terms.</li>
+          <li>Suspected fraudulent, abusive, or illegal activity.</li>
+          <li>Chargebacks initiated against SafeGate through card networks.</li>
+          <li>Failure to respond to admin verification requests within stated timeframes.</li>
+          <li>Any activity that SafeGate reasonably believes poses a risk to the platform or its users.</li>
+        </ul>
+        <p>Upon termination, any pending transactions will be reviewed by admin. Funds held in escrow will be disbursed based on the evidence available at the time of termination. SafeGate is not obligated to reinstate any terminated account.</p>
+      </div>
+
+      <div class="legal-section" id="governing">
+        <div class="section-tag">Section 10</div>
+        <h2>Governing Law & Disputes</h2>
+        <p>These Terms are governed by and construed in accordance with the laws of the Federal Republic of Nigeria. Any legal dispute arising from your use of SafeGate shall be subject to the exclusive jurisdiction of Nigerian courts.</p>
+        <p>Before initiating any legal proceedings, users agree to first attempt resolution through SafeGate's internal dispute process. SafeGate will make reasonable efforts to resolve complaints fairly within the timeframes outlined in our Dispute Policy.</p>
+        <div class="legal-highlight">
+          <strong>Amendments:</strong> SafeGate reserves the right to update these Terms at any time. Material changes will be communicated to registered users via email. Continued use of the platform after notification constitutes acceptance of the updated Terms.
+        </div>
+      </div>
+
+      <div class="legal-section" id="contact">
+        <div class="section-tag">Section 11</div>
+        <h2>Contact & Legal Notices</h2>
+        <p>For questions, concerns, or formal legal notices related to these Terms, please contact us through the following channels. We will respond to all formal inquiries within 5 business days.</p>
+      </div>
+
+      <div class="legal-contact-card">
+        <h3>Questions about these Terms?</h3>
+        <p>Our team is available to clarify any aspect of our Terms & Conditions. Reach us through any of the channels below.</p>
+        <div class="contact-links">
+          <a href="support.html" class="btn-primary"><i class="fas fa-headset"></i> Open a Support Ticket</a>
+          <a href="mailto:safe.gate@outlook.com" class="btn-ghost"><i class="fas fa-envelope"></i> safe.gate@outlook.com</a>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <div class="logo-icon sm"><i class="fas fa-shield-alt"></i></div>
+            Safe<span>Gate</span>
+          </div>
+          <p>Nigeria's secure escrow service for WhatsApp and Instagram commerce. Buy and sell with confidence.</p>
+          <div class="footer-trust"><i class="fas fa-lock"></i> Payments secured by Paystack</div>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <a href="index.html#how">How It Works</a>
+          <a href="index.html#who">For Sellers</a>
+          <a href="index.html#who">For Buyers</a>
+          <a href="index.html#security">Security</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="trust-safety.html">Trust & Safety</a>
+          <a href="terms.html">Terms & Conditions</a>
+          <a href="dispute-policy.html">Dispute Policy</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="support.html">Contact Us</a>
+        </div>
+        <div class="footer-col">
+          <h4>Get Started</h4>
+          <a href="auth.html">Sell Safely</a>
+          <a href="auth.html">Buy Safely</a>
+          <a href="auth.html">Login</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 SafeGate Tech Innovations (STI). All rights reserved.</p>
+        <div class="footer-links">
+          <a href="trust-safety.html">Trust & Safety</a>
+          <a href="terms.html">Terms</a>
+          <a href="dispute-policy.html">Dispute Policy</a>
+          <a href="privacy-policy.html">Privacy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    // TOC active state on scroll
+    const sections = document.querySelectorAll('.legal-section');
+    const tocLinks = document.querySelectorAll('.toc-list a');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          tocLinks.forEach(l => l.classList.remove('active'));
+          const active = document.querySelector(`.toc-list a[href="#${entry.target.id}"]`);
+          if (active) active.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    sections.forEach(s => observer.observe(s));
+  </script>
+</body>
+</html>

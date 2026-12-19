@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <!-- Favicon / Home Screen Icons -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SafeGate — My Transactions</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="assets/js/shipping-form.js?v=20261128"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <link rel="stylesheet" href="assets/css/dashboard-seller.css"/>
+  <style>
+    /* Page-specific overrides */
+    .txn-full-table { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+    .txn-toolbar { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--border); gap: 12px; flex-wrap: wrap; }
+    .txn-toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .filter-tabs { display: flex; gap: 4px; background: var(--bg-subtle); border-radius: var(--radius-md); padding: 3px; }
+    .filter-tab { padding: 6px 12px; border-radius: 7px; font-size: 0.78rem; font-weight: 500; color: var(--text-muted); transition: all var(--tr); cursor: pointer; border: none; background: none; font-family: var(--font-body); }
+    .filter-tab:hover { color: var(--text-primary); }
+    .filter-tab.active { background: var(--blue); color: #fff; }
+    .txn-count { font-size: 0.82rem; color: var(--text-muted); }
+    .full-table { width: 100%; border-collapse: collapse; }
+    .full-table thead tr { background: var(--bg-subtle); }
+    .full-table th { padding: 11px 16px; text-align: left; font-size: 0.7rem; font-weight: 600; color: var(--text-muted); letter-spacing: 0.07em; text-transform: uppercase; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    .full-table td { padding: 14px 16px; font-size: 0.84rem; color: var(--text-body); border-bottom: 1px solid var(--border); vertical-align: middle; }
+    .full-table tbody tr { transition: background var(--tr); cursor: pointer; }
+    .full-table tbody tr:hover { background: var(--bg-subtle); }
+    .full-table tbody tr:last-child td { border-bottom: none; }
+    .col-product { font-weight: 600; color: var(--text-primary); max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .col-amount { font-family: var(--font-head); font-weight: 700; color: var(--text-primary); }
+    .col-buyer { font-size: 0.8rem; max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .col-id { font-family: monospace; font-size: 0.74rem; color: var(--text-muted); }
+    .table-wrap { overflow-x: auto; }
+    .table-pagination { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--text-muted); }
+    .page-btns { display: flex; gap: 6px; }
+    .page-btn { width: 32px; height: 32px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg-subtle); color: var(--text-muted); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all var(--tr); }
+    .page-btn:hover:not(:disabled) { border-color: var(--blue); color: var(--blue); }
+    .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .empty-table { padding: 60px 24px; text-align: center; color: var(--text-muted); }
+    .empty-table svg { opacity: 0.4; margin-bottom: 12px; }
+    .empty-table h3 { font-family: var(--font-head); color: var(--text-primary); margin-bottom: 6px; font-size: 1.05rem; }
+    .table-loading-row { padding: 48px; text-align: center; }
+    .action-row { display: flex; gap: 4px; }
+    .row-btn { width: 28px; height: 28px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg-subtle); color: var(--text-muted); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all var(--tr); }
+    .row-btn:hover { border-color: var(--blue); color: var(--blue); }
+    .row-btn.ship:hover { border-color: var(--success); color: var(--success); }
+    @media (max-width: 768px) {
+      .txn-toolbar { flex-direction: column; align-items: stretch; }
+      .txn-toolbar-left { flex-direction: column; align-items: stretch; }
+      .filter-tabs { overflow-x: auto; }
+      /* Override dashboard-seller.css which hides .table-wrap on mobile */
+      .table-wrap { display: block !important; overflow-x: auto; }
+    }
+  </style>
+<link rel="stylesheet" href="assets/css/gate-glass.css?v=2">
+<link rel="stylesheet" href="assets/css/seller-transactions.css?v=1">
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <svg class="logo-shield" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M16 3L5 7.5V15C5 21.075 9.85 26.745 16 28.5C22.15 26.745 27 21.075 27 15V7.5L16 3Z" fill="currentColor" opacity="0.15"/>
+        <path d="M16 3L5 7.5V15C5 21.075 9.85 26.745 16 28.5C22.15 26.745 27 21.075 27 15V7.5L16 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M11.5 15.5L14.5 18.5L20.5 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="logo-text">Safe<span>Gate</span></span>
+    </div>
+    <nav class="sidebar-nav" aria-label="Seller navigation">
+      <div class="nav-section-label">Main</div>
+      <a href="dashboard-seller.html" class="nav-item" data-tooltip="Dashboard">
+        <span class="nav-icon"><i data-lucide="layout-dashboard" width="18" height="18"></i></span>
+        <span class="nav-label">Dashboard</span>
+      </a>
+      <a href="dashboard-seller-new.html" class="nav-item" data-tooltip="New Transaction">
+        <span class="nav-icon"><i data-lucide="plus-circle" width="18" height="18"></i></span>
+        <span class="nav-label">New Transaction</span>
+      </a>
+      <a href="seller-transactions.html" class="nav-item active" data-tooltip="Transactions">
+        <span class="nav-icon"><i data-lucide="receipt" width="18" height="18"></i></span>
+        <span class="nav-label">Transactions</span>
+        <span class="nav-active-bar"></span>
+      </a>
+      <a href="seller-earnings.html" class="nav-item" data-tooltip="Earnings">
+        <span class="nav-icon"><i data-lucide="wallet" width="18" height="18"></i></span>
+        <span class="nav-label">Earnings</span>
+      </a>
+      <a href="store-manage.html" class="nav-item" data-tooltip="Online Store">
+        <span class="nav-icon"><i data-lucide="store" width="18" height="18"></i></span>
+        <span class="nav-label">Online Store</span>
+        <span class="nav-badge nav-badge-new">New</span>
+      </a>
+
+      <div class="nav-section-label" style="margin-top:16px">Account</div>
+      <a href="settings.html" class="nav-item" data-tooltip="Settings">
+        <span class="nav-icon"><i data-lucide="settings" width="18" height="18"></i></span>
+        <span class="nav-label">Settings</span>
+      </a>
+      <a href="support.html" class="nav-item" data-tooltip="Support">
+        <span class="nav-icon"><i data-lucide="life-buoy" width="18" height="18"></i></span>
+        <span class="nav-label">Support</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <a class="sidebar-avatar" id="sidebarAvatar" href="settings.html" title="Go to Settings">--</a>
+        <div class="sidebar-user-info">
+          <span class="sidebar-user-name" id="sidebarUserName">Loading...</span>
+          <span class="sidebar-user-role">Seller</span>
+        </div>
+      </div>
+      <button class="sidebar-logout" id="logoutBtn" title="Sign out" aria-label="Sign out">
+        <i data-lucide="log-out" width="16" height="16"></i>
+      </button>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="main-wrap">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menuToggle"><i data-lucide="menu" width="20" height="20"></i></button>
+        <div class="topbar-breadcrumb">
+          <span class="breadcrumb-parent"><a href="dashboard-seller.html">Dashboard</a></span>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-page">Transactions</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="theme-toggle" id="themeToggle">
+          <i data-lucide="sun" width="16" height="16" id="themeIconSun" style="display:none"></i>
+          <i data-lucide="moon" width="16" height="16" id="themeIconMoon"></i>
+        </button>
+        <a href="dashboard-seller-new.html" class="create-txn-btn">
+          <i data-lucide="plus" width="15" height="15"></i>
+          <span class="btn-label">New Transaction</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">All Transactions</h1>
+          <p class="page-subtitle">Complete history of every transaction you've created</p>
+        </div>
+      </div>
+
+      <div class="txn-full-table reveal">
+        <div class="txn-toolbar">
+          <div class="txn-toolbar-left">
+            <div class="filter-tabs" id="filterTabs">
+              <button class="filter-tab active" data-status="all">All <span class="pill-count" data-count="all">0</span></button>
+              <button class="filter-tab" data-status="pending">Pending <span class="pill-count" data-count="pending">0</span></button>
+              <button class="filter-tab" data-status="paid">Paid <span class="pill-count" data-count="paid">0</span></button>
+              <button class="filter-tab" data-status="shipped">Shipped <span class="pill-count" data-count="shipped">0</span></button>
+              <button class="filter-tab" data-status="completed">Completed <span class="pill-count" data-count="completed">0</span></button>
+              <button class="filter-tab" data-status="dispute">Dispute <span class="pill-count" data-count="dispute">0</span></button>
+            </div>
+            <div class="search-wrap">
+              <i data-lucide="search" width="14" height="14" class="search-icon"></i>
+              <input type="text" class="search-input" id="txnSearch" placeholder="Search transactions..."/>
+            </div>
+          </div>
+          <span class="txn-count" id="txnCount">—</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="full-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Product</th>
+                <th>Buyer</th>
+                <th>Amount</th>
+                <th>Fee</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="txnTableBody">
+              <tr class="state-row"><td colspan="8"><div class="table-loading-row"><div class="loading-spinner"></div></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-pagination" id="pagination" style="display:none">
+          <span id="pageInfo">—</span>
+          <div class="page-btns">
+            <button class="page-btn" id="prevBtn"><i data-lucide="chevron-left" width="14" height="14"></i></button>
+            <span id="pageLabel" style="align-self:center;font-size:0.82rem;min-width:60px;text-align:center">1 / 1</span>
+            <button class="page-btn" id="nextBtn"><i data-lucide="chevron-right" width="14" height="14"></i></button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Ship modal (same as dashboard) -->
+  <!-- Transaction details popup -->
+  <div class="modal-backdrop" id="detailBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="detailTitle">Transaction Details</h3>
+          <span class="modal-id" id="detailTxnId">--</span>
+        </div>
+        <button class="modal-close" id="detailClose" aria-label="Close details"><i data-lucide="x" width="18" height="18"></i></button>
+      </div>
+      <div class="modal-body" id="detailBody"></div>
+      <div class="modal-footer" id="detailFooter"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="shipBackdrop" aria-hidden="true">
+    <div class="modal modal-sm" role="dialog">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">Mark as Shipped</h3>
+          <span class="modal-id" id="shipModalId">--</span>
+        </div>
+        <button class="modal-close" id="shipClose"><i data-lucide="x" width="18" height="18"></i></button>
+      </div>
+      <div class="modal-body">
+        <div id="shipFormMount"></div>
+        <div class="field">
+          <label for="shipProofInput">Proof photo (required)</label>
+          <label class="dispatch-proof-dropzone" id="shipProofDropzone" for="shipProofInput">
+            <i data-lucide="camera" width="18" height="18"></i>
+            <span id="shipProofLabel">Upload a photo of the packaged item or your waybill</span>
+          </label>
+          <input type="file" id="shipProofInput" accept="image/png,image/jpeg,image/webp" hidden/>
+        </div>
+        <p class="field-hint">Required for every method. JPG, PNG or WebP, up to 5MB.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="shipCancel">Cancel</button>
+        <button class="btn btn-primary" id="shipConfirm">
+          <span class="btn-text"><i data-lucide="truck" width="14" height="14"></i> Mark as shipped</span>
+          <div class="btn-spinner"></div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" aria-live="polite">
+    <i data-lucide="check-circle" width="15" height="15"></i>
+    <span id="toastMsg">Done!</span>
+  </div>
+
+  <script>
+    // ── SUPABASE CLIENT ──────────────────────────────────────
+// IMPORTANT: Use the SAME values you put in auth.js
+const supabaseClient = window.supabase.createClient(
+  'https://wrhwppgboydcsljnkwtm.supabase.co', 
+  'sb_publishable_bskOb6jJOZqsFEmlXkhwiw_8QVyUmhb'
+)
+
+    let currentProfile = null
+    let allTxns = []
+    let filtered = []
+    let currentPage = 1
+    const PAGE_SIZE = 20
+    let activeFilter = 'all'
+    let searchQuery = ''
+    let shipTargetId = null
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      lucide.createIcons()
+      initTheme()
+      await checkAuth()
+    })
+
+    function initTheme() {
+      const t = localStorage.getItem('sg-theme') || 'dark'
+      document.documentElement.setAttribute('data-theme', t)
+      document.getElementById('themeIconSun').style.display  = t === 'dark' ? 'none' : 'block'
+      document.getElementById('themeIconMoon').style.display = t === 'dark' ? 'block' : 'none'
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme')
+        const next = cur === 'dark' ? 'light' : 'dark'
+        document.documentElement.setAttribute('data-theme', next)
+        document.getElementById('themeIconSun').style.display  = next === 'dark' ? 'none' : 'block'
+        document.getElementById('themeIconMoon').style.display = next === 'dark' ? 'block' : 'none'
+        localStorage.setItem('sg-theme', next)
+      })
+    }
+
+    async function checkAuth() {
+      const { data: { session } } = await supabaseClient.auth.getSession()
+      if (!session) { window.location.href = 'auth.html'; return }
+      const { data: p } = await supabaseClient.from('users').select('*').eq('auth_id', session.user.id).single()
+      if (!p || p.role !== 'seller') { window.location.href = 'auth.html'; return }
+      currentProfile = p
+      const initials = p.name.split(' ').map(w => w[0]).slice(0,2).join('').toUpperCase()
+      const sbAvatar = document.getElementById('sidebarAvatar')
+      if (p.avatar_url) {
+        sbAvatar.innerHTML = `<img src="${p.avatar_url}" alt="avatar" class="avatar-img">`
+        sbAvatar.classList.add('has-photo')
+      } else {
+        sbAvatar.textContent = initials
+      }
+      document.getElementById('sidebarUserName').textContent = p.name.split(' ')[0]
+      await loadTransactions()
+      initListeners()
+    }
+
+    async function loadTransactions() {
+      const { data } = await supabaseClient
+        .from('transactions')
+        .select('*')
+        .eq('seller_id', currentProfile.id)
+        .order('created_at', { ascending: false })
+      allTxns = data || []
+      applyFilters()
+    }
+
+    function applyFilters() {
+      filtered = allTxns.filter(t => {
+        const matchStatus = activeFilter === 'all' || t.status === activeFilter
+        const matchSearch = !searchQuery ||
+          t.product_name?.toLowerCase().includes(searchQuery) ||
+          t.buyer_email?.toLowerCase().includes(searchQuery) ||
+          shortId(t.id).toLowerCase().includes(searchQuery)
+        return matchStatus && matchSearch
+      })
+      currentPage = 1
+      // Filter-pill counts (display only)
+      document.querySelectorAll('[data-count]').forEach(el => {
+        const s = el.dataset.count
+        el.textContent = s === 'all' ? allTxns.length : allTxns.filter(t => t.status === s).length
+      })
+      renderTable()
+    }
+
+    function renderTable() {
+      const body = document.getElementById('txnTableBody')
+      const start = (currentPage - 1) * PAGE_SIZE
+      const page = filtered.slice(start, start + PAGE_SIZE)
+
+      document.getElementById('txnCount').textContent = `${filtered.length} transaction${filtered.length !== 1 ? 's' : ''}`
+
+      if (filtered.length === 0) {
+        body.innerHTML = `
+          <tr class="state-row"><td colspan="8">
+            <div class="empty-table">
+              <i data-lucide="receipt" width="40" height="40"></i>
+              <h3>${activeFilter === 'all' ? 'No transactions yet' : 'No ' + activeFilter + ' transactions'}</h3>
+              <p>${activeFilter === 'all' ? 'Create your first transaction to get started' : 'Try a different filter'}</p>
+            </div>
+          </td></tr>`
+        document.getElementById('pagination').style.display = 'none'
+        lucide.createIcons()
+        return
+      }
+
+      body.innerHTML = page.map(t => `
+        <tr class="txn-row" tabindex="0" role="button" aria-label="View details for ${escHtml(t.product_name)}" onclick="openDetail('${t.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDetail('${t.id}')}">
+          <td class="c-id" data-label="ID"><span class="col-id">${shortId(t.id)}</span></td>
+          <td class="c-product" data-label="Product"><span class="col-product" title="${escHtml(t.product_name)}">${escHtml(t.product_name)}</span></td>
+          <td class="c-buyer" data-label="Buyer"><span class="col-buyer">${escHtml(t.buyer_email)}</span></td>
+          <td class="c-amount" data-label="Amount"><span class="col-amount">${formatCurrency(t.amount)}</span></td>
+          <td class="c-fee" data-label="Fee">${formatCurrency(t.fee)}</td>
+          <td class="c-status" data-label="Status">${statusBadge(t.status)}</td>
+          <td class="c-date" data-label="Date" style="font-size:0.8rem;color:var(--text-muted);white-space:nowrap">
+            ${formatDate(t.created_at)}
+            ${t.status === 'shipped' && t.shipped_at ? `
+            <div style="font-size:0.72rem;color:var(--amber);margin-top:2px">
+              auto-completes ${formatDate(autoCompleteAt(t))}
+            </div>` : ''}
+          </td>
+          <td class="c-actions" data-label="Actions" onclick="event.stopPropagation()">
+            <div class="action-row">
+              <button class="row-btn" title="Copy payment link" onclick="copyLink('${t.unique_link}')">
+                <i data-lucide="link" width="13" height="13"></i>
+              </button>
+              ${t.status === 'paid' ? `
+              <button class="row-btn ship" title="Mark as shipped" onclick="openShipModal('${t.id}')">
+                <i data-lucide="truck" width="13" height="13"></i>
+              </button>` : ''}
+            </div>
+          </td>
+        </tr>
+      `).join('')
+
+      const total = Math.ceil(filtered.length / PAGE_SIZE)
+      const pag = document.getElementById('pagination')
+      pag.style.display = total > 1 ? 'flex' : 'none'
+      document.getElementById('pageInfo').textContent = `Showing ${start + 1}–${Math.min(start + PAGE_SIZE, filtered.length)} of ${filtered.length}`
+      document.getElementById('pageLabel').textContent = `${currentPage} / ${total}`
+      document.getElementById('prevBtn').disabled = currentPage === 1
+      document.getElementById('nextBtn').disabled = currentPage === total
+
+      lucide.createIcons()
+    }
+
+    // ── Transaction details popup ────────────────────────────
+    let detailOpener = null
+    function payUrl(uniqueLink) {
+      return window.location.origin + window.location.pathname.replace(/[^/]*$/, '') + 'pay.html?id=' + uniqueLink
+    }
+    function openDetail(id) {
+      const t = allTxns.find(x => x.id === id)
+      if (!t) return
+      detailOpener = document.activeElement
+      const link = payUrl(t.unique_link)
+      const item = (label, value, extra = '') => `
+        <div class="modal-detail-item" ${extra}>
+          <span class="modal-detail-label">${label}</span>
+          <span class="modal-detail-value">${value}</span>
+        </div>`
+
+      document.getElementById('detailTxnId').textContent = shortId(t.id)
+      document.getElementById('detailBody').innerHTML = `
+        <div class="modal-detail-grid">
+          ${item('Product', escHtml(t.product_name))}
+          ${item('Status', statusBadge(t.status))}
+          ${item('Buyer Email', escHtml(t.buyer_email))}
+          ${item('Buyer Phone', escHtml(t.buyer_phone || '—'))}
+          <div class="modal-detail-item"><span class="modal-detail-label">You receive</span><span class="modal-detail-value large">${formatCurrency(t.amount)}</span></div>
+          <div class="modal-detail-item"><span class="modal-detail-label">Buyer pays</span><span class="modal-detail-value large">${formatCurrency(t.total)}</span></div>
+          ${item('Escrow Fee', formatCurrency(t.fee))}
+          ${item('Date Created', formatDate(t.created_at))}
+          ${t.paid_at ? item('Paid', formatDate(t.paid_at)) : ''}
+          ${t.shipped_at ? item('Shipped', formatDate(t.shipped_at)) : ''}
+          ${t.completed_at ? item('Completed', formatDate(t.completed_at) + (t.auto_completed ? ' (auto)' : '')) : ''}
+          ${t.status === 'shipped' && t.shipped_at ? item('Auto-completes', formatDate(autoCompleteAt(t)) + ' unless the buyer confirms earlier', 'style="grid-column:1 / -1"') : ''}
+        </div>
+        ${t.line_items && t.line_items.length ? `
+        <div class="modal-divider"></div>
+        <div class="modal-detail-item" style="margin-bottom:16px">
+          <span class="modal-detail-label">Items (${t.line_items.length})</span>
+          <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">
+            ${t.line_items.map(i => `<div style="display:flex;justify-content:space-between;gap:12px;font-size:0.85rem">
+              <span class="modal-detail-value">${escHtml(i.name)} <span style="color:var(--text-muted)">× ${i.qty}</span></span>
+              <span class="modal-detail-value">${formatCurrency(i.price * i.qty)}</span></div>`).join('')}
+          </div>
+        </div>` : ''}
+        ${t.product_description ? `<div class="modal-divider"></div>
+        <div class="modal-detail-item" style="margin-bottom:16px"><span class="modal-detail-label">Description</span>
+          <span class="modal-detail-value" style="white-space:pre-wrap;font-size:0.85rem">${escHtml(t.product_description)}</span></div>` : ''}
+        ${t.shipping_details ? ShipForm.detailBlock(t) : (t.tracking_info ? `<div class="modal-detail-item" style="margin-bottom:16px"><span class="modal-detail-label">Tracking / Shipping Info</span>
+          <span class="modal-detail-value">${escHtml(t.tracking_info)}</span></div>` : '')}
+        ${ShipForm.addrBox(t.id, t.status)}
+        ${t.dispatch_proof_url ? `<div class="modal-detail-item" style="margin-bottom:16px"><span class="modal-detail-label">Proof of dispatch</span>
+          <a class="modal-detail-value" href="${escHtml(t.dispatch_proof_url)}" target="_blank" rel="noopener" style="color:var(--blue)">View proof ↗</a></div>` : ''}
+        ${t.status === 'dispute' ? `<div class="modal-divider"></div>
+        <p class="field-hint">A dispute is open on this order. Open your dashboard to read it and respond.</p>` : ''}
+        <div class="modal-divider"></div>
+        <div class="modal-detail-item">
+          <span class="modal-detail-label" style="margin-bottom:8px">Payment Link</span>
+          <div class="modal-link-box">
+            <span class="modal-link-text">${escHtml(link)}</span>
+            <button class="modal-copy-btn" type="button" onclick="copyLink('${t.unique_link}')"><i data-lucide="copy" width="13" height="13"></i> Copy</button>
+          </div>
+        </div>`
+
+      const footer = document.getElementById('detailFooter')
+      footer.innerHTML = ''
+      const btn = (cls, html, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.innerHTML = html; b.onclick = fn; footer.appendChild(b); return b }
+      if (t.status === 'paid') btn('btn-primary', '<i data-lucide="truck" width="15" height="15"></i><span class="btn-text">Mark as Shipped</span>', () => { closeDetail(); openShipModal(t.id) })
+      if (t.status === 'dispute') btn('btn-primary', '<span class="btn-text">Open dashboard to respond</span>', () => { window.location.href = 'dashboard-seller.html' })
+      btn('btn-secondary', '<i data-lucide="external-link" width="14" height="14"></i> Open payment link', () => window.open(link, '_blank', 'noopener'))
+      btn('btn-secondary', 'Close', closeDetail)
+
+      const bd = document.getElementById('detailBackdrop')
+      bd.setAttribute('aria-hidden', 'false'); bd.classList.add('visible')
+      document.body.style.overflow = 'hidden'
+      lucide.createIcons()
+      document.getElementById('detailClose').focus()
+    }
+    function closeDetail() {
+      const bd = document.getElementById('detailBackdrop')
+      bd.setAttribute('aria-hidden', 'true'); bd.classList.remove('visible')
+      document.body.style.overflow = ''
+      if (detailOpener && detailOpener.focus) detailOpener.focus()
+    }
+
+    function openShipModal(id) {
+      shipTargetId = id
+      document.getElementById('shipModalId').textContent = shortId(id)
+      ShipForm.mount(document.getElementById('shipFormMount')); ShipForm.reset()
+      shipProofFile = null; document.getElementById('shipProofInput').value = ''
+      const z = document.getElementById('shipProofDropzone'); z.classList.remove('has-file')
+      z.innerHTML = '<i data-lucide="camera" width="18" height="18"></i><span id="shipProofLabel">Upload a photo of the packaged item or your waybill</span>'
+      if (window.lucide) lucide.createIcons()
+      document.getElementById('shipBackdrop').setAttribute('aria-hidden','false')
+      document.getElementById('shipBackdrop').classList.add('visible')
+      document.body.style.overflow = 'hidden'
+    }
+
+    function closeShipModal() {
+      document.getElementById('shipBackdrop').setAttribute('aria-hidden','true')
+      document.getElementById('shipBackdrop').classList.remove('visible')
+      document.body.style.overflow = ''
+    }
+
+    let shipProofFile = null
+    async function compressProof(file) {
+      try {
+        if (file.size < 700 * 1024) return file
+        const bmp = await createImageBitmap(file)
+        const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height))
+        const c = document.createElement('canvas'); c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale)
+        c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height)
+        const blob = await new Promise(res => c.toBlob(res, 'image/jpeg', 0.82))
+        if (!blob || blob.size >= file.size) return file
+        return new File([blob], file.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' })
+      } catch (e) { return file }
+    }
+    document.getElementById('shipProofInput').addEventListener('change', (e) => {
+      const file = e.target.files[0]; const zone = document.getElementById('shipProofDropzone')
+      if (!file) { shipProofFile = null; zone.classList.remove('has-file'); return }
+      if (!/^image\/(jpeg|png|webp)$/i.test(file.type)) { showToast('Use a JPG, PNG or WebP photo.', true); e.target.value = ''; return }
+      if (file.size > 5 * 1024 * 1024) { showToast('Image must be under 5MB.', true); e.target.value = ''; return }
+      shipProofFile = file; zone.classList.add('has-file')
+      zone.innerHTML = `<img class="dispatch-proof-thumb" src="${URL.createObjectURL(file)}" alt=""/><span>${escHtml(file.name)}</span>`
+    })
+
+    async function confirmShip() {
+      const sf = ShipForm.collect()
+      if (!sf.ok) return showToast(sf.error, true)
+      if (!shipProofFile) return showToast('Please upload a photo of the packaged item or your waybill.', true)
+      const tracking = sf.summary
+      const btn = document.getElementById('shipConfirm')
+      btn.classList.add('loading'); btn.disabled = true
+
+      const proof = await compressProof(shipProofFile)
+      const path = `${shipTargetId}/${Date.now()}.${proof.name.split('.').pop().toLowerCase()}`
+      const up = await supabaseClient.storage.from('dispatch-proof').upload(path, proof, { contentType: proof.type })
+      if (up.error) { btn.classList.remove('loading'); btn.disabled = false; return showToast('Failed to upload the photo. Please try again.', true) }
+      const proofUrl = supabaseClient.storage.from('dispatch-proof').getPublicUrl(path).data.publicUrl
+
+      const { error } = await supabaseClient.from('transactions').update({
+        status: 'shipped',
+        tracking_info: tracking,
+        shipping_details: sf.details,
+        shipping_method: sf.method,
+        waybill_number: sf.waybill,
+        dispatch_proof_url: proofUrl,
+        shipped_at: new Date().toISOString()
+      }).eq('id', shipTargetId)
+
+      btn.classList.remove('loading'); btn.disabled = false
+      if (error) return showToast('Failed', true)
+      closeShipModal()
+      showToast('Marked as shipped!')
+      await loadTransactions()
+    }
+
+    function initListeners() {
+      document.getElementById('menuToggle').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.add('open')
+        document.getElementById('sidebarOverlay').classList.add('visible')
+        document.body.style.overflow = 'hidden'
+      })
+      document.getElementById('sidebarOverlay').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.remove('open')
+        document.getElementById('sidebarOverlay').classList.remove('visible')
+        document.body.style.overflow = ''
+      })
+      document.getElementById('logoutBtn').addEventListener('click', async () => {
+        await supabaseClient.auth.signOut()
+        window.location.href = 'auth.html'
+      })
+
+      document.querySelectorAll('.filter-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'))
+          tab.classList.add('active')
+          activeFilter = tab.dataset.status
+          applyFilters()
+        })
+      })
+
+      document.getElementById('txnSearch').addEventListener('input', e => {
+        searchQuery = e.target.value.toLowerCase()
+        applyFilters()
+      })
+
+      document.getElementById('prevBtn').addEventListener('click', () => { if (currentPage > 1) { currentPage--; renderTable() } })
+      document.getElementById('nextBtn').addEventListener('click', () => {
+        const total = Math.ceil(filtered.length / PAGE_SIZE)
+        if (currentPage < total) { currentPage++; renderTable() }
+      })
+
+      document.getElementById('shipClose').addEventListener('click', closeShipModal)
+      document.getElementById('shipCancel').addEventListener('click', closeShipModal)
+      document.getElementById('shipConfirm').addEventListener('click', confirmShip)
+      document.getElementById('detailClose').addEventListener('click', closeDetail)
+      document.getElementById('detailBackdrop').addEventListener('click', e => {
+        if (e.target === document.getElementById('detailBackdrop')) closeDetail()
+      })
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && document.getElementById('detailBackdrop').classList.contains('visible')) closeDetail()
+      })
+      document.getElementById('shipBackdrop').addEventListener('click', e => {
+        if (e.target === document.getElementById('shipBackdrop')) closeShipModal()
+      })
+
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeShipModal() })
+    }
+
+    function copyLink(uniqueLink) {
+      const base = window.location.origin + window.location.pathname.replace(/seller-transactions\.html.*$/, '')
+      const url = base + 'pay.html?id=' + uniqueLink
+      navigator.clipboard.writeText(url).then(() => showToast('Link copied!'))
+    }
+
+    function statusBadge(status) {
+      const map = { pending:'Awaiting Payment', paid:'Payment Held', shipped:'Shipped', completed:'Completed', dispute:'Disputed', frozen:'On Hold' }
+      return `<span class="badge badge-${status}"><span class="badge-dot"></span>${map[status] || status}</span>`
+    }
+
+    function formatCurrency(n) {
+      return '₦' + (parseFloat(n)||0).toLocaleString('en-NG', { minimumFractionDigits:2, maximumFractionDigits:2 })
+    }
+
+    function formatDate(s) {
+      if (!s) return '—'
+      return new Date(s).toLocaleDateString('en-NG', { day:'numeric', month:'short', year:'numeric' })
+    }
+
+    function shortId(id) { return 'TXN-' + (id||'').slice(0,8).toUpperCase() }
+
+    // Inspection window — keep in sync with supabase/auto_complete_shipped.sql
+    const AUTO_COMPLETE_DAYS = 7
+    function autoCompleteAt(t) {
+      if (!t.shipped_at) return null
+      return new Date(new Date(t.shipped_at).getTime() + AUTO_COMPLETE_DAYS * 86400000)
+    }
+
+    function escHtml(s) {
+      return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')
+    }
+
+    function showToast(msg, isError) {
+      const t = document.getElementById('toast')
+      document.getElementById('toastMsg').textContent = msg
+      t.classList.toggle('error', !!isError)
+      t.classList.add('show')
+      setTimeout(() => t.classList.remove('show'), 3000)
+    }
+
+    window.copyLink = copyLink
+    window.openShipModal = openShipModal
+  </script>
+<script src="assets/js/sg-signed-url.js?v=1"></script>
+</body>
+</html>

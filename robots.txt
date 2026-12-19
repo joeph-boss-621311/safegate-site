@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+
+Disallow: /admin.html
+Disallow: /admin-
+Disallow: /dashboard-
+Disallow: /settings.html
+Disallow: /seller-
+Disallow: /store-manage.html
+Disallow: /auth.html
+Disallow: /forgot-password.html
+Disallow: /confirm.html
+Disallow: /pay.html
+
+Sitemap: https://safegate.com.ng/sitemap.xml

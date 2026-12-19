@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <!-- Favicon / Home Screen Icons -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SafeGate — Online Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <link rel="stylesheet" href="assets/css/dashboard-seller.css"/>
+  <link rel="stylesheet" href="assets/css/dashboard-seller-new.css"/>
+  <link rel="stylesheet" href="assets/css/store-manage.css"/>
+<link rel="stylesheet" href="assets/css/gate-glass.css?v=2">
+<style>.field-tip{font-size:.74rem;opacity:.65;margin:6px 2px 0;line-height:1.5}</style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       SIDEBAR (same as dashboard)
+  ═══════════════════════════════════════════ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <svg class="logo-shield" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M16 3L5 7.5V15C5 21.075 9.85 26.745 16 28.5C22.15 26.745 27 21.075 27 15V7.5L16 3Z" fill="currentColor" opacity="0.15"/>
+        <path d="M16 3L5 7.5V15C5 21.075 9.85 26.745 16 28.5C22.15 26.745 27 21.075 27 15V7.5L16 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M11.5 15.5L14.5 18.5L20.5 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="logo-text">Safe<span>Gate</span></span>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Seller navigation">
+      <div class="nav-section-label">Main</div>
+      <a href="dashboard-seller.html" class="nav-item" data-tooltip="Dashboard">
+        <span class="nav-icon"><i data-lucide="layout-dashboard" width="18" height="18"></i></span>
+        <span class="nav-label">Dashboard</span>
+      </a>
+      <a href="dashboard-seller-new.html" class="nav-item" data-tooltip="New Transaction">
+        <span class="nav-icon"><i data-lucide="plus-circle" width="18" height="18"></i></span>
+        <span class="nav-label">New Transaction</span>
+      </a>
+      <a href="seller-transactions.html" class="nav-item" data-tooltip="Transactions">
+        <span class="nav-icon"><i data-lucide="receipt" width="18" height="18"></i></span>
+        <span class="nav-label">Transactions</span>
+      </a>
+      <a href="seller-earnings.html" class="nav-item" data-tooltip="Earnings">
+        <span class="nav-icon"><i data-lucide="wallet" width="18" height="18"></i></span>
+        <span class="nav-label">Earnings</span>
+      </a>
+      <a href="store-manage.html" class="nav-item active" data-tooltip="Online Store">
+        <span class="nav-icon"><i data-lucide="store" width="18" height="18"></i></span>
+        <span class="nav-label">Online Store</span>
+        <span class="nav-active-bar"></span>
+      </a>
+
+      <div class="nav-section-label" style="margin-top:16px">Account</div>
+      <a href="settings.html" class="nav-item" data-tooltip="Settings">
+        <span class="nav-icon"><i data-lucide="settings" width="18" height="18"></i></span>
+        <span class="nav-label">Settings</span>
+      </a>
+      <a href="support.html" class="nav-item" data-tooltip="Support">
+        <span class="nav-icon"><i data-lucide="life-buoy" width="18" height="18"></i></span>
+        <span class="nav-label">Support</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <a class="sidebar-avatar" id="sidebarAvatar" href="settings.html" title="Go to Settings">--</a>
+        <div class="sidebar-user-info">
+          <span class="sidebar-user-name" id="sidebarUserName">Loading...</span>
+          <span class="sidebar-user-role">Seller</span>
+        </div>
+      </div>
+      <button class="sidebar-logout" id="logoutBtn" title="Sign out" aria-label="Sign out">
+        <i data-lucide="log-out" width="16" height="16"></i>
+      </button>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN CONTENT
+  ═══════════════════════════════════════════ -->
+  <div class="main-wrap">
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+          <i data-lucide="menu" width="20" height="20"></i>
+        </button>
+        <div class="topbar-breadcrumb">
+          <a href="dashboard-seller.html" class="breadcrumb-link">Dashboard</a>
+          <i data-lucide="chevron-right" width="13" height="13" class="breadcrumb-sep"></i>
+          <span class="breadcrumb-page">Online Store</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+          <i data-lucide="sun" width="16" height="16" id="themeIconSun" style="display:none"></i>
+          <i data-lucide="moon" width="16" height="16" id="themeIconMoon"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- ═══════════ LOCK SCREEN (shown if not verified) ═══════════ -->
+    <section class="lock-screen" id="lockScreen" style="display:none">
+      <div class="lock-card">
+        <div class="lock-icon">
+          <i data-lucide="lock" width="40" height="40"></i>
+        </div>
+        <h1 class="lock-title">Verification Required</h1>
+        <p class="lock-message">Complete your account verification before you can open an online store. This protects buyers and builds trust in your business.</p>
+
+        <div class="lock-steps">
+          <div class="lock-step">
+            <div class="lock-step-num">1</div>
+            <div>
+              <strong>Phone Verification</strong>
+              <span>Confirm your phone number</span>
+            </div>
+          </div>
+          <div class="lock-step">
+            <div class="lock-step-num">2</div>
+            <div>
+              <strong>Bank Account</strong>
+              <span>Add the account that will receive payouts</span>
+            </div>
+          </div>
+          <div class="lock-step">
+            <div class="lock-step-num">3</div>
+            <div>
+              <strong>Identity (NIN)</strong>
+              <span>Link your NIN for fraud protection</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lock-actions">
+          <a href="settings.html?tab=identity" class="btn-primary">
+            <i data-lucide="shield-check" width="16" height="16"></i>
+            Verify My Account
+          </a>
+          <a href="dashboard-seller.html" class="btn-secondary">Back to Dashboard</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ PAGE CONTENT ═══════════ -->
+    <main class="page-content" id="pageContent" style="display:none">
+
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Online Store</h1>
+          <p class="page-subtitle">Build your shop, add products with photos, and send buyers a link they can browse and pay through.</p>
+        </div>
+      </div>
+
+      <!-- ── Live shop card preview ── -->
+      <div class="shopcard" id="shopCard" aria-label="Shop card preview">
+        <div class="shopcard-banner" id="shopCardBanner"></div>
+        <div class="shopcard-body">
+          <div class="shopcard-avatar" id="shopCardAvatar">S</div>
+          <div class="shopcard-main">
+            <div class="shopcard-top">
+              <h2 class="shopcard-name" id="shopCardName">Your shop name</h2>
+              <span class="shopcard-status" id="shopCardStatus"><i></i><span>Live</span></span>
+            </div>
+            <p class="shopcard-bio" id="shopCardBio">Your shop description shows here.</p>
+            <div class="shopcard-cats" id="shopCardCats"></div>
+          </div>
+          <div class="shopcard-stats">
+            <div><b id="shopCardCount">0</b><span>Products</span></div>
+            <div><b>Escrow</b><span>Protected</span></div>
+            <div><b id="shopCardSlug">/your-shop</b><span>Shop link</span></div>
+          </div>
+        </div>
+        <div class="shopcard-tag">Live preview</div>
+      </div>
+
+      <!-- ── Share panel ── -->
+      <div class="form-section share-section" id="sharePanel" style="display:none">
+        <div class="form-section-header">
+          <div class="form-section-icon amber"><i data-lucide="share-2" width="16" height="16"></i></div>
+          <div>
+            <h3>Share Your Shop</h3>
+            <span>Send this link on WhatsApp or put it in your Instagram bio</span>
+          </div>
+        </div>
+        <div class="success-link-box">
+          <span class="success-link-text" id="shopLinkText">—</span>
+          <button class="success-copy-btn" id="copyShopLinkBtn">
+            <i data-lucide="copy" width="14" height="14"></i>
+            <span id="copyShopBtnText">Copy</span>
+          </button>
+        </div>
+        <div class="success-share-grid">
+          <button class="share-btn whatsapp" id="shareShopWhatsappBtn">
+            <i data-lucide="message-circle" width="18" height="18"></i>
+            <span>Share via WhatsApp</span>
+          </button>
+          <a class="share-btn email" id="viewShopBtn" href="#" target="_blank" rel="noopener">
+            <i data-lucide="external-link" width="18" height="18"></i>
+            <span>View My Shop</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- ── Store setup ── -->
+      <div class="form-section store-setup-section">
+        <div class="form-section-header">
+          <div class="form-section-icon blue"><i data-lucide="store" width="16" height="16"></i></div>
+          <div>
+            <h3>Store Details</h3>
+            <span>How your shop appears to buyers</span>
+          </div>
+        </div>
+
+        <div class="store-setup-grid">
+          <div class="store-banner-upload" id="bannerDrop">
+            <div id="bannerDropInner">
+              <span class="av-drop-emoji">🖼️</span>
+              <span class="av-drop-text">Store banner</span>
+              <span class="av-drop-sub">Click to upload</span>
+            </div>
+            <input type="file" id="bannerFile" accept="image/jpeg,image/png,image/webp" hidden/>
+          </div>
+
+          <div class="store-setup-fields">
+            <div class="field">
+              <label for="storeName">Store name *</label>
+              <div class="input-wrap">
+                <input type="text" id="storeName" placeholder="e.g. Amara's Closet" maxlength="80"/>
+              </div>
+            </div>
+            <div class="field">
+              <label for="storeSlug">Shop link *</label>
+              <div class="input-wrap slug-wrap">
+                <span class="input-prefix slug-prefix">safegate.com.ng/store.html?slug=</span>
+                <input type="text" id="storeSlug" placeholder="amaras-closet" maxlength="60"/>
+              </div>
+              <span class="field-hint" id="slugHint">Letters, numbers and dashes only.</span>
+            </div>
+            <div class="field">
+              <label for="storeBio">About your store <span class="field-optional">optional</span></label>
+              <textarea id="storeBio" placeholder="What you sell, delivery areas, anything buyers should know..." maxlength="300" rows="3"></textarea>
+            </div>
+            <div class="field">
+              <label>Categories <span class="field-optional">optional</span></label>
+              <div class="category-chip-list" id="categoryChipList"></div>
+              <div class="category-add-row">
+                <input type="text" id="categoryInput" placeholder="e.g. Shoes" maxlength="40"/>
+                <button type="button" class="btn-secondary" id="addCategoryBtn">Add</button>
+              </div>
+              <span class="field-hint">Group your products so buyers can browse by category in your shop.</span>
+            </div>
+            <div class="field store-active-field">
+              <label class="switch-row">
+                <span>Store is live</span>
+                <span class="switch"><input type="checkbox" id="storeActiveToggle" checked><span class="switch-track"></span></span>
+              </label>
+              <span class="field-hint">Turn off to hide your shop from buyers without deleting anything.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="global-error" id="storeErr"></div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-primary" id="saveStoreBtn">
+            <span class="btn-text"><i data-lucide="save" width="15" height="15"></i> Save Store</span>
+            <div class="btn-spinner"></div>
+          </button>
+        </div>
+      </div>
+
+      <!-- ── Products ── -->
+      <div class="products-section">
+        <div class="products-header">
+          <h3>Products</h3>
+          <button class="btn-primary" id="addProductBtn">
+            <i data-lucide="plus" width="15" height="15"></i>
+            Add Product
+          </button>
+        </div>
+
+        <!-- Stats strip -->
+        <div class="product-stats-strip">
+          <div class="product-stat-tile">
+            <span class="product-stat-value" id="statTotal">0</span>
+            <span class="product-stat-label">Total</span>
+          </div>
+          <div class="product-stat-tile">
+            <span class="product-stat-value" id="statActive">0</span>
+            <span class="product-stat-label">Active</span>
+          </div>
+          <div class="product-stat-tile">
+            <span class="product-stat-value" id="statHidden">0</span>
+            <span class="product-stat-label">Hidden</span>
+          </div>
+          <div class="product-stat-tile">
+            <span class="product-stat-value" id="statCategories">0</span>
+            <span class="product-stat-label">Categories</span>
+          </div>
+        </div>
+
+        <!-- Search + sort + select toolbar -->
+        <div class="product-toolbar">
+          <div class="product-search-wrap">
+            <i data-lucide="search" width="14" height="14"></i>
+            <input type="text" id="productSearchInput" placeholder="Search your products..."/>
+          </div>
+          <select id="productSortInput" class="select-input product-sort-input">
+            <option value="newest">Newest</option>
+            <option value="name">Name A–Z</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+          <button type="button" class="btn-secondary" id="toggleSelectModeBtn">Select</button>
+        </div>
+
+        <!-- Bulk action bar (shown only in select mode with ≥1 selected) -->
+        <div class="bulk-action-bar" id="bulkActionBar" style="display:none">
+          <span id="bulkSelectedCount">0 selected</span>
+          <div class="bulk-action-buttons">
+            <button type="button" class="btn-secondary" id="bulkActivateBtn">Activate</button>
+            <button type="button" class="btn-secondary" id="bulkDeactivateBtn">Deactivate</button>
+            <button type="button" class="btn-danger-ghost" id="bulkDeleteBtn">Delete</button>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+
+        <div class="products-empty" id="productsEmpty" style="display:none">
+          <i data-lucide="package" width="32" height="32"></i>
+          <p>No products yet — add your first one to get your shop live.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       PRODUCT MODAL
+  ═══════════════════════════════════════════ -->
+  <div class="modal-backdrop" id="productBackdrop" aria-hidden="true">
+    <div class="modal product-modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="productModalTitle">Add Product</h3>
+        <button class="modal-close" id="closeProductModal" aria-label="Close">
+          <i data-lucide="x" width="18" height="18"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+
+        <div class="field">
+          <label>Photos <span class="field-optional">up to 6</span></label>
+          <div class="product-image-strip" id="productImageStrip"></div>
+          <div class="product-image-drop" id="productImageDrop">
+            <i data-lucide="image-plus" width="20" height="20"></i>
+            <span>Click to add photos</span>
+          </div>
+          <input type="file" id="productImageFile" accept="image/jpeg,image/png,image/webp" multiple hidden/>
+          <p class="field-tip">Tip: add 3 or more photos: the front, a close-up, and the item in use or next to something familiar (a hand, a phone) so buyers can judge the size.</p>
+        </div>
+
+        <div class="field">
+          <label for="productNameInput">Product name *</label>
+          <div class="input-wrap">
+            <input type="text" id="productNameInput" placeholder="e.g. Handmade tote bag" maxlength="200"/>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="productDescInput">Description <span class="field-optional">optional</span></label>
+          <textarea id="productDescInput" placeholder="Materials, sizes, colour options..." maxlength="1000" rows="4"></textarea>
+          <p class="field-tip">Tip: say what it means for the buyer, not just the spec (for example "40-hour battery: lasts the whole weekend"). Start a line with a dash (-) to show it as a highlight.</p>
+        </div>
+
+        <div class="field">
+          <label for="productCategoryInput">Category <span class="field-optional">optional</span></label>
+          <select id="productCategoryInput" class="select-input">
+            <option value="">Uncategorized</option>
+          </select>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="productPriceInput">Price *</label>
+            <div class="input-wrap amount-wrap">
+              <span class="input-prefix">₦</span>
+              <input type="text" inputmode="numeric" id="productPriceInput" placeholder="0.00"/>
+            </div>
+            <span class="field-hint">Min ₦500 • Max ₦10,000,000</span>
+          </div>
+          <div class="field">
+            <label for="productCompareAtInput">Compare-at price <span class="field-optional">optional</span></label>
+            <div class="input-wrap amount-wrap">
+              <span class="input-prefix">₦</span>
+              <input type="text" inputmode="numeric" id="productCompareAtInput" placeholder="0.00"/>
+            </div>
+            <span class="field-hint">Shown struck-through as a "was" price</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="switch-row">
+            <span>Active — visible in your shop</span>
+            <span class="switch"><input type="checkbox" id="productActiveInput" checked><span class="switch-track"></span></span>
+          </label>
+        </div>
+
+        <div class="global-error" id="productErr"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-danger-ghost" id="deleteProductBtn" style="display:none">
+          <i data-lucide="trash-2" width="14" height="14"></i> Delete
+        </button>
+        <div style="flex:1"></div>
+        <button class="btn-secondary" id="cancelProductBtn">Cancel</button>
+        <button class="btn-primary" id="saveProductBtn">
+          <span class="btn-text"><i data-lucide="save" width="15" height="15"></i> Save Product</span>
+          <div class="btn-spinner"></div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" aria-live="polite">
+    <i data-lucide="check-circle" width="15" height="15"></i>
+    <span id="toastMsg">Saved!</span>
+  </div>
+
+  <script src="assets/js/store-manage.js"></script>
+  <script src="assets/js/store-card-preview.js"></script>
+</body>
+</html>

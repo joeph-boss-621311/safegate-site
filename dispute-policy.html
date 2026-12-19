@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <!-- Favicon / Home Screen Icons -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dispute Policy — SafeGate</title>
+  <meta name="description" content="How SafeGate handles disputes between buyers and sellers — what qualifies, how evidence is reviewed, and how decisions are made within 24 hours."/>
+  <link rel="canonical" href="https://safegate.com.ng/dispute-policy.html"/>
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="SafeGate" />
+<meta property="og:locale" content="en_NG" />
+<meta property="og:title" content="Dispute Policy — SafeGate" />
+<meta property="og:description" content="How SafeGate handles disputes between buyers and sellers — what qualifies, how evidence is reviewed, and how decisions are made within 24 hours." />
+<meta property="og:url" content="https://safegate.com.ng/dispute-policy.html" />
+<meta property="og:image" content="https://safegate.com.ng/android-chrome-512x512.png" />
+<meta property="og:image:alt" content="SafeGate logo" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Dispute Policy — SafeGate" />
+<meta name="twitter:description" content="How SafeGate handles disputes between buyers and sellers — what qualifies, how evidence is reviewed, and how decisions are made within 24 hours." />
+<meta name="twitter:image" content="https://safegate.com.ng/android-chrome-512x512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="assets/css/styles.css?v=2"/>
+  <style>
+    .legal-hero {
+      padding: 140px 0 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .legal-hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 400px;
+      background: radial-gradient(ellipse, rgba(232,148,58,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .legal-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 16px; border-radius: 999px;
+      border: 1px solid rgba(232,148,58,0.3); background: var(--amber-dim);
+      font-size: 0.78rem; color: var(--amber); font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .legal-hero h1 {
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800; color: var(--text-1);
+      margin-bottom: 14px;
+    }
+    .legal-hero p {
+      color: var(--text-2); font-size: 1rem; line-height: 1.7;
+      max-width: 520px; margin: 0 auto 24px;
+    }
+    .legal-meta {
+      display: inline-flex; align-items: center; gap: 20px;
+      padding: 10px 20px; border-radius: var(--radius-md);
+      background: var(--bg-card); border: 1px solid var(--border);
+      font-size: 0.82rem; color: var(--text-3);
+    }
+    .legal-meta span { display: flex; align-items: center; gap: 6px; }
+    .legal-meta i { color: var(--amber); }
+
+    .legal-layout {
+      max-width: 1100px; margin: 0 auto; padding: 0 28px 100px;
+      display: grid; grid-template-columns: 240px 1fr;
+      gap: 48px; align-items: start;
+    }
+    .toc-sidebar { position: sticky; top: 100px; }
+    .toc-label {
+      font-family: var(--font-head); font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text-3); margin-bottom: 14px;
+    }
+    .toc-list { display: flex; flex-direction: column; gap: 2px; }
+    .toc-list a {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 12px; border-radius: var(--radius-sm);
+      font-size: 0.83rem; color: var(--text-2); font-weight: 500;
+      transition: all var(--tr); border-left: 2px solid transparent;
+    }
+    .toc-list a:hover { color: var(--text-1); background: var(--bg-subtle); }
+    .toc-list a.active { color: var(--amber); border-left-color: var(--amber); background: var(--amber-dim); }
+    .toc-num { font-family: var(--font-head); font-size: 0.68rem; color: var(--text-3); font-weight: 700; min-width: 18px; }
+
+    .legal-content { min-width: 0; }
+    .legal-section { margin-bottom: 48px; padding-bottom: 48px; border-bottom: 1px solid var(--border); }
+    .legal-section:last-child { border-bottom: none; margin-bottom: 0; }
+    .section-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--font-head); font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--amber); margin-bottom: 10px;
+    }
+    .section-tag::before { content: ''; width: 14px; height: 2px; background: var(--amber); border-radius: 2px; }
+    .legal-section h2 {
+      font-family: var(--font-head); font-size: 1.4rem; font-weight: 700;
+      color: var(--text-1); margin-bottom: 16px; line-height: 1.3;
+    }
+    .legal-section p { color: var(--text-2); font-size: 0.95rem; line-height: 1.8; margin-bottom: 14px; }
+    .legal-section p:last-child { margin-bottom: 0; }
+    .legal-list { margin: 14px 0; padding-left: 0; display: flex; flex-direction: column; gap: 10px; }
+    .legal-list li {
+      display: flex; gap: 12px; align-items: flex-start;
+      color: var(--text-2); font-size: 0.95rem; line-height: 1.7;
+    }
+    .legal-list li::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--amber); flex-shrink: 0; margin-top: 8px;
+    }
+    .legal-highlight {
+      padding: 18px 20px; border-radius: var(--radius-md);
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+      box-shadow: var(--glass-shadow);
+      border-left: 3px solid var(--blue);
+      color: var(--text-2); font-size: 0.92rem; line-height: 1.7; margin: 20px 0;
+    }
+    .legal-highlight.amber { border-left-color: var(--amber); }
+    .legal-highlight.red { border-left-color: var(--red); }
+    .legal-highlight.green { border-left-color: var(--green); }
+    .legal-highlight strong { color: var(--text-1); }
+
+    /* ── OUTCOME CARDS ── */
+    .outcomes-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px; margin: 20px 0;
+    }
+    .outcome-card {
+      padding: 20px; border-radius: var(--radius-md);
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+      box-shadow: var(--glass-shadow);
+      text-align: center;
+    }
+    .outcome-icon {
+      width: 48px; height: 48px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 12px; font-size: 1.1rem;
+    }
+    .outcome-icon.green { background: var(--green-dim); color: var(--green); }
+    .outcome-icon.red { background: var(--red-dim); color: var(--red); }
+    .outcome-icon.amber { background: var(--amber-dim); color: var(--amber); }
+    .outcome-card h4 {
+      font-family: var(--font-head); font-size: 0.9rem; font-weight: 700;
+      color: var(--text-1); margin-bottom: 6px;
+    }
+    .outcome-card p { font-size: 0.83rem; color: var(--text-2); line-height: 1.5; margin: 0; }
+
+    /* ── TIMELINE ── */
+    .timeline { display: flex; flex-direction: column; gap: 0; margin: 20px 0; }
+    .timeline-item {
+      display: flex; gap: 20px; position: relative;
+      padding-bottom: 28px;
+    }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-left { display: flex; flex-direction: column; align-items: center; }
+    .timeline-dot {
+      width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+      background: var(--amber-dim); border: 2px solid var(--amber);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--amber); font-size: 0.8rem; font-weight: 700;
+      font-family: var(--font-head);
+    }
+    .timeline-line {
+      width: 2px; flex: 1; background: var(--border);
+      margin-top: 6px; min-height: 20px;
+    }
+    .timeline-item:last-child .timeline-line { display: none; }
+    .timeline-body { padding-top: 6px; padding-bottom: 4px; }
+    .timeline-body h4 {
+      font-family: var(--font-head); font-size: 0.95rem; font-weight: 700;
+      color: var(--text-1); margin-bottom: 4px;
+    }
+    .timeline-body p { font-size: 0.88rem; color: var(--text-2); line-height: 1.6; margin: 0; }
+    .timeline-time {
+      display: inline-block; margin-top: 6px;
+      padding: 3px 10px; border-radius: 999px;
+      background: var(--amber-dim); color: var(--amber);
+      font-size: 0.75rem; font-weight: 600;
+    }
+
+    .legal-table {
+      width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 0.88rem;
+    }
+    .legal-table th {
+      padding: 12px 16px; text-align: left;
+      background: var(--bg-subtle); color: var(--text-1);
+      font-weight: 600; font-family: var(--font-head);
+      border-bottom: 1px solid var(--border);
+    }
+    .legal-table td {
+      padding: 12px 16px; color: var(--text-2);
+      border-bottom: 1px solid var(--border); line-height: 1.6; vertical-align: top;
+    }
+    .legal-table tr:last-child td { border-bottom: none; }
+    .legal-table tr:hover td { background: var(--bg-subtle); }
+
+    .legal-contact-card {
+      margin-top: 60px; padding: 32px;
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+      box-shadow: var(--glass-shadow);
+      border-radius: var(--radius-lg); text-align: center;
+    }
+    .legal-contact-card h3 {
+      font-family: var(--font-head); font-size: 1.2rem; font-weight: 700;
+      color: var(--text-1); margin-bottom: 10px;
+    }
+    .legal-contact-card p { color: var(--text-2); font-size: 0.92rem; margin-bottom: 20px; }
+    .contact-links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    /* Browsers without backdrop-filter support fall back to a solid card. */
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .legal-highlight, .outcome-card, .legal-contact-card { background: var(--bg-card); }
+    }
+
+    @media (max-width: 768px) {
+      .legal-layout { grid-template-columns: 1fr; gap: 32px; }
+      .toc-sidebar { position: static; }
+      .toc-list { flex-direction: row; flex-wrap: wrap; }
+      .toc-list a { font-size: 0.78rem; padding: 6px 10px; }
+      .legal-hero { padding: 120px 0 40px; }
+      .outcomes-grid { grid-template-columns: 1fr 1fr; }
+      .legal-meta { flex-direction: column; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon"><i class="fas fa-shield-alt"></i></div>
+        <span class="logo-text">Safe<span>Gate</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html#how">How It Works</a></li>
+        <li><a href="index.html#who">For You</a></li>
+        <li><a href="index.html#security">Security</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <i class="fas fa-sun" id="themeIcon"></i>
+        </button>
+        <a href="auth.html" class="btn-ghost">Login</a>
+        <a href="auth.html" class="btn-primary">Get Started</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mob-overlay" id="mobile-overlay">
+    <div class="mob-header">
+      <span class="mob-logo">Safe<span>Gate</span></span>
+      <div class="mob-controls">
+        <button class="mob-theme-btn" id="mobThemeBtn"><i class="fas fa-sun" id="mobThemeIcon"></i></button>
+        <button class="mob-close" id="closeMenu"><i class="fas fa-times"></i></button>
+      </div>
+    </div>
+    <nav class="mob-nav">
+      <a href="index.html#how"><span>01</span> How It Works</a>
+      <a href="index.html#who"><span>02</span> For You</a>
+      <a href="index.html#security"><span>03</span> Security</a>
+      <a href="index.html#faq"><span>04</span> FAQ</a>
+      <a href="terms.html"><span>05</span> Terms &amp; Conditions</a>
+      <a href="privacy-policy.html"><span>06</span> Privacy Policy</a>
+      <a href="dispute-policy.html"><span>07</span> Dispute Policy</a>
+      <a href="trust-safety.html"><span>08</span> Trust &amp; Safety</a>
+      <a href="contact.html"><span>09</span> Contact</a>
+    </nav>
+    <div class="mob-ctas">
+      <a href="auth.html" class="btn-ghost">Login</a>
+      <a href="auth.html" class="btn-primary">Get Started</a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="legal-hero">
+    <div class="container">
+      <div class="legal-badge"><i class="fas fa-balance-scale"></i> Platform Policy</div>
+      <h1>Dispute Policy</h1>
+      <p>When things go wrong, SafeGate steps in. Here's exactly how we handle disputes — transparently, fairly, and with clear timelines both parties can depend on.</p>
+      <div class="legal-meta">
+        <span><i class="fas fa-calendar-alt"></i> Effective: April 1, 2025</span>
+        <span><i class="fas fa-clock"></i> Resolution: Within 24 hours</span>
+        <span><i class="fas fa-gavel"></i> Admin-mediated</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="legal-layout">
+    <aside class="toc-sidebar">
+      <p class="toc-label">On this page</p>
+      <nav class="toc-list" id="toc">
+        <a href="#overview" class="active"><span class="toc-num">01</span> Overview</a>
+        <a href="#eligibility"><span class="toc-num">02</span> Eligibility</a>
+        <a href="#how-to-raise"><span class="toc-num">03</span> How to Raise</a>
+        <a href="#process"><span class="toc-num">04</span> The Process</a>
+        <a href="#outcomes"><span class="toc-num">05</span> Outcomes</a>
+        <a href="#evidence"><span class="toc-num">06</span> Evidence Rules</a>
+        <a href="#timelines"><span class="toc-num">07</span> Timelines</a>
+        <a href="#prohibited"><span class="toc-num">08</span> Prohibited</a>
+        <a href="#appeals"><span class="toc-num">09</span> Appeals</a>
+      </nav>
+    </aside>
+
+    <main class="legal-content">
+
+      <div class="legal-section" id="overview">
+        <div class="section-tag">Section 01</div>
+        <h2>Overview</h2>
+        <p>SafeGate's dispute system is the safety net that protects both buyers and sellers when a transaction goes wrong. Because we hold funds in escrow before releasing them, we are in a unique position to intervene and ensure fair outcomes.</p>
+        <p>Our Admin team (JKB Global) reviews every dispute personally. We examine evidence from both parties before making any decision. No funds are released or refunded until the dispute process is complete.</p>
+        <div class="legal-highlight green">
+          <strong>Our commitment:</strong> Every dispute is reviewed within 24 hours of submission. Both parties receive a clear explanation of the outcome. We do not take sides — we follow the evidence.
+        </div>
+      </div>
+
+      <div class="legal-section" id="eligibility">
+        <div class="section-tag">Section 02</div>
+        <h2>When Can You Raise a Dispute?</h2>
+        <p>A dispute can only be raised by the <strong style="color:var(--text-1)">buyer</strong> after the transaction status reaches <strong style="color:var(--text-1)">SHIPPED</strong>. The following situations qualify for a dispute:</p>
+        <ul class="legal-list">
+          <li><strong style="color:var(--text-1)">Item not received</strong> — The seller marked it as shipped but the item has not arrived within a reasonable delivery window.</li>
+          <li><strong style="color:var(--text-1)">Wrong item delivered</strong> — The item received is different from what was described in the transaction.</li>
+          <li><strong style="color:var(--text-1)">Damaged item</strong> — The item arrived in a condition significantly different from what was agreed.</li>
+          <li><strong style="color:var(--text-1)">Significantly not as described</strong> — The item is materially different from the product description provided by the seller.</li>
+          <li><strong style="color:var(--text-1)">Fake or counterfeit item</strong> — The item delivered is not genuine as described.</li>
+        </ul>
+        <div class="legal-highlight amber">
+          <strong>Not eligible for dispute:</strong> Change of mind, buyer's remorse, minor cosmetic differences not affecting function, or delays caused by logistics companies outside the seller's control. These do not qualify for a refund under this policy.
+        </div>
+
+        <h3 style="margin-top:32px">Your 7-Day Inspection Window</h3>
+        <p>The moment a seller marks an item as <strong style="color:var(--text-1)">SHIPPED</strong>, a <strong style="color:var(--text-1)">7-day inspection window</strong> opens. This is your window — use it to receive the item, check it properly, and then either confirm delivery or raise a dispute. The exact closing date is shown on your dashboard and on your payment link, and we email you a reminder before it expires.</p>
+        <p>If the window closes and you have neither confirmed delivery nor raised a dispute, the transaction is marked complete automatically and the seller's payout is queued for release. This exists so that sellers are not left waiting indefinitely on a buyer who has simply stopped responding — but it does mean the window is real.</p>
+        <div class="legal-highlight red">
+          <strong>If your item hasn't arrived, dispute before the window closes — don't wait.</strong> Raising a dispute stops the clock and holds the funds while we review. Once the transaction has auto-completed and the payout has been released, recovering the money becomes significantly harder and is no longer guaranteed under this policy. A late "it never came" is much weaker than a timely dispute.
+        </div>
+      </div>
+
+      <div class="legal-section" id="how-to-raise">
+        <div class="section-tag">Section 03</div>
+        <h2>How to Raise a Dispute</h2>
+        <p>Raising a dispute on SafeGate is straightforward. Follow these steps:</p>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-left"><div class="timeline-dot">1</div><div class="timeline-line"></div></div>
+            <div class="timeline-body">
+              <h4>Log into your Buyer Dashboard</h4>
+              <p>Navigate to the transaction you want to dispute. It must be in SHIPPED status.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-left"><div class="timeline-dot">2</div><div class="timeline-line"></div></div>
+            <div class="timeline-body">
+              <h4>Click "Report Issue"</h4>
+              <p>The button appears on your active transaction card once the status is SHIPPED.</p>
+              <span class="timeline-time">Must be done within your 7-day inspection window</span>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-left"><div class="timeline-dot">3</div><div class="timeline-line"></div></div>
+            <div class="timeline-body">
+              <h4>Describe the issue clearly</h4>
+              <p>Select the dispute category and write a detailed description of what went wrong. Be specific — vague claims are harder to resolve in your favour.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-left"><div class="timeline-dot">4</div><div class="timeline-line"></div></div>
+            <div class="timeline-body">
+              <h4>Send evidence via Support</h4>
+              <p>Open a Support ticket referencing your transaction ID and attach photos, videos, or screenshots that support your claim. Our team links it to your dispute.</p>
+              <span class="timeline-time">Screenshots or short videos accepted, max 15MB</span>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-left"><div class="timeline-dot">5</div><div class="timeline-line"></div></div>
+            <div class="timeline-body">
+              <h4>Submit and wait</h4>
+              <p>Your dispute is submitted and both parties are notified. Admin will review and respond within 24 hours. Do not contact the seller outside of SafeGate during this period.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="legal-section" id="process">
+        <div class="section-tag">Section 04</div>
+        <h2>The Review Process</h2>
+        <p>Once a dispute is submitted, the following happens in sequence:</p>
+        <ul class="legal-list">
+          <li>Transaction status is automatically changed to <strong style="color:var(--text-1)">DISPUTE</strong>. No funds can be released while a dispute is open.</li>
+          <li>The seller is notified immediately and given the opportunity to submit a response and their own evidence (dispatch proof, tracking, photos) via a Support ticket referencing the transaction.</li>
+          <li>SafeGate Admin reviews all submitted evidence from both parties within 24 hours.</li>
+          <li>Admin may request additional information from either party. Both parties have 12 hours to respond to such requests.</li>
+          <li>Admin makes a final decision and notifies both parties via email with a full explanation.</li>
+        </ul>
+        <div class="legal-highlight">
+          <strong>Fair process guarantee:</strong> Both buyer and seller have equal opportunity to present their case. Admin will not make a decision without reviewing evidence from both sides, unless one party fails to respond within the given timeframe.
+        </div>
+      </div>
+
+      <div class="legal-section" id="outcomes">
+        <div class="section-tag">Section 05</div>
+        <h2>Dispute Outcomes</h2>
+        <p>SafeGate can issue one of three outcomes following a dispute review:</p>
+        <div class="outcomes-grid">
+          <div class="outcome-card">
+            <div class="outcome-icon green"><i class="fas fa-undo"></i></div>
+            <h4>Full Refund to Buyer</h4>
+            <p>Seller failed to deliver, delivered wrong item, or delivered a damaged/counterfeit item with clear evidence.</p>
+          </div>
+          <div class="outcome-card">
+            <div class="outcome-icon red"><i class="fas fa-paper-plane"></i></div>
+            <h4>Release to Seller</h4>
+            <p>Delivery was confirmed with evidence, buyer provided no valid proof, or dispute was raised in bad faith.</p>
+          </div>
+          <div class="outcome-card">
+            <div class="outcome-icon amber"><i class="fas fa-handshake"></i></div>
+            <h4>Partial Refund</h4>
+            <p>Item received but with minor issues. Admin mediates a fair split between both parties based on the evidence.</p>
+          </div>
+        </div>
+        <p style="margin-top:20px;">The escrow fee (1.5%, ₦200 minimum) is non-refundable in cases where the dispute is found in the seller's favour. In cases of full refund to the buyer, the escrow fee will be refunded at SafeGate's discretion.</p>
+      </div>
+
+      <div class="legal-section" id="evidence">
+        <div class="section-tag">Section 06</div>
+        <h2>Evidence Rules & Standards</h2>
+        <p>The quality of your evidence determines the outcome of your dispute. SafeGate weighs evidence based on its relevance, credibility, and timestamp accuracy.</p>
+
+        <table class="legal-table">
+          <thead>
+            <tr><th>Evidence Type</th><th>Who Can Submit</th><th>Weight</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Dispatch receipt with tracking number</td><td>Seller</td><td>High</td></tr>
+            <tr><td>Courier confirmation (GIG, DHL, etc.)</td><td>Seller</td><td>High</td></tr>
+            <tr><td>Photos of undamaged item at dispatch</td><td>Seller</td><td>Medium</td></tr>
+            <tr><td>Photos of wrong/damaged item received</td><td>Buyer</td><td>High</td></tr>
+            <tr><td>Video unboxing showing item condition</td><td>Buyer</td><td>Very High</td></tr>
+            <tr><td>Screenshot of product description vs received</td><td>Buyer</td><td>High</td></tr>
+            <tr><td>Delivery location confirmation</td><td>Either</td><td>Medium</td></tr>
+          </tbody>
+        </table>
+
+        <div class="legal-highlight red">
+          <strong>Evidence fraud is a serious offence.</strong> Submitting falsified, edited, or irrelevant evidence — including screenshots from other transactions or AI-generated images — will result in immediate dispute dismissal, permanent account ban, and potential legal action.
+        </div>
+      </div>
+
+      <div class="legal-section" id="timelines">
+        <div class="section-tag">Section 07</div>
+        <h2>Key Timelines</h2>
+        <p>SafeGate operates on strict time windows to ensure disputes are resolved quickly. Missing a deadline may result in an automatic outcome against you.</p>
+
+        <table class="legal-table">
+          <thead>
+            <tr><th>Event</th><th>Deadline</th><th>Consequence of Missing</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Buyer confirms delivery or raises a dispute</td><td>Within 7 days of dispatch</td><td>Transaction auto-completes; seller payout is queued</td></tr>
+            <tr><td>Seller responds to dispute</td><td>Within 24 hours of notification</td><td>Admin decides on buyer's evidence only</td></tr>
+            <tr><td>Either party responds to admin request</td><td>Within 12 hours</td><td>Decision made without that party's input</td></tr>
+            <tr><td>Admin resolves dispute</td><td>Within 24 hours of submission</td><td>N/A — Admin commitment</td></tr>
+            <tr><td>Seller ships after payment</td><td>Within 24–48 hours</td><td>Buyer can contact Support to request a refund</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="legal-section" id="prohibited">
+        <div class="section-tag">Section 08</div>
+        <h2>Prohibited Dispute Behaviour</h2>
+        <p>The following actions during a dispute will result in immediate decision against the offending party and possible account ban:</p>
+        <ul class="legal-list">
+          <li>Initiating a bank chargeback while a SafeGate dispute is in progress.</li>
+          <li>Contacting or harassing the other party outside the SafeGate platform during a dispute.</li>
+          <li>Submitting fabricated, edited, or irrelevant evidence.</li>
+          <li>Filing a dispute with no intention of honest resolution (bad faith dispute).</li>
+          <li>Attempting to resolve the dispute directly in exchange for dropping the claim on SafeGate.</li>
+          <li>Filing multiple disputes for the same transaction.</li>
+        </ul>
+      </div>
+
+      <div class="legal-section" id="appeals">
+        <div class="section-tag">Section 09</div>
+        <h2>Appeals</h2>
+        <p>If you believe the dispute outcome was unfair, you may appeal the decision once. Appeals must be submitted within <strong style="color:var(--text-1)">48 hours</strong> of the original decision via a support ticket, referencing your transaction ID.</p>
+        <p>To be considered, an appeal must include new evidence or information that was not available during the original review. Appeals based solely on dissatisfaction with the outcome — without new supporting material — will not be reconsidered.</p>
+        <div class="legal-highlight amber">
+          <strong>Appeal outcome:</strong> SafeGate's appeal decision is final. No further recourse is available through the platform after an appeal has been reviewed. This does not affect your legal rights under Nigerian law.
+        </div>
+      </div>
+
+      <div class="legal-contact-card">
+        <h3>Need to raise a dispute?</h3>
+        <p>Log into your buyer dashboard to report an issue on your transaction, or contact support if you need help navigating the process.</p>
+        <div class="contact-links">
+          <a href="auth.html" class="btn-amber"><i class="fas fa-flag"></i> Go to My Dashboard</a>
+          <a href="support.html" class="btn-ghost"><i class="fas fa-headset"></i> Contact Support</a>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <div class="logo-icon sm"><i class="fas fa-shield-alt"></i></div>
+            Safe<span>Gate</span>
+          </div>
+          <p>Nigeria's secure escrow service for WhatsApp and Instagram commerce. Buy and sell with confidence.</p>
+          <div class="footer-trust"><i class="fas fa-lock"></i> Payments secured by Paystack</div>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <a href="index.html#how">How It Works</a>
+          <a href="index.html#who">For Sellers</a>
+          <a href="index.html#who">For Buyers</a>
+          <a href="index.html#security">Security</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="trust-safety.html">Trust & Safety</a>
+          <a href="terms.html">Terms & Conditions</a>
+          <a href="dispute-policy.html">Dispute Policy</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="support.html">Contact Us</a>
+        </div>
+        <div class="footer-col">
+          <h4>Get Started</h4>
+          <a href="auth.html">Sell Safely</a>
+          <a href="auth.html">Buy Safely</a>
+          <a href="auth.html">Login</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 SafeGate Tech Innovations (STI). All rights reserved.</p>
+        <div class="footer-links">
+          <a href="trust-safety.html">Trust & Safety</a>
+          <a href="terms.html">Terms</a>
+          <a href="dispute-policy.html">Dispute Policy</a>
+          <a href="privacy-policy.html">Privacy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    const sections = document.querySelectorAll('.legal-section');
+    const tocLinks = document.querySelectorAll('.toc-list a');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          tocLinks.forEach(l => l.classList.remove('active'));
+          const active = document.querySelector(`.toc-list a[href="#${entry.target.id}"]`);
+          if (active) active.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    sections.forEach(s => observer.observe(s));
+  </script>
+
+  <!-- Tawk.to Live Chat -->
+  <script type="text/javascript">
+    var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+    (function(){
+      var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+      s1.async=true;
+      s1.src='https://embed.tawk.to/69f7ef6b986f9c1c33e8510e/1jno7uflh';
+      s1.charset='UTF-8';
+      s1.setAttribute('crossorigin','*');
+      s0.parentNode.insertBefore(s1,s0);
+    })();
+  </script>
+</body>
+</html>

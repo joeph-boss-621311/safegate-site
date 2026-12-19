@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <!-- Favicon / Home Screen Icons -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SafeGate — My Orders</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <link rel="stylesheet" href="assets/css/dashboard-seller.css"/>
+  <link rel="stylesheet" href="assets/css/dashboard-buyer.css"/>
+<link rel="stylesheet" href="assets/css/gate-glass.css?v=2">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       SIDEBAR
+  ═══════════════════════════════════════════ -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-logo">
+      <svg class="logo-shield" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M16 3L5 7.5V15C5 21.075 9.85 26.745 16 28.5C22.15 26.745 27 21.075 27 15V7.5L16 3Z" fill="currentColor" opacity="0.15"/>
+        <path d="M16 3L5 7.5V15C5 21.075 9.85 26.745 16 28.5C22.15 26.745 27 21.075 27 15V7.5L16 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M11.5 15.5L14.5 18.5L20.5 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="logo-text">Safe<span>Gate</span></span>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Buyer navigation">
+      <div class="nav-section-label">My Orders</div>
+      <a href="#" class="nav-item active" data-filter="all">
+        <span class="nav-icon"><i data-lucide="layout-dashboard" width="18" height="18"></i></span>
+        <span class="nav-label">All Orders</span>
+        <span class="nav-active-bar"></span>
+      </a>
+      <a href="#" class="nav-item" data-filter="active">
+        <span class="nav-icon"><i data-lucide="activity" width="18" height="18"></i></span>
+        <span class="nav-label">Active</span>
+        <span class="nav-count" id="navActiveCount" style="display:none">0</span>
+      </a>
+      <a href="#" class="nav-item" data-filter="completed">
+        <span class="nav-icon"><i data-lucide="check-circle" width="18" height="18"></i></span>
+        <span class="nav-label">Completed</span>
+      </a>
+      <a href="#" class="nav-item" data-filter="dispute">
+        <span class="nav-icon"><i data-lucide="alert-triangle" width="18" height="18"></i></span>
+        <span class="nav-label">Disputes</span>
+        <span class="nav-count danger" id="navDisputeCount" style="display:none">0</span>
+      </a>
+
+      <div class="nav-section-label" style="margin-top:16px">Shop</div>
+      <a href="#" class="nav-item nav-item-disabled" data-tooltip="Explore Shop" onclick="return false">
+        <span class="nav-icon"><i data-lucide="compass" width="18" height="18"></i></span>
+        <span class="nav-label">Explore Shop</span>
+        <span class="nav-badge nav-badge-soon">Coming Soon</span>
+      </a>
+
+      <div class="nav-section-label" style="margin-top:16px">Account</div>
+      <a href="settings.html" class="nav-item">
+        <span class="nav-icon"><i data-lucide="settings" width="18" height="18"></i></span>
+        <span class="nav-label">Settings</span>
+      </a>
+      <a href="support.html" class="nav-item">
+        <span class="nav-icon"><i data-lucide="life-buoy" width="18" height="18"></i></span>
+        <span class="nav-label">Support</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <a class="sidebar-avatar" id="sidebarAvatar" href="settings.html" title="Go to Settings">--</a>
+        <div class="sidebar-user-info">
+          <span class="sidebar-user-name" id="sidebarUserName">Loading...</span>
+          <span class="sidebar-user-role">Buyer</span>
+        </div>
+      </div>
+      <button class="sidebar-logout" id="logoutBtn" title="Sign out" aria-label="Sign out">
+        <i data-lucide="log-out" width="16" height="16"></i>
+      </button>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN CONTENT
+  ═══════════════════════════════════════════ -->
+  <div class="main-wrap">
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+          <i data-lucide="menu" width="20" height="20"></i>
+        </button>
+        <div class="topbar-breadcrumb">
+          <span class="breadcrumb-page">My Orders</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-icon-btn theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <i data-lucide="sun"  width="16" height="16" id="themeIconSun"  style="display:none"></i>
+          <i data-lucide="moon" width="16" height="16" id="themeIconMoon"></i>
+        </button>
+        <button class="topbar-icon-btn" id="refreshBtn" aria-label="Refresh">
+          <i data-lucide="refresh-cw" width="16" height="16"></i>
+        </button>
+        <div style="position:relative">
+          <button class="topbar-icon-btn" aria-label="Notifications" id="notifBtn">
+            <i data-lucide="bell" width="18" height="18"></i>
+            <span class="notif-dot" id="notifDot"></span>
+          </button>
+          <div id="notifDropdown" style="display:none;position:absolute;right:0;top:calc(100% + 8px);width:320px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:0 8px 32px rgba(0,0,0,0.4);z-index:400;overflow:hidden;flex-direction:column;max-height:420px">
+            <div style="padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between">
+              <span style="font-family:var(--font-head);font-size:0.92rem;font-weight:700;color:var(--text-primary)">Notifications</span>
+              <button id="notifMarkRead" style="background:none;border:none;font-size:0.74rem;color:var(--blue);cursor:pointer;font-family:var(--font-body)">Mark all read</button>
+            </div>
+            <div id="notifList" style="overflow-y:auto;max-height:340px"></div>
+          </div>
+        </div>
+        <div class="topbar-avatar" id="buyerTopbarAvatar">--</div>
+      </div>
+    </header>
+
+    <!-- Page content -->
+    <main class="page-content buyer-page" id="pageContent">
+
+      <!-- ── PAGE HEADER ── -->
+      <div class="page-header">
+        <div class="greeting-row">
+          <span class="greet-icon" id="greetIcon">👋</span>
+          <div class="greet-text">
+            <h1 class="page-title" id="pageGreeting">Hello</h1>
+            <p class="page-subtitle" id="pageSubtitle">Loading your orders...</p>
+          </div>
+        </div>
+        <div class="page-header-date">
+          <i data-lucide="calendar" width="14" height="14"></i>
+          <span id="currentDate">--</span>
+        </div>
+      </div>
+
+      <!-- ── MOBILE HERO (mobile only) ── -->
+      <div class="buyer-mobile-hero" id="buyerMobileHero">
+        <div class="bmhero-top">
+          <div class="bmhero-label">
+            <i data-lucide="wallet" width="13" height="13"></i>
+            TOTAL SPENT
+          </div>
+          <div class="bmhero-active-chip" id="bmhActiveChip">
+            <i data-lucide="activity" width="10" height="10"></i>
+            <span id="bmhActiveCount">—</span> Active
+          </div>
+        </div>
+        <div class="bmhero-amount" id="bmhSpent">—</div>
+        <div class="bmhero-badges">
+          <div class="bmhero-badge bmhero-badge-blue">
+            <i data-lucide="shield-check" width="11" height="11"></i>
+            <span id="bmhActiveTrend">— active orders</span>
+          </div>
+          <div class="bmhero-badge bmhero-badge-amber" id="bmhActionBadge" style="display:none">
+            <i data-lucide="bell-ring" width="11" height="11"></i>
+            <span id="bmhActionTrend">— need action</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── DESKTOP STATS ──
+           ORDER MUST STAY: Active(1) → Needs Action(2) → Total Spent/Hero(3)
+           JS uses nth-child selectors to wire click handlers.
+           CSS grid-column reorders them visually (hero appears first).
+      ── -->
+      <div class="buyer-stats">
+
+        <!-- nth-child(1): Active -->
+        <div class="b-stat-card reveal">
+          <div class="b-stat-icon-wrap blue">
+            <i data-lucide="activity" width="20" height="20"></i>
+          </div>
+          <div class="b-stat-info">
+            <span class="b-stat-label">Active Orders</span>
+            <span class="b-stat-value" id="statActive">—</span>
+            <span class="b-stat-trend" id="statActiveTrend">—</span>
+          </div>
+        </div>
+
+        <!-- nth-child(2): Needs Action -->
+        <div class="b-stat-card reveal stat-attention">
+          <div class="b-stat-icon-wrap amber">
+            <i data-lucide="bell-ring" width="20" height="20"></i>
+          </div>
+          <div class="b-stat-info">
+            <span class="b-stat-label">Needs Action</span>
+            <span class="b-stat-value" id="statAction">—</span>
+            <span class="b-stat-trend" id="statActionTrend">—</span>
+          </div>
+        </div>
+
+        <!-- nth-child(3): Total Spent — hero card, visually first via CSS -->
+        <div class="b-stat-card bsc-hero reveal">
+          <div class="bsc-hero-top">
+            <div class="bsc-hero-label">
+              <i data-lucide="wallet" width="13" height="13"></i>
+              TOTAL SPENT
+            </div>
+          </div>
+          <div class="bsc-hero-amount" id="statSpent">—</div>
+          <div class="mhero-trend-badge bsc-hero-trend">
+            <i data-lucide="check-circle" width="12" height="12"></i>
+            <span id="statSpentTrend">—</span>
+          </div>
+          <div class="bsc-hero-mini-row">
+            <div class="bsc-mini-stat bsc-mini-blue">
+              <i data-lucide="activity" width="12" height="12"></i>
+              <span id="bscActiveVal">—</span>
+              <span class="bsc-mini-lbl">Active</span>
+            </div>
+            <div class="bsc-mini-stat bsc-mini-amber">
+              <i data-lucide="bell-ring" width="12" height="12"></i>
+              <span id="bscActionVal">—</span>
+              <span class="bsc-mini-lbl">Pending</span>
+            </div>
+          </div>
+          <div class="stat-card-glow glow-green"></div>
+        </div>
+
+      </div>
+
+      <!-- ── FILTER CHIPS ── -->
+      <div class="filter-chips" id="filterChips">
+        <button class="chip active" data-filter="all">
+          All <span class="chip-count" id="chipCountAll">0</span>
+        </button>
+        <button class="chip" data-filter="pending">
+          <i data-lucide="credit-card" width="12" height="12"></i>
+          Awaiting Payment
+        </button>
+        <button class="chip" data-filter="paid">
+          <i data-lucide="shield-check" width="12" height="12"></i>
+          Payment Held
+        </button>
+        <button class="chip" data-filter="shipped">
+          <i data-lucide="truck" width="12" height="12"></i>
+          Awaiting Delivery
+        </button>
+        <button class="chip" data-filter="completed">
+          <i data-lucide="check-circle" width="12" height="12"></i>
+          Completed
+        </button>
+        <button class="chip" data-filter="dispute">
+          <i data-lucide="alert-triangle" width="12" height="12"></i>
+          Disputed
+        </button>
+      </div>
+
+      <!-- ── CARDS FEED ── -->
+      <div class="cards-feed" id="cardsFeed">
+        <!-- Skeleton loader -->
+        <div class="skel-card">
+          <div class="skel skel-line short"></div>
+          <div class="skel skel-line"></div>
+          <div class="skel skel-line"></div>
+          <div class="skel skel-tracker"></div>
+          <div class="skel skel-buttons"></div>
+        </div>
+      </div>
+
+      <!-- ── EMPTY STATE ── -->
+      <div class="empty-state" id="emptyState" style="display:none">
+        <div class="empty-icon">
+          <i data-lucide="shopping-bag" width="44" height="44"></i>
+        </div>
+        <h3 id="emptyTitle">No orders yet</h3>
+        <p id="emptyMessage">When a seller sends you a SafeGate payment link, your orders will appear here.</p>
+        <a href="index.html" class="btn-primary state-btn">
+          <i data-lucide="home" width="14" height="14"></i>
+          Go to Home
+        </a>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       DETAIL MODAL
+  ═══════════════════════════════════════════ -->
+  <div class="modal-backdrop" id="detailBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">Order Details</h3>
+          <span class="modal-id" id="detailModalId">--</span>
+        </div>
+        <button class="modal-close" id="detailClose" aria-label="Close" onclick="closeModal('detailBackdrop')">
+          <i data-lucide="x" width="18" height="18"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="detailBody"></div>
+      <div class="modal-footer" id="detailFooter"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       CONFIRM DELIVERY MODAL
+  ═══════════════════════════════════════════ -->
+  <div class="modal-backdrop" id="confirmBackdrop" aria-hidden="true">
+    <div class="modal modal-sm" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">Confirm Delivery?</h3>
+          <span class="modal-id" id="confirmTxnId">--</span>
+        </div>
+        <button class="modal-close" id="confirmClose" aria-label="Close" onclick="closeModal('confirmBackdrop')">
+          <i data-lucide="x" width="18" height="18"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="confirm-product-box">
+          <i data-lucide="package-check" width="20" height="20"></i>
+          <div>
+            <strong id="confirmProduct">—</strong>
+            <span id="confirmAmount">—</span>
+          </div>
+        </div>
+        <p class="confirm-text">
+          Did you receive your item in good condition? Confirming will release the funds to the seller. <strong>This action cannot be undone.</strong>
+        </p>
+        <div class="confirm-warn">
+          <i data-lucide="info" width="14" height="14"></i>
+          <span>If there's an issue with the item, click "Report Issue" instead to open a dispute.</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="confirmCancel">Cancel</button>
+        <button class="btn-success" id="confirmYes">
+          <span class="btn-text">
+            <i data-lucide="check" width="15" height="15"></i>
+            Yes, I received it
+          </span>
+          <div class="btn-spinner"></div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       RATE SELLER MODAL
+  ═══════════════════════════════════════════ -->
+  <div class="modal-backdrop" id="ratingBackdrop" aria-hidden="true">
+    <div class="modal modal-sm" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">Rate Your Seller</h3>
+          <span class="modal-id" id="ratingProduct">--</span>
+        </div>
+        <button class="modal-close" id="ratingClose" aria-label="Close" onclick="closeModal('ratingBackdrop')">
+          <i data-lucide="x" width="18" height="18"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-text">How was your experience with this seller?</p>
+        <div class="star-picker" id="ratingStarPicker">
+          <button type="button" class="star-btn" data-star="1" aria-label="1 star"><i data-lucide="star" width="26" height="26"></i></button>
+          <button type="button" class="star-btn" data-star="2" aria-label="2 stars"><i data-lucide="star" width="26" height="26"></i></button>
+          <button type="button" class="star-btn" data-star="3" aria-label="3 stars"><i data-lucide="star" width="26" height="26"></i></button>
+          <button type="button" class="star-btn" data-star="4" aria-label="4 stars"><i data-lucide="star" width="26" height="26"></i></button>
+          <button type="button" class="star-btn" data-star="5" aria-label="5 stars"><i data-lucide="star" width="26" height="26"></i></button>
+        </div>
+        <textarea class="rating-comment" id="ratingComment" rows="3" maxlength="500" placeholder="Optional — tell other buyers about your experience"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="ratingCancel">Skip</button>
+        <button class="btn-success" id="ratingSubmit" disabled>
+          <span class="btn-text">
+            <i data-lucide="check" width="15" height="15"></i>
+            Submit Rating
+          </span>
+          <div class="btn-spinner"></div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       REPORT ISSUE MODAL
+  ═══════════════════════════════════════════ -->
+  <div class="modal-backdrop" id="disputeBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">Report an Issue</h3>
+          <span class="modal-id" id="disputeTxnId">--</span>
+        </div>
+        <button class="modal-close" id="disputeClose" aria-label="Close" onclick="closeModal('disputeBackdrop')">
+          <i data-lucide="x" width="18" height="18"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="dispute-intro">Tell us what went wrong. SafeGate will review the case and resolve it within 24 hours.</p>
+        <div class="field">
+          <label>What's the issue?</label>
+          <div class="reason-grid" id="reasonGrid">
+            <button type="button" class="reason-btn" data-reason="not_received">
+              <i data-lucide="package-x" width="16" height="16"></i>
+              <span>Item not received</span>
+            </button>
+            <button type="button" class="reason-btn" data-reason="wrong_item">
+              <i data-lucide="alert-circle" width="16" height="16"></i>
+              <span>Wrong item delivered</span>
+            </button>
+            <button type="button" class="reason-btn" data-reason="damaged">
+              <i data-lucide="alert-octagon" width="16" height="16"></i>
+              <span>Item damaged</span>
+            </button>
+            <button type="button" class="reason-btn" data-reason="other">
+              <i data-lucide="message-square" width="16" height="16"></i>
+              <span>Other issue</span>
+            </button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="disputeText">Describe the issue *</label>
+          <textarea id="disputeText" placeholder="Provide as much detail as possible..." maxlength="1000" rows="5"></textarea>
+          <div class="field-foot">
+            <span class="field-hint">The more detail, the faster we can resolve it.</span>
+            <span class="char-count" id="disputeCount">0 / 1000</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="disputeEvidenceInput">Evidence (optional)</label>
+          <label class="evidence-dropzone" id="disputeEvidenceDropzone" for="disputeEvidenceInput">
+            <i data-lucide="camera" width="18" height="18"></i>
+            <span id="disputeEvidenceLabel">Add a photo or short video — wrong item, damage, or an unboxing clip</span>
+          </label>
+          <input type="file" id="disputeEvidenceInput" accept="image/png,image/jpeg,image/webp,video/mp4,video/quicktime,video/webm" hidden/>
+          <span class="field-hint">Not required, but real evidence gets disputes resolved faster.</span>
+        </div>
+        <div class="dispute-warn">
+          <i data-lucide="info" width="14" height="14"></i>
+          <span>Filing false disputes is a violation of our policy and may result in account suspension.</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="disputeCancel">Cancel</button>
+        <button class="btn-danger" id="disputeSubmit">
+          <span class="btn-text">
+            <i data-lucide="flag" width="15" height="15"></i>
+            Submit Dispute
+          </span>
+          <div class="btn-spinner"></div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       TOAST
+  ═══════════════════════════════════════════ -->
+  <div class="toast" id="toast" aria-live="polite">
+    <i data-lucide="check-circle" width="15" height="15"></i>
+    <span id="toastMsg">Done!</span>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       BUYER STAT DETAIL MODAL
+  ═══════════════════════════════════════════ -->
+  <div class="modal-backdrop" id="buyerStatModalBackdrop" aria-hidden="true">
+    <div class="modal modal-sm" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="buyerStatModalTitle">Transactions</h3>
+          <span class="modal-id"><span id="buyerStatModalCount">0</span> orders</span>
+        </div>
+        <button class="modal-close" id="buyerStatModalClose" aria-label="Close" onclick="closeBuyerStatModal()">
+          <i data-lucide="x" width="18" height="18"></i>
+        </button>
+      </div>
+      <div class="modal-body stat-modal-body" id="buyerStatModalBody"></div>
+    </div>
+  </div>
+
+  <script src="assets/js/email-triggers.js"></script>
+  <script src="assets/js/shipping-form.js?v=20261128"></script>
+  <script src="assets/js/dashboard-buyer.js"></script>
+  <script src="assets/js/push.js"></script>
+
+  <!-- ── Buyer: stat mirrors + card accordion (seller-style layout) ── -->
+  <script>
+  (function () {
+    'use strict';
+
+    /* ── Safe text escape (for injecting into innerHTML) ── */
+    function esc(str) {
+      var d = document.createElement('div');
+      d.textContent = String(str || '');
+      return d.innerHTML;
+    }
+
+    /* ── Mirror stat textContent src → dst ── */
+    function mirrorEl(srcId, dstId) {
+      var src = document.getElementById(srcId);
+      var dst = document.getElementById(dstId);
+      if (!src || !dst) return;
+      dst.textContent = src.textContent;
+      new MutationObserver(function () { dst.textContent = src.textContent; })
+        .observe(src, { characterData: true, childList: true, subtree: true });
+    }
+
+    /* ══════════════════════════════════════════
+       WIRE SINGLE CARD — restructure DOM to
+       match seller's txn-card-item layout
+    ══════════════════════════════════════════ */
+    function wireCard(card) {
+      if (card.dataset.bwired) return;
+      card.dataset.bwired = '1';
+
+      /* 1 ── Extract data from JS-generated elements ── */
+      var cardTop    = card.querySelector('.card-top');
+      var badge      = cardTop ? cardTop.querySelector('.badge') : null;
+      var cardIdEl   = cardTop ? cardTop.querySelector('.card-id') : null;
+      var cardDateEl = cardTop ? cardTop.querySelector('.card-date') : null;
+
+      var cardSeller   = card.querySelector('.card-seller');
+      var sellerAv     = cardSeller ? cardSeller.querySelector('.card-seller-avatar') : null;
+      var sellerNameEl = cardSeller ? cardSeller.querySelector('.card-seller-name') : null;
+
+      var productNameEl = card.querySelector('.card-product-name');
+      var productDescEl = card.querySelector('.card-product-desc');
+      var amountTotalEl = card.querySelector('.card-amount-total');
+      var amountBreakEl = card.querySelector('.card-amount-breakdown');
+
+      /* Move tracker/info/actions into a body div BEFORE clearing */
+      var tracker    = card.querySelector('.status-tracker');
+      var statusInfo = card.querySelector('.status-info');
+      var actions    = card.querySelector('.card-actions');
+
+      var body = document.createElement('div');
+      body.className = 'txn-card-body bcard-body';
+      [tracker, statusInfo, actions].forEach(function (el) {
+        if (el) body.appendChild(el);
+      });
+
+      /* Capture string values */
+      var badgeHTML      = badge ? badge.outerHTML : '';
+      var cardId         = cardIdEl   ? cardIdEl.textContent.trim()   : '';
+      var cardDate       = cardDateEl ? cardDateEl.textContent.trim()  : '';
+      var avatarText     = sellerAv     ? sellerAv.textContent.trim()  : '??';
+      var sellerNameHTML = sellerNameEl ? sellerNameEl.innerHTML        : ''; /* already escaped by buyer JS */
+      var productName    = productNameEl ? productNameEl.textContent.trim() : '';
+      var productDesc    = productDescEl ? productDescEl.textContent.trim() : '';
+      var amountText     = amountTotalEl ? amountTotalEl.textContent.trim() : '';
+      var breakText      = amountBreakEl ? amountBreakEl.textContent.trim() : '';
+      var isAction       = card.classList.contains('needs-action');
+
+      /* 2 ── Clear card & add seller-style classes ── */
+      card.innerHTML = '';
+      card.classList.add('txn-card-item');        /* use seller's card CSS */
+      card.classList.remove('txn-row-clickable');
+      card.removeAttribute('onclick');
+
+      /* 3 ── Build header (matches seller's txn-card-header exactly) ── */
+      var header = document.createElement('div');
+      header.className = 'txn-card-header';
+      header.innerHTML =
+        /* Icon */
+        '<div class="txn-card-icon-wrap bcard-icon">' +
+          '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+               'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>' +
+            '<line x1="3" y1="6" x2="21" y2="6"/>' +
+            '<path d="M16 10a4 4 0 0 1-8 0"/>' +
+          '</svg>' +
+        '</div>' +
+        /* Content — two-row like seller */
+        '<div class="txn-card-content">' +
+          '<div class="txn-card-row1">' +
+            '<span class="txn-card-product">' + esc(productName) + '</span>' +
+            '<span class="txn-card-price">'   + esc(amountText)  + '</span>' +
+          '</div>' +
+          '<div class="txn-card-row2">' +
+            /* Left: seller avatar + name */
+            '<div class="bcard-seller-row">' +
+              '<span class="bcard-seller-av">' + esc(avatarText) + '</span>' +
+              '<span class="bcard-seller-name">' + sellerNameHTML + '</span>' +
+            '</div>' +
+            /* Right: badge + chevron */
+            '<div class="txn-card-row2-right">' +
+              badgeHTML +
+              '<svg class="txn-card-chevron" width="16" height="16" viewBox="0 0 24 24" ' +
+                   'fill="none" stroke="currentColor" stroke-width="2.5" ' +
+                   'stroke-linecap="round" stroke-linejoin="round">' +
+                '<path d="m6 9 6 6 6-6"/>' +
+              '</svg>' +
+            '</div>' +
+          '</div>' +
+          /* Optional description + meta */
+          (productDesc ?
+            '<div class="bcard-product-desc">' + esc(productDesc) + '</div>' : '') +
+          '<div class="bcard-card-meta">' +
+            esc(cardId) + (cardDate ? ' · ' + esc(cardDate) : '') +
+            (breakText ? ' · ' + esc(breakText) : '') +
+          '</div>' +
+        '</div>';
+
+      /* Pulse dot for needs-action */
+      if (isAction) {
+        var dot = document.createElement('span');
+        dot.className = 'bcard-action-dot';
+        header.insertBefore(dot, header.firstChild);
+      }
+
+      card.appendChild(header);
+      card.appendChild(body);
+
+      /* 4 ── Click header → expand/collapse ── */
+      header.addEventListener('click', function (e) {
+        if (e.target.closest('.card-actions')) return;
+
+        var feed = document.getElementById('cardsFeed');
+        var wasExpanded = card.classList.contains('expanded');
+
+        /* Collapse all */
+        if (feed) {
+          feed.querySelectorAll('.txn-card-item[data-bwired]').forEach(function (c) {
+            c.classList.remove('expanded');
+          });
+        }
+
+        /* Expand if was closed */
+        if (!wasExpanded) {
+          card.classList.add('expanded');
+          setTimeout(function () {
+            card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }, 180);
+          if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+      });
+    }
+
+    /* ── Wire all unwired cards ── */
+    function wireAllCards() {
+      var feed = document.getElementById('cardsFeed');
+      if (!feed) return;
+      feed.querySelectorAll('.txn-card-buyer').forEach(wireCard);
+
+      /* Auto-expand first needs-action card */
+      var first = feed.querySelector('.txn-card-item[data-bwired].needs-action');
+      if (first && !first.classList.contains('expanded')) {
+        first.classList.add('expanded');
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+
+      /* ── Stat mirrors ── */
+      mirrorEl('statSpent',       'bmhSpent');
+      mirrorEl('statActive',      'bmhActiveCount');
+      mirrorEl('statActiveTrend', 'bmhActiveTrend');
+      mirrorEl('statActionTrend', 'bmhActionTrend');
+      mirrorEl('statActive',      'bscActiveVal');
+      mirrorEl('statAction',      'bscActionVal');
+
+      /* ── Topbar avatar ── */
+      var sa = document.getElementById('sidebarAvatar');
+      var ta = document.getElementById('buyerTopbarAvatar');
+      if (sa && ta) {
+        ta.textContent = sa.textContent;
+        new MutationObserver(function () { ta.textContent = sa.textContent; })
+          .observe(sa, { characterData: true, childList: true, subtree: true });
+      }
+
+      /* ── Action badge visibility on mobile hero ── */
+      var actionSrc   = document.getElementById('statAction');
+      var actionBadge = document.getElementById('bmhActionBadge');
+      if (actionSrc && actionBadge) {
+        function syncBadge() {
+          actionBadge.style.display =
+            (parseInt(actionSrc.textContent, 10) || 0) > 0 ? 'inline-flex' : 'none';
+        }
+        syncBadge();
+        new MutationObserver(syncBadge)
+          .observe(actionSrc, { characterData: true, childList: true, subtree: true });
+      }
+
+      /* ── Watch feed for new renders (filter change / refresh) ── */
+      var feed = document.getElementById('cardsFeed');
+      if (!feed) return;
+      var t;
+      new MutationObserver(function () {
+        clearTimeout(t);
+        t = setTimeout(wireAllCards, 60);
+      }).observe(feed, { childList: true });
+    });
+
+  })();
+  </script>
+
+  <!-- ── AVATAR UPLOAD MODAL ── -->
+  <div class="av-backdrop" id="avBackdrop" aria-hidden="true">
+    <div class="av-modal" role="dialog" aria-modal="true" aria-label="Update profile photo">
+      <div class="av-glow" aria-hidden="true"></div>
+      <button class="av-close" id="avClose" aria-label="Close">
+        <i data-lucide="x" width="15" height="15"></i>
+      </button>
+
+      <div class="av-ring-wrap">
+        <div class="av-ring">
+          <div class="av-circle" id="avCircle">--</div>
+        </div>
+        <label class="av-cam-btn" for="avFile" title="Browse photo" aria-label="Browse photo">
+          <i data-lucide="camera" width="12" height="12"></i>
+        </label>
+      </div>
+
+      <h3 class="av-title">Profile Photo</h3>
+      <p class="av-hint">JPG, PNG or WebP · Max 2 MB</p>
+
+      <label class="av-drop" id="avDrop" for="avFile">
+        <input type="file" id="avFile" accept="image/jpeg,image/png,image/webp" hidden>
+        <div class="av-drop-inner" id="avDropInner">
+          <span class="av-drop-emoji">📸</span>
+          <span class="av-drop-text">Drop a photo here</span>
+          <span class="av-drop-sub">or click to browse</span>
+        </div>
+      </label>
+
+      <div class="av-btns">
+        <button class="av-btn-ghost" id="avRemove">
+          <i data-lucide="trash-2" width="13" height="13"></i>
+          Remove
+        </button>
+        <button class="av-btn-primary" id="avSave" disabled>
+          <i data-lucide="upload-cloud" width="14" height="14"></i>
+          Save Photo
+        </button>
+      </div>
+    </div>
+  </div>
+
+<script src="assets/js/sg-signed-url.js?v=1"></script>
+</body>
+</html>

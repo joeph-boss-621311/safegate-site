@@ -1,0 +1,4156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <!-- Native app never shows this marketing homepage — bounce straight to
+         the welcome screen (first launch) or auth (returning). Runs before
+         anything else loads so there's no flash of the homepage. A normal
+         web browser has no window.Capacitor, so this is a no-op there. -->
+    <script>
+      (function () {
+        if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) {
+          var seen
+          try { seen = localStorage.getItem('sg-welcome-seen') } catch (e) {}
+          window.location.replace(seen ? 'auth.html' : 'app-welcome.html')
+        }
+      })()
+    </script>
+
+    <!-- Favicon / Home Screen Icons -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+<meta name="theme-color" content="#0A0C10" />
+<title>SafeGate — Your Money Is Safe Until Delivered</title>
+<meta name="description" content="The escrow platform built for Nigerian social commerce. Pay any seller on WhatsApp or Instagram — your money is held safely until you confirm delivery." />
+<link rel="canonical" href="https://safegate.com.ng/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="SafeGate" />
+<meta property="og:locale" content="en_NG" />
+<meta property="og:title" content="SafeGate — Your Money Is Safe Until Delivered" />
+<meta property="og:description" content="The escrow platform built for Nigerian social commerce. Pay any seller on WhatsApp or Instagram — your money is held safely until you confirm delivery." />
+<meta property="og:url" content="https://safegate.com.ng/" />
+<meta property="og:image" content="https://safegate.com.ng/og-image.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="SafeGate: your money is safe until delivered. Escrow for Nigerian social commerce." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="SafeGate — Your Money Is Safe Until Delivered" />
+<meta name="twitter:description" content="The escrow platform built for Nigerian social commerce. Pay any seller on WhatsApp or Instagram — your money is held safely until you confirm delivery." />
+<meta name="twitter:image" content="https://safegate.com.ng/og-image.jpg" />
+
+<!-- Structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "SafeGate",
+  "url": "https://safegate.com.ng/",
+  "logo": "https://safegate.com.ng/apple-touch-icon.png",
+  "description": "The escrow platform built for Nigerian social commerce. Pay any seller on WhatsApp or Instagram — your money is held safely until you confirm delivery."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "SafeGate",
+  "url": "https://safegate.com.ng/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What happens if the seller never ships my item?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If the seller has not marked your order as shipped within 48 hours of your payment, contact Support with your order link. Your money is still held in escrow while our team looks into it. If the seller marked it shipped but it never arrives, open a dispute from your dashboard within your 7-day inspection window. Our admin team reviews evidence from both sides within 24 hours."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who pays the SafeGate fee — buyer or seller?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "By default, the fee is added on top of the product price and paid by the buyer at checkout. Sellers can choose to absorb it instead — the choice is set per transaction when creating a payment link."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it true new sellers get free transactions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — a new seller's first 10 completed transactions carry no SafeGate fee at all, applied automatically at signup. The standard 1.5% (₦200 minimum) fee applies from the 11th completed transaction onward."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my card information safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We never see or store your card details. Payments are processed directly by Paystack, which is PCI-DSS Level 1 compliant — the highest security certification in payments. Your card data only touches Paystack's servers, never ours."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long until the seller gets paid?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "As soon as you click \"Item received,\" the seller's payout is queued. Funds typically land in their bank account within 24 hours during the MVP phase. Phase 3 will introduce instant Paystack Transfer payouts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I get the wrong item or it's damaged?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Don't click confirm — open a dispute instead, then send a Support ticket with photos of what you actually received within your 7-day inspection window. Admin reviews the evidence and decides outcome: full refund, partial refund, or release to seller."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to download an app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. SafeGate works in any mobile browser, including WhatsApp's built-in browser. If you use Android, the SafeGate Seller and SafeGate Buyer apps are also on Google Play. There is no iPhone app yet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use SafeGate for international transactions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Right now SafeGate is Nigeria-only — both the seller and buyer need Nigerian payment methods (Naira card or Nigerian bank). International expansion is on the long-term roadmap."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if the seller and I disagree on the dispute outcome?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our admin team makes the final call based on evidence. If you believe the decision was wrong, you can submit additional evidence within 48 hours and we'll re-review. Beyond that, the original decision stands."
+      }
+    }
+  ]
+}
+</script>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+<!-- Lucide icons -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+
+<style>
+/* =========================================================
+   SAFEGATE — DESIGN TOKENS
+   The Vault Glow. Dark-first. Mobile-first.
+========================================================= */
+
+:root[data-theme="dark"] {
+  --bg-base: #0A0C10;
+  --bg-base-deeper: #07090C;
+  --bg-card: #131820;
+  --bg-card-elevated: #1A2029;
+  --bg-subtle: #1E2530;
+
+  --border: #232A36;
+  --border-strong: #2E3744;
+  --border-glow: rgba(94,104,230,0.35);
+
+  --text-primary: #F2F4F8;
+  --text-secondary: #8A9BB0;
+  --text-muted: #5C6878;
+
+  --accent-blue: #5E68E6;
+  --accent-blue-soft: rgba(94,104,230,0.14);
+  --accent-lavender: #7671FA;
+  --accent-amber: #CD873C;
+  --accent-amber-soft: rgba(205,135,60,0.14);
+
+  --success: #2ECC8A;
+  --success-soft: rgba(46,204,138,0.14);
+  --danger: #E5534B;
+  --danger-soft: rgba(229,83,75,0.14);
+
+  --gradient-glow: radial-gradient(circle at 30% 20%, rgba(94,104,230,0.28) 0%, transparent 50%),
+                   radial-gradient(circle at 80% 60%, rgba(118,113,250,0.22) 0%, transparent 55%);
+  --gradient-cta: linear-gradient(135deg, #5E68E6 0%, #7671FA 100%);
+  --gradient-text: linear-gradient(135deg, #5E68E6 0%, #9B8AFF 100%);
+
+  --shadow-card: 0 1px 0 rgba(255,255,255,0.04) inset, 0 8px 24px rgba(0,0,0,0.4);
+  --shadow-elevated: 0 1px 0 rgba(255,255,255,0.05) inset, 0 16px 48px rgba(0,0,0,0.55);
+  --shadow-glow: 0 8px 40px rgba(94,104,230,0.35);
+
+  --grain-opacity: 0.04;
+
+  /* Liquid glass — translucent frosted surface for card-level components.
+     The white sheen is corner-only (transparent through the middle 55% of
+     the card) so it can't wash out the lavender wash underneath — that
+     wash stays visible at consistent strength across the WHOLE card,
+     not just a fading diagonal streak. */
+  --glass-bg:
+    linear-gradient(160deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.02) 20%, rgba(255,255,255,0) 64%, rgba(255,255,255,0.045) 100%),
+    linear-gradient(135deg, rgba(126,113,250,0.14) 0%, rgba(94,104,230,0.09) 52%, rgba(126,113,250,0.13) 100%);
+  --glass-border: rgba(198,194,255,0.20);
+  --glass-shadow: 0 1px 0 rgba(255,255,255,0.20) inset, 0 16px 44px -8px rgba(0,0,0,0.55);
+  --glass-blur: 18px;
+}
+
+:root[data-theme="light"] {
+  --bg-base: #F4F6FB;
+  --bg-base-deeper: #ECEFF6;
+  --bg-card: #FFFFFF;
+  --bg-card-elevated: #FFFFFF;
+  --bg-subtle: #EDF1F8;
+
+  --border: #DDE3ED;
+  --border-strong: #C8D1DE;
+  --border-glow: rgba(118,113,250,0.3);
+
+  --text-primary: #0A1530;
+  --text-secondary: #5C6A82;
+  --text-muted: #8A95A8;
+
+  --accent-blue: #7671FA;
+  --accent-blue-soft: rgba(118,113,250,0.10);
+  --accent-lavender: #5E68E6;
+  --accent-amber: #CD873C;
+  --accent-amber-soft: rgba(205,135,60,0.10);
+
+  --success: #1DB87A;
+  --success-soft: rgba(29,184,122,0.10);
+  --danger: #D94040;
+  --danger-soft: rgba(217,64,64,0.10);
+
+  --gradient-glow: radial-gradient(circle at 30% 20%, rgba(118,113,250,0.18) 0%, transparent 50%),
+                   radial-gradient(circle at 80% 60%, rgba(94,104,230,0.14) 0%, transparent 55%);
+  --gradient-cta: linear-gradient(135deg, #7671FA 0%, #5E68E6 100%);
+  --gradient-text: linear-gradient(135deg, #5E68E6 0%, #7671FA 100%);
+
+  --shadow-card: 0 1px 2px rgba(10,21,48,0.04), 0 8px 24px rgba(10,21,48,0.06);
+  --shadow-elevated: 0 8px 32px rgba(10,21,48,0.08);
+  --shadow-glow: 0 8px 32px rgba(118,113,250,0.28);
+
+  --grain-opacity: 0.03;
+
+  /* Liquid glass — translucent frosted surface for card-level components.
+     Same recipe as dark mode: the white sheen is corner-only (transparent
+     through the middle of the card) so it can't bury the lavender wash —
+     that wash is what actually needs to read as "purple glass" here, since
+     white-on-white gives a plain white sheen nothing to show against. */
+  --glass-bg:
+    linear-gradient(160deg, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.06) 22%, rgba(255,255,255,0) 70%, rgba(255,255,255,0.12) 100%),
+    linear-gradient(135deg, rgba(118,113,250,0.18) 0%, rgba(94,104,230,0.12) 52%, rgba(118,113,250,0.17) 100%);
+  --glass-border: rgba(118,113,250,0.28);
+  --glass-shadow: 0 1px 0 rgba(255,255,255,0.9) inset, 0 16px 40px -8px rgba(94,104,230,0.18);
+  --glass-blur: 18px;
+}
+
+/* Spacing */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
+  --space-8: 96px;
+  --space-9: 128px;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-2xl: 36px;
+  --radius-full: 9999px;
+
+  --container: min(1200px, 100% - 32px);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* =========================================================
+   RESET & BASE
+========================================================= */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background: var(--bg-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background-color 0.4s var(--ease-soft), color 0.4s var(--ease-soft);
+}
+
+/* Subtle grain overlay across the whole page */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+::selection { background: var(--accent-blue); color: white; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-strong); }
+
+/* =========================================================
+   TYPOGRAPHY
+========================================================= */
+.font-display {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+.font-heading {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.text-gradient {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.naira {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 800;
+}
+
+/* =========================================================
+   CONTAINER
+========================================================= */
+.container {
+  width: var(--container);
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  transition: transform 0.25s var(--ease-spring), box-shadow 0.25s var(--ease-soft), background 0.25s, color 0.25s;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+  position: relative;
+  overflow: hidden;
+}
+.btn:active { transform: scale(0.97); }
+
+.btn-primary {
+  background: var(--gradient-cta);
+  color: white;
+  box-shadow: var(--shadow-glow);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 48px rgba(94,104,230,0.5);
+}
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.25) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 0.6s;
+}
+.btn-primary:hover::before { transform: translateX(100%); }
+
+.btn-secondary {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover {
+  border-color: var(--accent-blue);
+  background: var(--bg-card-elevated);
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-primary);
+  padding: 10px 16px;
+}
+.btn-ghost:hover { color: var(--accent-blue); }
+
+.btn-lg { padding: 18px 32px; font-size: 15px; }
+.btn-block { width: 100%; }
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 12px 0;
+  transition: background 0.3s, backdrop-filter 0.3s, border-color 0.3s, padding 0.3s;
+  border-bottom: 1px solid transparent;
+}
+.nav.scrolled {
+  background: color-mix(in srgb, var(--bg-base) 75%, transparent);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border-bottom-color: var(--border);
+  padding: 8px 0;
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+.logo-mark {
+  width: 32px;
+  height: 32px;
+  background: var(--gradient-cta);
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 4px 16px rgba(94,104,230,0.3);
+}
+.logo-mark svg { width: 18px; height: 18px; color: white; }
+.logo .gate { color: var(--accent-blue); }
+
+.nav-links {
+  display: none;
+  align-items: center;
+  gap: 4px;
+}
+.nav-links a {
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border-radius: var(--radius-md);
+  transition: color 0.2s, background 0.2s;
+}
+.nav-links a:hover {
+  color: var(--text-primary);
+  background: var(--bg-subtle);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nav-login-link {
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-radius: var(--radius-md);
+  transition: color 0.2s, background 0.2s;
+}
+.nav-login-link:hover { color: var(--text-primary); background: var(--bg-subtle); }
+@media (max-width: 640px) { .nav-login-link { display: none; } }
+
+.theme-toggle, .menu-toggle {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.25s, border-color 0.25s, transform 0.25s var(--ease-spring);
+}
+.theme-toggle:hover, .menu-toggle:hover {
+  border-color: var(--accent-blue);
+  background: var(--bg-card-elevated);
+}
+.theme-toggle svg, .menu-toggle svg { width: 18px; height: 18px; color: var(--text-primary); }
+.theme-toggle .icon-sun { display: none; }
+[data-theme="light"] .theme-toggle .icon-moon { display: none; }
+[data-theme="light"] .theme-toggle .icon-sun { display: block; }
+
+.nav .btn-primary { display: none; }
+
+@media (min-width: 768px) {
+  .nav-links { display: flex; }
+}
+@media (min-width: 1024px) {
+  .nav .btn-primary { display: inline-flex; }
+  .menu-toggle { display: none; }
+}
+
+/* =========================================================
+   DRAWER (mobile menu)
+========================================================= */
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(6px);
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.drawer-overlay.open { opacity: 1; pointer-events: auto; }
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(360px, 88vw);
+  background: var(--glass-bg);
+  border-left: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--glass-blur)) saturate(145%) brightness(1.06);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(145%) brightness(1.06);
+  box-shadow: var(--glass-shadow);
+  z-index: 201;
+  transform: translateX(100%);
+  transition: transform 0.4s var(--ease-spring);
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+.drawer.open { transform: translateX(0); }
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+.drawer-close {
+  width: 40px; height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.25s;
+}
+.drawer-close:hover { background: var(--border); }
+.drawer-close svg { width: 18px; height: 18px; }
+
+.drawer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+.drawer-links a {
+  padding: 14px 16px;
+  font-size: 16px;
+  font-weight: 500;
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  transition: background 0.2s, color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.drawer-links a svg { width: 18px; height: 18px; color: var(--text-primary); opacity: 0.7; }
+.drawer-links a:hover { background: var(--bg-subtle); color: var(--accent-blue); }
+.drawer-links a:hover svg { color: var(--accent-blue); opacity: 1; }
+
+.drawer-cta {
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+.hero {
+  position: relative;
+  padding: 120px 0 80px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-glow);
+  z-index: -1;
+  pointer-events: none;
+}
+/* Rotating brand diagram behind the hero (dark-first product).
+   Drawn once by assets/js/hero-orbit.js, which also sets --orbit-x/y/size. */
+.hero-orbit {
+  position: absolute;
+  left: var(--orbit-x, 72%);
+  top: var(--orbit-y, 46%);
+  width: var(--orbit-size, 1400px);
+  height: var(--orbit-size, 1400px);
+  transform: translate(-50%, -50%);
+  z-index: -3;
+  pointer-events: none;
+  background: radial-gradient(circle closest-side, rgba(21,20,43,0.68) 0%, rgba(12,12,26,0.4) 60%, rgba(10,12,16,0) 100%);
+}
+.hero-orbit-glow {
+  position: absolute;
+  inset: 0;
+  animation: heroOrbitSpin 26s linear infinite reverse;
+}
+.hero-orbit-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(6%);
+  background: radial-gradient(circle closest-side, rgba(205,135,60,0.12) 0%, rgba(123,113,250,0.055) 50%, transparent 100%);
+}
+.hero-orbit-plate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.68;
+  animation: heroOrbitSpin 40s linear infinite;
+  will-change: transform;
+}
+@keyframes heroOrbitSpin { to { transform: rotate(360deg); } }
+.hero-orbit.is-paused .hero-orbit-glow,
+.hero-orbit.is-paused .hero-orbit-plate { animation-play-state: paused; }
+.hero-orbit-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(90% 80% at var(--orbit-x, 70%) var(--orbit-y, 38%), transparent 0%, rgba(10,12,16,0.22) 58%, var(--bg-base) 90%),
+    linear-gradient(180deg, rgba(10,12,16,0.15) 0%, transparent 20%, transparent 62%, var(--bg-base) 97%);
+}
+:root[data-theme="light"] .hero-orbit,
+:root[data-theme="light"] .hero-orbit-scrim { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-orbit-glow, .hero-orbit-plate { animation: none; }
+}
+/* Floating naira symbols */
+.hero-naira-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.hero-naira-bg span {
+  position: absolute;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 800;
+  color: var(--accent-blue);
+  opacity: 0.05;
+  user-select: none;
+  animation: float 20s ease-in-out infinite;
+}
+.hero-naira-bg span:nth-child(1) { top: 10%; left: 5%; font-size: 80px; animation-delay: 0s; }
+.hero-naira-bg span:nth-child(2) { top: 60%; left: 12%; font-size: 60px; animation-delay: 4s; }
+.hero-naira-bg span:nth-child(3) { top: 25%; right: 8%; font-size: 100px; animation-delay: 8s; }
+.hero-naira-bg span:nth-child(4) { top: 75%; right: 15%; font-size: 50px; animation-delay: 12s; }
+.hero-naira-bg span:nth-child(5) { top: 45%; left: 48%; font-size: 70px; animation-delay: 6s; }
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-30px) rotate(5deg); }
+}
+
+.hero-grid {
+  display: grid;
+  gap: 48px;
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  .hero { padding: 160px 0 120px; }
+  .hero-grid { grid-template-columns: 1.1fr 1fr; gap: 64px; }
+}
+
+/* Live ticker — rotates through short proof points instead of sitting on
+   one static line with a generic pulsing-dot "we're live" indicator. */
+@property --eb-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.hero-eyebrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 6px 14px 6px 8px;
+  margin-bottom: 22px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+  white-space: nowrap;
+  background:
+    radial-gradient(120% 160% at 20% 0%, rgba(255,255,255,0.20), transparent 60%),
+    linear-gradient(160deg, rgba(255,255,255,0.10), rgba(255,255,255,0.02));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.45),
+    inset 0 -6px 12px rgba(255,255,255,0.05),
+    0 6px 20px color-mix(in srgb, var(--accent-blue) 24%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.7);
+  backdrop-filter: blur(16px) saturate(1.7);
+  animation: fadeUp 0.6s var(--ease-soft) 0.1s both;
+}
+.hero-eyebrow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--eb-a),
+    rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.14) 62%,
+    var(--accent-lavender) 78%, #fff 90%, var(--success) 96%, rgba(255,255,255,0.14) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: ebOrbit 4.5s linear infinite;
+  pointer-events: none;
+}
+@keyframes ebOrbit { to { --eb-a: 360deg; } }
+.hero-eyebrow-ic {
+  display: grid;
+  place-items: center;
+  width: 22px; height: 22px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--gradient-cta);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent-blue) 65%, transparent);
+}
+.hero-eyebrow-ic svg { width: 12px; height: 12px; }
+.hero-eyebrow-flag {
+  display: flex;
+  gap: 1.5px;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--text-secondary) 30%, transparent);
+}
+.hero-eyebrow-flag i { width: 4px; height: 10px; background: #1DB87A; }
+.hero-eyebrow-flag i:nth-child(2) { background: #fff; }
+[data-theme="light"] .hero-eyebrow {
+  background:
+    radial-gradient(120% 160% at 20% 0%, rgba(255,255,255,0.95), transparent 60%),
+    linear-gradient(160deg, rgba(255,255,255,0.75), rgba(255,255,255,0.4));
+}
+[data-theme="light"] .hero-eyebrow::before {
+  background: conic-gradient(from var(--eb-a),
+    color-mix(in srgb, var(--accent-lavender) 22%, white) 0%, color-mix(in srgb, var(--accent-lavender) 22%, white) 62%,
+    var(--accent-lavender) 80%, var(--accent-blue) 92%, var(--success) 97%, color-mix(in srgb, var(--accent-lavender) 22%, white) 100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-eyebrow::before { animation: none; }
+}
+
+.hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  font-size: clamp(27px, 8.4vw, 88px);
+  margin-bottom: 24px;
+  /* No fadeUp here — the typing effect further down the page is its own reveal. */
+}
+.hero h1 .highlight {
+  display: inline-block;
+  position: relative;
+}
+.hero h1 .highlight::after {
+  content: "";
+  position: absolute;
+  bottom: 0.05em;
+  left: -2%;
+  right: -2%;
+  height: 0.15em;
+  background: var(--gradient-cta);
+  border-radius: var(--radius-full);
+  opacity: 0.85;
+  z-index: -1;
+}
+
+.hero p.lede {
+  font-size: clamp(15px, 1.6vw, 18px);
+  color: var(--text-secondary);
+  max-width: 540px;
+  margin-bottom: 32px;
+  line-height: 1.6;
+  animation: fadeUp 0.7s var(--ease-soft) 0.35s both;
+}
+
+.hero-ctas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 40px;
+  animation: fadeUp 0.7s var(--ease-soft) 0.5s both;
+}
+@media (min-width: 480px) { .hero-ctas { flex-direction: row; } }
+
+/* =========================================================
+   THE DOORWAY — hero role chooser
+   A single gate that splits open into the buyer or seller path.
+========================================================= */
+.doorway {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  height: 72px;
+  margin-bottom: 32px;
+  border-radius: var(--radius-full);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  isolation: isolate;
+  animation: fadeUp 0.7s var(--ease-soft) 0.5s both, doorwayGlow 4s ease-in-out infinite;
+}
+@keyframes doorwayGlow {
+  0%, 100% { box-shadow: var(--shadow-card), 0 0 0 0 rgba(94,104,230,0); }
+  50% { box-shadow: var(--shadow-card), 0 0 32px 0 rgba(94,104,230,0.25); }
+}
+
+/* The faint glowing seam down the middle — the actual "gate" */
+.doorway-seam {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    var(--accent-blue) 30%,
+    var(--accent-lavender) 70%,
+    transparent 100%
+  );
+  z-index: 3;
+  pointer-events: none;
+  animation: seamPulse 2.4s ease-in-out infinite;
+}
+@keyframes seamPulse {
+  0%, 100% { opacity: 0.55; transform: translateX(-50%) scaleY(1); }
+  50% { opacity: 1; transform: translateX(-50%) scaleY(1.06); }
+}
+.doorway-seam::before, .doorway-seam::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  background: var(--accent-blue);
+  border-radius: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 12px var(--accent-blue);
+}
+.doorway-seam::before { top: -3px; }
+.doorway-seam::after { bottom: -3px; background: var(--accent-lavender); box-shadow: 0 0 12px var(--accent-lavender); }
+
+/* The two halves — buyer & seller */
+.doorway-half {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  cursor: pointer;
+  z-index: 2;
+  transition: background 0.3s var(--ease-soft), transform 0.5s var(--ease-spring);
+  -webkit-tap-highlight-color: transparent;
+  min-width: 0;
+}
+.doorway-half.buyer {
+  left: 0;
+  justify-content: flex-start;
+}
+.doorway-half.seller {
+  right: 0;
+  justify-content: flex-end;
+  text-align: right;
+}
+.doorway-half:hover {
+  background: var(--bg-subtle);
+}
+.doorway-half:active {
+  transform: scale(0.98);
+}
+
+.doorway-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.4s var(--ease-spring), background 0.3s;
+}
+.doorway-half.buyer .doorway-icon {
+  background: var(--accent-blue-soft);
+  color: var(--accent-blue);
+}
+.doorway-half.seller .doorway-icon {
+  background: var(--accent-amber-soft);
+  color: var(--accent-amber);
+}
+.doorway-half:hover .doorway-icon { transform: scale(1.1) rotate(-4deg); }
+.doorway-half.seller:hover .doorway-icon { transform: scale(1.1) rotate(4deg); }
+.doorway-icon svg { width: 16px; height: 16px; }
+
+.doorway-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+}
+.doorway-label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.doorway-sub {
+  font-size: 10.5px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+/* Hide sub-text on tiny screens to prevent any clipping */
+@media (max-width: 379px) {
+  .doorway-sub { display: none; }
+  .doorway-half { padding: 0 14px; gap: 8px; }
+  .doorway-icon { width: 30px; height: 30px; }
+}
+
+/* OPEN STATES — the gate splits */
+.doorway.opening-buyer .doorway-half.buyer {
+  width: 100%;
+  background: var(--accent-blue-soft);
+  z-index: 4;
+}
+.doorway.opening-buyer .doorway-half.seller {
+  transform: translateX(100%);
+  opacity: 0;
+}
+.doorway.opening-buyer .doorway-seam {
+  opacity: 0;
+}
+.doorway.opening-seller .doorway-half.seller {
+  width: 100%;
+  background: var(--accent-amber-soft);
+  z-index: 4;
+}
+.doorway.opening-seller .doorway-half.buyer {
+  transform: translateX(-100%);
+  opacity: 0;
+}
+.doorway.opening-seller .doorway-seam {
+  opacity: 0;
+}
+
+/* The "continue" arrow that appears when half is opened */
+.doorway-continue {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  font-size: 13px;
+  opacity: 0;
+  transform: translateX(-12px);
+  transition: opacity 0.3s 0.15s var(--ease-soft), transform 0.4s 0.15s var(--ease-spring);
+  pointer-events: none;
+}
+.doorway-half.buyer .doorway-continue { background: var(--accent-blue); color: white; }
+.doorway-half.seller .doorway-continue { background: var(--accent-amber); color: white; margin-left: 0; margin-right: auto; order: -1; }
+.doorway-half.seller .doorway-continue { transform: translateX(12px); }
+.doorway.opening-buyer .doorway-half.buyer .doorway-continue,
+.doorway.opening-seller .doorway-half.seller .doorway-continue {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+.doorway-continue svg {
+  width: 14px;
+  height: 14px;
+  animation: arrowNudge 1.2s ease-in-out infinite;
+}
+@keyframes arrowNudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(3px); }
+}
+
+/* Reset button (shows briefly when gate is open, lets user undo) */
+.doorway-reset {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--bg-base);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s 0.2s;
+}
+.doorway-reset svg { width: 12px; height: 12px; color: var(--text-secondary); }
+.doorway.opening-buyer .doorway-reset,
+.doorway.opening-seller .doorway-reset {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (min-width: 640px) {
+  .doorway { height: 80px; }
+  .doorway-icon { width: 42px; height: 42px; }
+  .doorway-icon svg { width: 20px; height: 20px; }
+  .doorway-label { font-size: 16px; }
+  .doorway-sub { font-size: 12px; }
+}
+
+.hero-trust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  animation: fadeUp 0.7s var(--ease-soft) 0.65s both;
+}
+.hero-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.hero-trust-item svg { width: 16px; height: 16px; color: var(--accent-blue); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hero phone mockup — hyper-real iPhone */
+.hero-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1400px;
+  animation: fadeUp 0.8s var(--ease-soft) 0.4s both;
+}
+.phone-frame {
+  width: min(290px, 78%);
+  aspect-ratio: 9 / 19.5;
+  background: linear-gradient(160deg, #1c2230 0%, #0a0d14 100%);
+  border-radius: 50px;
+  padding: 11px;
+  box-shadow:
+    inset 0 0 0 1.5px #383f4f,
+    inset 0 0 0 3px #0a0d14,
+    inset 0 0 0 4px #2a3142,
+    0 40px 90px rgba(0,0,0,0.65),
+    0 20px 40px rgba(0,0,0,0.4),
+    var(--shadow-glow);
+  transform: rotateY(-12deg) rotateX(4deg) translateZ(0);
+  position: relative;
+  transition: transform 0.8s var(--ease-soft);
+}
+.phone-frame:hover { transform: rotateY(-6deg) rotateX(2deg); }
+
+/* Hardware buttons on the left/right edge */
+.phone-frame::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: 110px;
+  width: 3px;
+  height: 28px;
+  background: #2a3142;
+  border-radius: 2px 0 0 2px;
+  box-shadow:
+    0 40px 0 #2a3142,
+    0 50px 0 #2a3142,
+    0 90px 0 #2a3142;
+}
+/* Right-side power button */
+.phone-frame::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: 130px;
+  width: 3px;
+  height: 60px;
+  background: #2a3142;
+  border-radius: 0 2px 2px 0;
+}
+
+.phone-screen {
+  width: 100%; height: 100%;
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(94,104,230,0.16) 0%, transparent 60%),
+    var(--bg-base-deeper);
+  border-radius: 40px;
+  padding: 52px 18px 30px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Dynamic Island (modern iPhone) */
+.phone-island {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 110px;
+  height: 32px;
+  background: #000;
+  border-radius: 18px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+}
+.phone-island::before {
+  content: "";
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #1a1f2a;
+  box-shadow: inset 0 0 2px rgba(94,104,230,0.4);
+}
+.phone-island::after {
+  content: "";
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #0d0f15;
+}
+
+/* Home indicator at bottom */
+.phone-home-indicator {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 110px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.85);
+  z-index: 3;
+}
+[data-theme="light"] .phone-screen { background: #f1f3f8; }
+[data-theme="light"] .phone-home-indicator { background: rgba(0,0,0,0.65); }
+
+.phone-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  font-weight: 700;
+  padding: 0 8px;
+}
+.phone-status-icons {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.phone-status-icons svg { color: var(--text-primary); }
+.phone-status-icons .icon-signal { width: 15px; height: 10px; }
+.phone-status-icons .icon-wifi { width: 13px; height: 13px; }
+.phone-status-bat {
+  width: 20px; height: 10px;
+  border: 1px solid color-mix(in srgb, var(--text-primary) 45%, transparent);
+  border-radius: 2.5px;
+  position: relative;
+  padding: 1.5px;
+}
+.phone-status-bat::after {
+  content: "";
+  position: absolute;
+  right: -3px; top: 50%;
+  transform: translateY(-50%);
+  width: 1.5px; height: 4px;
+  background: color-mix(in srgb, var(--text-primary) 45%, transparent);
+  border-radius: 0 1px 1px 0;
+}
+.phone-status-bat-fill {
+  display: block;
+  width: 50%; height: 100%;
+  background: #fff;
+  border-radius: 1px 0 0 1px;
+}
+
+/* App header (back arrow + title + avatar) */
+.phone-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding: 0 4px;
+}
+.phone-back {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, var(--bg-card), var(--bg-base-deeper));
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 2px 8px rgba(0,0,0,0.2);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent-blue);
+}
+.phone-back svg { width: 14px; height: 14px; }
+.phone-header-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+.phone-avatar {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--gradient-cta);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: white;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.phone-tx-card {
+  background: linear-gradient(165deg, var(--bg-card) 0%, var(--bg-base-deeper) 100%);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 14px;
+  margin-bottom: 10px;
+  position: relative;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  transition: box-shadow 0.5s ease;
+}
+.phone-tx-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 12px; right: 12px; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+}
+.phone-tx-card.pulse {
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25), 0 0 0 1px var(--accent-blue-soft), 0 0 24px rgba(94,104,230,0.35);
+}
+
+/* Push-notification banner */
+.phone-notif {
+  position: absolute;
+  top: 52px;
+  left: 10px; right: 10px;
+  z-index: 6;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 15px;
+  background: rgba(20,25,35,0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.4);
+  transform: translateY(-90px) scale(0.9);
+  opacity: 0;
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
+  transform-origin: top center;
+  pointer-events: none;
+}
+.phone-notif.show { transform: translateY(0) scale(1); opacity: 1; }
+.phone-notif-icon {
+  width: 20px; height: 20px;
+  border-radius: 6px;
+  background: var(--accent-blue);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.phone-notif-icon svg { width: 11px; height: 11px; }
+.phone-notif-body { min-width: 0; flex: 1; }
+.phone-notif-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.phone-notif-app { font-size: 7px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+.phone-notif-time { font-size: 7px; color: var(--text-muted); flex-shrink: 0; }
+.phone-notif-msg { font-size: 9px; font-weight: 600; color: var(--text-primary); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.phone-tx-label {
+  font-size: 9px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+.phone-tx-amount {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+  letter-spacing: -0.02em;
+}
+.phone-tx-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  font-size: 9px;
+  font-weight: 700;
+  background: var(--accent-blue-soft);
+  color: var(--accent-blue);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.phone-tx-status .dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--accent-blue);
+  animation: blink 1.4s ease-in-out infinite;
+}
+.phone-tx-status { transition: background 0.4s, color 0.4s; }
+.phone-tx-status.state-blue   { background: var(--accent-blue-soft);  color: var(--accent-blue); }
+.phone-tx-status.state-amber  { background: var(--accent-amber-soft); color: var(--accent-amber); }
+.phone-tx-status.state-success{ background: var(--success-soft);      color: var(--success); }
+.phone-tx-status.state-blue .dot    { background: var(--accent-blue); }
+.phone-tx-status.state-amber .dot   { background: var(--accent-amber); }
+.phone-tx-status.state-success .dot { background: var(--success); }
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 0.85em;
+  margin-left: 2px;
+  vertical-align: -0.1em;
+  background: var(--accent-blue);
+  animation: cursorBlink 0.8s step-end infinite;
+}
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.phone-progress {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  margin-top: 12px;
+}
+.phone-progress-step {
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--border);
+  position: relative;
+  overflow: hidden;
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+.phone-progress-step.active { background: var(--accent-blue); box-shadow: 0 0 6px rgba(94,104,230,0.5); }
+.phone-progress-step.current::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-lavender));
+  box-shadow: 0 0 8px rgba(94,104,230,0.6);
+  transform-origin: left;
+  animation: progressFill 2s ease-in-out infinite;
+}
+@keyframes progressFill {
+  0% { transform: scaleX(0); }
+  50%, 100% { transform: scaleX(1); }
+}
+
+.phone-list-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 6px;
+  opacity: 0;
+  transform: translateY(10px) scale(0.94);
+  transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.phone-list-item.show { opacity: 1; transform: translateY(0) scale(1); }
+.phone-list-icon {
+  width: 28px; height: 28px;
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.phone-list-icon.success { background: var(--success-soft); color: var(--success); }
+.phone-list-icon.blue { background: var(--accent-blue-soft); color: var(--accent-blue); }
+.phone-list-icon.amber { background: var(--accent-amber-soft); color: var(--accent-amber); }
+.phone-list-icon svg { width: 13px; height: 13px; }
+.phone-list-content { flex: 1; min-width: 0; }
+.phone-list-title { font-size: 10px; font-weight: 700; color: var(--text-primary); }
+.phone-list-meta { font-size: 8px; color: var(--text-muted); margin-top: 1px; }
+
+/* =========================================================
+   SECTION SHARED
+========================================================= */
+section { padding: var(--space-7) 0; position: relative; }
+
+/* Ambient color glow behind glass sections — without it, translucent cards
+   just look like faded flat cards. There's nothing colorful for them to
+   refract on a plain --bg-base section, so each card-heavy section gets its
+   own soft radial-gradient blob behind it (z-index:-1, same pattern as
+   .hero-glow), sized to bleed past the section edges. */
+#how::before, #demo::before, #security::before, #why::before, #pricing::before, #faq::before {
+  content: "";
+  position: absolute;
+  inset: -10% 0;
+  z-index: -1;
+  background: var(--gradient-glow);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Browsers without backdrop-filter support fall back to a solid card —
+   still legible, just not translucent. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .why-card, .pricing-card, .faq-item, .demo-card, .step,
+  .security-list li, .drawer, .final-cta-inner {
+    background: var(--bg-card);
+  }
+}
+@media (min-width: 1024px) { section { padding: var(--space-8) 0; } }
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  background: var(--accent-blue-soft);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-full);
+  color: var(--accent-blue);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-bottom: 16px;
+}
+.section-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  font-size: clamp(28px, 4.5vw, 48px);
+  margin-bottom: 16px;
+  max-width: 720px;
+}
+.section-lede {
+  font-size: clamp(15px, 1.5vw, 18px);
+  color: var(--text-secondary);
+  max-width: 640px;
+  line-height: 1.6;
+}
+.section-head { margin-bottom: 48px; }
+.section-head.center { text-align: center; }
+.section-head.center .section-title,
+.section-head.center .section-lede { margin-left: auto; margin-right: auto; }
+
+/* =========================================================
+   SECTION 3 — PROBLEM STRIP
+========================================================= */
+.problem {
+  background: var(--bg-base-deeper);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 48px 0;
+}
+.problem-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 768px) { .problem-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.problem-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.problem-x {
+  width: 36px; height: 36px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--danger-soft);
+  color: var(--danger);
+  display: flex; align-items: center; justify-content: center;
+}
+.problem-x svg { width: 18px; height: 18px; }
+.problem-item strong {
+  display: block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  letter-spacing: -0.01em;
+}
+.problem-item p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+/* =========================================================
+   SECTION 4 — HOW IT WORKS
+========================================================= */
+.steps {
+  display: grid;
+  gap: 16px;
+}
+@media (min-width: 768px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .steps { grid-template-columns: repeat(5, 1fr); gap: 12px; } }
+
+.step {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--glass-blur)) saturate(145%) brightness(1.06);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(145%) brightness(1.06);
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  position: relative;
+  transition: transform 0.3s var(--ease-soft), border-color 0.3s, box-shadow 0.3s;
+  overflow: hidden;
+}
+.step::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 16px; right: 16px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(94,104,230,0.4), transparent);
+}
+.step:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-glow);
+  box-shadow: var(--shadow-elevated);
+}
+.step-num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--accent-blue);
+  margin-bottom: 16px;
+  letter-spacing: 0.02em;
+}
+.step-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  background: var(--accent-blue-soft);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 16px;
+  color: var(--accent-blue);
+}
+.step-icon svg { width: 22px; height: 22px; }
+.step h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+.step p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+/* =========================================================
+   SECTION 5 — LIVE DEMO CARD (mobile-native rebuild)
+========================================================= */
+.demo {
+  background: linear-gradient(180deg, var(--bg-base) 0%, var(--bg-base-deeper) 100%);
+}
+.demo-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--glass-blur)) saturate(145%) brightness(1.06);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(145%) brightness(1.06);
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--radius-2xl);
+  padding: 24px 20px;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: 24px;
+}
+.demo-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 24px; right: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(118,113,250,0.5), transparent);
+}
+.demo-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-glow);
+  opacity: 0.4;
+  pointer-events: none;
+  z-index: 0;
+}
+.demo-card > * { position: relative; z-index: 1; }
+@media (min-width: 768px) {
+  .demo-card { padding: 48px; grid-template-columns: 1fr 1fr; align-items: center; gap: 64px; }
+}
+.demo-content h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(22px, 3vw, 36px);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+.demo-content p {
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+@media (min-width: 768px) {
+  .demo-content p { font-size: 15px; margin-bottom: 24px; }
+}
+
+/* The calculator — feels like an app screen */
+.demo-calc {
+  background: var(--bg-base);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.demo-calc::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 16px; right: 16px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(94,104,230,0.5), transparent);
+}
+
+.demo-calc-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+/* The big reactive ₦ amount */
+.demo-amount-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  border-bottom: 1.5px solid var(--border);
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  transition: border-color 0.25s;
+}
+.demo-amount-row:focus-within { border-bottom-color: var(--accent-blue); }
+.demo-amount-row .currency {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 800;
+  font-size: clamp(32px, 8vw, 44px);
+  color: var(--text-secondary);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.demo-amount-row input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 800;
+  font-size: clamp(32px, 8vw, 44px);
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  width: 100%;
+}
+.demo-amount-row input::placeholder { color: var(--text-muted); }
+.demo-amount-row.pulse .currency,
+.demo-amount-row.pulse input {
+  animation: amountPulse 0.4s var(--ease-spring);
+}
+@keyframes amountPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.04); color: var(--accent-blue); }
+  100% { transform: scale(1); }
+}
+
+/* Visual breakdown bar */
+.demo-bar-wrap {
+  margin-bottom: 14px;
+}
+.demo-bar-legend {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+.demo-bar {
+  position: relative;
+  height: 10px;
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  display: flex;
+}
+.demo-bar-product {
+  height: 100%;
+  background: var(--gradient-cta);
+  transition: width 0.4s var(--ease-soft);
+  position: relative;
+}
+.demo-bar-product::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.3) 50%, transparent 100%);
+  animation: barShine 2.5s ease-in-out infinite;
+}
+@keyframes barShine {
+  0%, 100% { transform: translateX(-100%); }
+  50% { transform: translateX(100%); }
+}
+.demo-bar-fee {
+  height: 100%;
+  background: var(--accent-amber);
+  transition: width 0.4s var(--ease-soft);
+}
+
+/* Breakdown rows */
+.demo-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.demo-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.demo-row .demo-row-key {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.demo-row .demo-row-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.demo-row .demo-row-dot.product { background: var(--accent-blue); }
+.demo-row .demo-row-dot.fee { background: var(--accent-amber); }
+.demo-row strong { color: var(--text-primary); font-weight: 700; }
+.demo-row.total {
+  padding-top: 14px;
+  margin-top: 8px;
+  border-top: 1.5px dashed var(--border);
+  font-size: 14px;
+  align-items: baseline;
+}
+.demo-row.total .label-total {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.demo-row.total strong {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(22px, 5vw, 28px);
+  font-weight: 800;
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.demo-row.seller-receives {
+  background: var(--success-soft);
+  margin: 6px -8px 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  font-size: 12px;
+}
+.demo-row.seller-receives strong {
+  color: var(--success);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+}
+
+/* =========================================================
+   SECTION 6 — WHO IT'S FOR
+========================================================= */
+.persona-grid {
+  display: grid;
+  gap: 20px;
+}
+@media (min-width: 768px) { .persona-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.persona {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--border);
+  transition: transform 0.4s var(--ease-soft), box-shadow 0.4s;
+  /* Parallax setup */
+  --parallax-y: 0px;
+}
+.persona:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-elevated);
+}
+.persona img {
+  width: 100%;
+  height: 110%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-soft);
+  transform: translateY(var(--parallax-y));
+  will-change: transform;
+}
+.persona:hover img { transform: translateY(var(--parallax-y)) scale(1.05); }
+
+/* Fallback when all images fail to load — still looks intentional */
+.persona.persona-no-img {
+  background:
+    linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-lavender) 100%);
+}
+.persona.persona-no-img::after {
+  background: linear-gradient(180deg, rgba(0,0,0,0.15) 30%, rgba(7,9,12,0.85) 100%);
+}
+.persona.persona-no-img:nth-child(2) {
+  background: linear-gradient(135deg, var(--accent-lavender) 0%, var(--accent-amber) 100%);
+}
+.persona.persona-no-img:nth-child(3) {
+  background: linear-gradient(135deg, var(--accent-amber) 0%, var(--accent-blue) 100%);
+}
+.persona::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 30%, rgba(7,9,12,0.95) 100%);
+  pointer-events: none;
+}
+.persona-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24px;
+  z-index: 2;
+  color: white;
+}
+.persona-tag {
+  display: inline-flex;
+  padding: 4px 10px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(8px);
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.persona h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+.persona p {
+  font-size: 13px;
+  opacity: 0.85;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   SECTION 7 — WHY SAFEGATE
+========================================================= */
+.why-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 640px) { .why-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .why-grid { grid-template-columns: repeat(4, 1fr); } }
+
+.why-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--glass-blur)) saturate(145%) brightness(1.06);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(145%) brightness(1.06);
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s var(--ease-soft), border-color 0.3s, box-shadow 0.3s;
+}
+.why-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 16px; right: 16px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(94,104,230,0.4), transparent);
+}
+.why-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-glow);
+  box-shadow: var(--shadow-elevated);
+}
+.why-icon {
+  width: 48px; height: 48px;
+  border-radius: 14px;
+  background: var(--gradient-cta);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 24px rgba(94,104,230,0.3);
+  color: white;
+}
+.why-icon svg { width: 22px; height: 22px; }
+.why-card h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+.why-card p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+/* =========================================================
+   SECTION 8 — SECURITY
+========================================================= */
+.security {
+  background: var(--bg-base-deeper);
+  position: relative;
+  overflow: hidden;
+}
+.security::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at var(--mesh-x1, 20%) var(--mesh-y1, 30%), rgba(94,104,230,0.35) 0%, transparent 45%),
+    radial-gradient(circle at var(--mesh-x2, 80%) var(--mesh-y2, 70%), rgba(118,113,250,0.3) 0%, transparent 50%),
+    radial-gradient(circle at 50% 90%, rgba(205,135,60,0.12) 0%, transparent 40%);
+  opacity: 0.7;
+  pointer-events: none;
+  animation: meshShift 18s ease-in-out infinite;
+}
+@keyframes meshShift {
+  0%, 100% {
+    background:
+      radial-gradient(circle at 20% 30%, rgba(94,104,230,0.35) 0%, transparent 45%),
+      radial-gradient(circle at 80% 70%, rgba(118,113,250,0.3) 0%, transparent 50%),
+      radial-gradient(circle at 50% 90%, rgba(205,135,60,0.12) 0%, transparent 40%);
+  }
+  33% {
+    background:
+      radial-gradient(circle at 70% 25%, rgba(94,104,230,0.4) 0%, transparent 50%),
+      radial-gradient(circle at 25% 75%, rgba(118,113,250,0.32) 0%, transparent 48%),
+      radial-gradient(circle at 60% 50%, rgba(205,135,60,0.14) 0%, transparent 38%);
+  }
+  66% {
+    background:
+      radial-gradient(circle at 40% 70%, rgba(94,104,230,0.3) 0%, transparent 45%),
+      radial-gradient(circle at 75% 30%, rgba(118,113,250,0.36) 0%, transparent 52%),
+      radial-gradient(circle at 30% 50%, rgba(205,135,60,0.16) 0%, transparent 42%);
+  }
+}
+.security-grid {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+}
+@media (min-width: 1024px) { .security-grid { grid-template-columns: 1fr 1.1fr; gap: 64px; } }
+
+.security-shield {
+  position: relative;
+  aspect-ratio: 1;
+  max-width: 480px;
+  margin: 0 auto;
+  width: 100%;
+}
+.security-shield-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(94,104,230,0.3) 0%, transparent 65%);
+  border-radius: 50%;
+  animation: shieldPulse 4s ease-in-out infinite;
+}
+@keyframes shieldPulse {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.08); opacity: 0.9; }
+}
+.security-shield-inner {
+  position: absolute;
+  inset: 18%;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-elevated);
+}
+.security-shield-inner::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 16px; right: 16px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(94,104,230,0.6), transparent);
+}
+.security-shield-inner svg {
+  width: 40%;
+  height: 40%;
+  color: var(--accent-blue);
+}
+.security-orbits {
+  position: absolute;
+  inset: 0;
+  border: 1px dashed var(--border);
+  border-radius: 50%;
+  animation: rotate 30s linear infinite;
+}
+.security-orbits::before, .security-orbits::after {
+  content: "";
+  position: absolute;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--accent-blue);
+  box-shadow: 0 0 16px var(--accent-blue);
+}
+.security-orbits::before { top: -8px; left: 50%; transform: translateX(-50%); }
+.security-orbits::after {
+  bottom: -8px; left: 50%; transform: translateX(-50%);
+  background: var(--accent-lavender);
+  box-shadow: 0 0 16px var(--accent-lavender);
+}
+@keyframes rotate { to { transform: rotate(360deg); } }
+
+.security-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+}
+.security-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--glass-blur)) saturate(145%) brightness(1.06);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(145%) brightness(1.06);
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--radius-lg);
+  transition: border-color 0.25s, transform 0.25s;
+}
+.security-list li:hover {
+  border-color: var(--border-glow);
+  transform: translateX(4px);
+}
+.security-list-icon {
+  width: 40px; height: 40px;
+  border-radius: 11px;
+  background: var(--accent-blue-soft);
+  color: var(--accent-blue);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.security-list-icon svg { width: 20px; height: 20px; }
+.security-list strong {
+  display: block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 4px;
+  letter-spacing: -0.01em;
+}
+.security-list p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* =========================================================
+   SECTION 9 — PRICING
+========================================================= */
+.pricing-card {
+  max-width: 520px;
+  margin: 0 auto;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--glass-blur)) saturate(145%) brightness(1.06);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(145%) brightness(1.06);
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--radius-2xl);
+  padding: 40px 32px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.pricing-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 24px; right: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(94,104,230,0.6), transparent);
+}
+.pricing-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-glow);
+  opacity: 0.4;
+  pointer-events: none;
+  z-index: 0;
+}
+.pricing-card > * { position: relative; z-index: 1; }
+.pricing-tag {
+  display: inline-flex;
+  padding: 6px 14px;
+  background: var(--accent-blue-soft);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-full);
+  color: var(--accent-blue);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-bottom: 20px;
+}
+.pricing-amount {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 800;
+  font-size: clamp(60px, 10vw, 88px);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.pricing-amount .pct { color: var(--accent-blue); }
+.pricing-min {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 32px;
+}
+.pricing-min strong { color: var(--text-primary); font-weight: 600; }
+
+.pricing-promo {
+  display: inline-flex;
+  padding: 8px 16px;
+  background: rgba(46,204,138,0.1);
+  border: 1px solid rgba(46,204,138,0.28);
+  border-radius: var(--radius-full);
+  color: var(--success);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 28px;
+}
+
+.pricing-features {
+  list-style: none;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 32px;
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.pricing-features li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+.pricing-features li svg {
+  width: 18px; height: 18px;
+  color: var(--success);
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   SECTION 10 — FAQ
+========================================================= */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.faq-item {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--glass-blur)) saturate(145%) brightness(1.06);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(145%) brightness(1.06);
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: border-color 0.25s;
+}
+.faq-item:hover { border-color: var(--border-glow); }
+.faq-q {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: -0.01em;
+}
+.faq-q-icon {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--bg-subtle);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.25s, transform 0.3s var(--ease-spring);
+}
+.faq-q-icon svg { width: 16px; height: 16px; }
+.faq-item.open .faq-q-icon {
+  background: var(--accent-blue);
+  color: white;
+  transform: rotate(135deg);
+}
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s var(--ease-soft);
+}
+.faq-item.open .faq-a { max-height: 360px; }
+.faq-a-inner {
+  padding: 0 24px 20px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+/* =========================================================
+   SECTION 11 — FINAL CTA
+========================================================= */
+.final-cta {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+}
+.final-cta-inner {
+  position: relative;
+  border-radius: var(--radius-2xl);
+  padding: 64px 32px;
+  text-align: center;
+  border: 1px solid var(--glass-border);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(145%) brightness(1.06);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(145%) brightness(1.06);
+  box-shadow: var(--glass-shadow);
+}
+.final-cta-bg {
+  position: absolute;
+  inset: -8%;
+  background:
+    url("https://images.unsplash.com/photo-1519677100203-a0e668c92439?w=1600&auto=format&fit=crop&q=80") center/cover;
+  z-index: -2;
+  animation: kenBurns 24s ease-in-out infinite;
+  filter: brightness(0.55);
+}
+@keyframes kenBurns {
+  0%, 100% { transform: scale(1.05) translate(0, 0); }
+  50% { transform: scale(1.18) translate(-2%, -1%); }
+}
+.final-cta-inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, rgba(10,12,16,0.65) 0%, rgba(10,12,16,0.85) 100%),
+    radial-gradient(circle at 30% 20%, rgba(94,104,230,0.35) 0%, transparent 55%),
+    radial-gradient(circle at 75% 80%, rgba(118,113,250,0.3) 0%, transparent 55%);
+  z-index: -1;
+}
+.final-cta-inner h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 800;
+  font-size: clamp(28px, 5vw, 56px);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: white;
+  margin-bottom: 16px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.final-cta-inner p {
+  font-size: 16px;
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 32px;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+}
+.final-cta-ctas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+}
+@media (min-width: 480px) { .final-cta-ctas { flex-direction: row; } }
+.final-cta .btn-secondary {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.2);
+  color: white;
+  backdrop-filter: blur(8px);
+}
+.final-cta .btn-secondary:hover {
+  background: rgba(255,255,255,0.18);
+  border-color: rgba(255,255,255,0.4);
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 64px 0 32px;
+  background: var(--bg-base-deeper);
+}
+.footer-grid {
+  display: grid;
+  gap: 40px;
+  grid-template-columns: 1fr;
+  margin-bottom: 48px;
+}
+@media (min-width: 640px) { .footer-grid { grid-template-columns: 1.5fr 1fr 1fr 1fr; } }
+
+.footer-brand p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 16px 0 20px;
+  max-width: 320px;
+  line-height: 1.6;
+}
+.footer-socials {
+  display: flex;
+  gap: 8px;
+}
+.footer-socials a {
+  width: 40px; height: 40px;
+  border-radius: 11px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-secondary);
+  transition: color 0.25s, border-color 0.25s, transform 0.25s var(--ease-spring);
+}
+.footer-socials a:hover {
+  color: var(--accent-blue);
+  border-color: var(--accent-blue);
+  transform: translateY(-2px);
+}
+.footer-socials svg { width: 16px; height: 16px; }
+
+.footer-col h4 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col a {
+  font-size: 14px;
+  color: var(--text-secondary);
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--accent-blue); }
+
+.payment-icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 32px;
+}
+@media (min-width: 640px) { .payment-icons { justify-content: flex-start; } }
+.pay-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 6px;
+  font-family: var(--font-head, 'Space Grotesk', sans-serif);
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  opacity: 0.9;
+  transition: opacity 0.2s;
+}
+.pay-icon:hover { opacity: 1; }
+.pay-visa { background: #1A1F71; color: #fff; }
+.pay-mastercard { background: #fff; padding: 5px 10px; border: 1px solid var(--border); }
+.pay-verve { background: linear-gradient(135deg, #0B4DA2, #00A99D); color: #fff; }
+.pay-paystack { background: #00C3F7; color: #011B33; font-weight: 700; }
+
+.footer-bottom {
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+@media (min-width: 640px) {
+  .footer-bottom { flex-direction: row; justify-content: space-between; text-align: left; }
+}
+.footer-bottom .credit {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.footer-bottom .credit a { color: var(--accent-blue); font-weight: 500; }
+
+/* =========================================================
+   FAB (mobile create transaction)
+========================================================= */
+.fab {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 50;
+  display: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--gradient-cta);
+  color: white;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 32px rgba(94,104,230,0.45);
+  transition: transform 0.3s var(--ease-spring);
+}
+.fab:active { transform: scale(0.9); }
+.fab:hover { transform: scale(1.05); }
+.fab svg { width: 22px; height: 22px; }
+@media (max-width: 1023px) { .fab { display: flex; } }
+/* Only show the floating button once the hero (which has the same buttons) has scrolled away,
+   so it never covers the trust badges under the role cards. Without JS it simply stays visible. */
+.fab-managed .fab { transition: transform 0.3s var(--ease-spring), opacity 0.25s ease; }
+.fab-managed .fab:not(.is-visible) { opacity: 0; transform: scale(0.7); pointer-events: none; }
+
+/* Small phones (~360px wide): less empty space above/below the hero, tidier trust badges */
+@media (max-width: 480px) {
+  .hero { padding: 104px 0 56px; }
+  .hero h1 { margin-bottom: 18px; }
+  .hero p.lede { margin-bottom: 24px; }
+  .hero-trust { gap: 8px 16px; }
+  .hero-trust-item { font-size: 12.5px; }
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Reveal on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s var(--ease-soft), transform 0.7s var(--ease-soft);
+}
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Doorway responsive tightening — prevent text cutoff on narrow phones */
+@media (max-width: 420px) {
+  .doorway-half {
+    gap: 8px;
+    padding: 0 12px;
+  }
+  .doorway-icon {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+  }
+  .doorway-icon svg {
+    width: 14px;
+    height: 14px;
+  }
+  .doorway-label {
+    font-size: 12.5px;
+  }
+  .doorway-sub {
+    font-size: 9.5px;
+  }
+}
+@media (max-width: 360px) {
+  .doorway-half {
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .doorway-icon {
+    width: 24px;
+    height: 24px;
+  }
+  .doorway-icon svg {
+    width: 12px;
+    height: 12px;
+  }
+  .doorway-label {
+    font-size: 11.5px;
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   ROLE CHOOSER — replaces the broken doorway buttons
+   Mobile: stacked, full-width, clean labels
+   Desktop: side-by-side
+═══════════════════════════════════════════════════════ */
+.role-chooser {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  width: 100%;
+  max-width: 560px;
+  margin: 32px auto 0;
+}
+@media (min-width: 768px) {
+  .role-chooser {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+}
+
+.role-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 18px 18px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+              border-color 0.25s,
+              box-shadow 0.25s,
+              background 0.25s;
+  position: relative;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.role-btn::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor, transparent);
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.role-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+}
+
+.role-btn:active { transform: scale(0.98); transition-duration: 0.1s }
+
+/* Buyer variant — blue accent */
+.role-btn.buyer:hover { border-color: var(--accent-blue); background: var(--accent-blue-soft) }
+.role-btn.buyer .role-btn-icon {
+  background: var(--accent-blue-soft);
+  color: var(--accent-blue);
+}
+.role-btn.buyer .role-btn-arrow {
+  background: var(--accent-blue);
+  color: white;
+}
+
+/* Seller variant — amber accent */
+.role-btn.seller:hover { border-color: var(--accent-amber); background: rgba(205,135,60,0.08) }
+.role-btn.seller .role-btn-icon {
+  background: rgba(205,135,60,0.14);
+  color: var(--accent-amber);
+}
+.role-btn.seller .role-btn-arrow {
+  background: var(--accent-amber);
+  color: white;
+}
+
+.role-btn-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.role-btn-icon svg { width: 20px; height: 20px }
+
+.role-btn-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.role-btn-label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+.role-btn-sub {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.35;
+}
+@media (min-width: 768px) {
+  .role-btn-label { font-size: 17px }
+  .role-btn-sub { font-size: 13px }
+}
+
+.role-btn-arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.role-btn-arrow svg { width: 14px; height: 14px }
+.role-btn:hover .role-btn-arrow {
+  transform: translateX(4px) scale(1.08);
+}
+
+/* Hide the old doorway styles by overriding their display */
+.doorway-half, .doorway-icon, .doorway-text, .doorway-label, .doorway-sub, .doorway-continue {
+  /* legacy classes — no longer used */
+}
+
+/* ---- Google Play links (7 Dec 2026) ---- */
+.hero-apps { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin: 22px 0 4px; }
+.hero-apps-lbl { font-size: 12.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--text-secondary); width: 100%; }
+.play-pill { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text-primary); font-size: 14px; font-weight: 600; text-decoration: none; transition: border-color .2s, transform .2s; }
+.play-pill svg { width: 16px; height: 16px; color: var(--accent-blue); }
+.play-pill:hover { border-color: var(--accent-blue); transform: translateY(-1px); }
+.apps-grid { display: grid; grid-template-columns: 1fr; gap: 20px; max-width: 980px; margin: 0 auto; }
+@media (min-width: 820px) { .apps-grid { grid-template-columns: 1fr 1fr; } }
+.app-card { display: flex; gap: 22px; justify-content: space-between; align-items: stretch; background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 26px; }
+.app-card h3 { margin: 0 0 12px; font-size: 20px; }
+.app-card ul { margin: 0 0 20px; padding-left: 18px; color: var(--text-secondary); font-size: 14.5px; line-height: 1.55; }
+.app-card li { margin: 6px 0; }
+.app-card .btn svg { width: 16px; height: 16px; margin-right: 8px; flex: none; }
+.app-qr { flex: none; width: 132px; background: #fff; border-radius: 14px; padding: 12px 12px 8px; text-align: center; align-self: center; }
+.app-qr svg { width: 108px; height: 108px; display: block; margin: 0 auto; }
+.app-qr span { display: block; margin-top: 6px; font-size: 11px; font-weight: 600; color: #0b0f1e; }
+.apps-note { text-align: center; max-width: 720px; margin: 22px auto 0; font-size: 12.5px; color: var(--text-muted); line-height: 1.55; }
+@media (max-width: 819px) { .app-qr { display: none; } .app-card { padding: 22px; } }
+</style>
+  <link rel="stylesheet" href="assets/css/shader-fx.css?v=3"/>
+  <link rel="stylesheet" href="assets/css/gate-redesign.css?v=8"/>
+</head>
+
+<body>
+
+<!-- ============================================================
+     NAVBAR
+============================================================ -->
+<nav class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo" aria-label="SafeGate home">
+      <span class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+      </span>
+      <span>Safe<span class="gate">Gate</span></span>
+    </a>
+
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#why">Why SafeGate</a>
+      <a href="#security">Security</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#apps">Get the app</a>
+      <a href="#faq">FAQ</a>
+    </div>
+
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+      <a class="nav-login-link" href="auth.html">Login</a>
+      <a class="btn btn-primary" href="auth.html?role=seller">Start selling</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================
+     DRAWER (mobile)
+============================================================ -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <a href="index.html" class="logo">
+      <span class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+      </span>
+      <span>Safe<span class="gate">Gate</span></span>
+    </a>
+    <button class="drawer-close" id="drawerClose" aria-label="Close menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <nav class="drawer-links">
+    <a href="auth.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+      Login
+    </a>
+    <a href="#how">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      How it works
+    </a>
+    <a href="#why">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      Why SafeGate
+    </a>
+    <a href="#security">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Security
+    </a>
+    <a href="#pricing">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      Pricing
+    </a>
+    <a href="#apps">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.1-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>
+      Get the app
+    </a>
+    <a href="#faq">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      FAQ
+    </a>
+  </nav>
+  <div class="drawer-cta">
+    <a class="btn btn-secondary btn-block" href="auth.html?role=buyer">I'm a buyer</a>
+    <a class="btn btn-primary btn-block" href="auth.html?role=seller">I'm a seller</a>
+  </div>
+</aside>
+
+<!-- ============================================================
+     SECTION 1 — HERO
+============================================================ -->
+<header class="hero">
+  <div class="hero-orbit" aria-hidden="true">
+    <div class="hero-orbit-glow"></div>
+    <canvas class="hero-orbit-plate"></canvas>
+  </div>
+  <div class="hero-orbit-scrim" aria-hidden="true"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-naira-bg" aria-hidden="true">
+    <span>₦</span><span>₦</span><span>₦</span><span>₦</span><span>₦</span>
+  </div>
+
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="hero-eyebrow" id="heroEyebrow">
+        <span class="hero-eyebrow-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+        <span>Built for Nigerian social commerce</span>
+        <span class="hero-eyebrow-flag" aria-hidden="true"><i></i><i></i><i></i></span>
+      </div>
+
+      <h1>
+        Your money is <span class="highlight">safe</span> until delivered.
+      </h1>
+
+      <p class="lede">
+        Pay any seller on WhatsApp or Instagram with confidence. SafeGate holds your payment in escrow while the seller ships. You then have 7 days after dispatch to check your order and confirm, or raise a dispute.
+      </p>
+
+      <!-- ROLE CHOOSER: clean stacked buttons (mobile-first) -->
+      <div class="role-chooser" id="doorway" role="group" aria-label="Choose your role">
+        <a class="role-btn buyer" href="auth.html?role=buyer" data-role="buyer" aria-label="Continue as buyer">
+          <span class="role-btn-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          </span>
+          <span class="role-btn-text">
+            <span class="role-btn-label">I'm a buyer</span>
+            <span class="role-btn-sub">Your payment waits in escrow until you confirm</span>
+          </span>
+          <span class="role-btn-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </span>
+        </a>
+        <a class="role-btn seller" href="auth.html?role=seller" data-role="seller" aria-label="Continue as seller">
+          <span class="role-btn-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          </span>
+          <span class="role-btn-text">
+            <span class="role-btn-label">I'm a seller</span>
+            <span class="role-btn-sub">Get paid when the buyer confirms delivery</span>
+          </span>
+          <span class="role-btn-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </span>
+        </a>
+      </div>
+
+      <div class="hero-apps" id="heroApps">
+        <span class="hero-apps-lbl">Now on Google Play</span>
+        <a class="play-pill" href="https://play.google.com/store/apps/details?id=com.safegate.seller" target="_blank" rel="noopener" data-app="seller"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.1-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg><span>Seller app</span></a>
+        <a class="play-pill" href="https://play.google.com/store/apps/details?id=com.safegate.buyer" target="_blank" rel="noopener" data-app="buyer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.1-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg><span>Buyer app</span></a>
+      </div>
+
+      <div class="hero-trust">
+        <div class="hero-trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          Verified sellers only
+        </div>
+        <div class="hero-trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><line x1="6" y1="12" x2="6.01" y2="12"/><line x1="18" y1="12" x2="18.01" y2="12"/></svg>
+          Paystack-secured
+        </div>
+        <div class="hero-trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          24-hour disputes
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="phone-island"></div>
+
+          <div class="phone-notif" id="phoneNotif">
+            <div class="phone-notif-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <div class="phone-notif-body">
+              <div class="phone-notif-top">
+                <span class="phone-notif-app">SafeGate</span>
+                <span class="phone-notif-time">now</span>
+              </div>
+              <div class="phone-notif-msg" id="phoneNotifMsg">Payment confirmed</div>
+            </div>
+          </div>
+
+          <div class="phone-status">
+            <span>9:41</span>
+            <div class="phone-status-icons">
+              <svg class="icon-signal" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="0.8"/><rect x="4.5" y="5" width="3" height="7" rx="0.8"/><rect x="9" y="3" width="3" height="9" rx="0.8"/><rect x="13.5" y="1" width="3" height="11" rx="0.8"/></svg>
+              <svg class="icon-wifi" viewBox="0 0 24 24" fill="currentColor"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+              <span class="phone-status-bat"><span class="phone-status-bat-fill"></span></span>
+            </div>
+          </div>
+
+          <div class="phone-header">
+            <span class="phone-back">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </span>
+            <span class="phone-header-title">Transaction</span>
+            <span class="phone-avatar">SG</span>
+          </div>
+
+          <div class="phone-tx-card">
+            <div class="phone-tx-label">Amount in escrow</div>
+            <div class="phone-tx-amount">₦47,500</div>
+            <div class="phone-tx-status state-blue">
+              <span class="dot"></span>
+              <span class="status-text">Payment confirmed</span>
+            </div>
+            <div class="phone-progress">
+              <div class="phone-progress-step current"></div>
+              <div class="phone-progress-step"></div>
+              <div class="phone-progress-step"></div>
+              <div class="phone-progress-step"></div>
+            </div>
+          </div>
+
+          <div class="phone-list-item show">
+            <div class="phone-list-icon success">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="phone-list-content">
+              <div class="phone-list-title">Payment confirmed</div>
+              <div class="phone-list-meta">Held safely · Just now</div>
+            </div>
+          </div>
+
+          <div class="phone-list-item">
+            <div class="phone-list-icon blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </div>
+            <div class="phone-list-content">
+              <div class="phone-list-title">Seller shipped item</div>
+              <div class="phone-list-meta">DHL · 2h ago</div>
+            </div>
+          </div>
+
+          <div class="phone-list-item">
+            <div class="phone-list-icon amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="phone-list-content">
+              <div class="phone-list-title">Awaiting delivery</div>
+              <div class="phone-list-meta">ETA tomorrow</div>
+            </div>
+          </div>
+
+          <div class="phone-list-item">
+            <div class="phone-list-icon success">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <div class="phone-list-content">
+              <div class="phone-list-title">Funds released to seller</div>
+              <div class="phone-list-meta">Delivery confirmed</div>
+            </div>
+          </div>
+
+          <div class="phone-home-indicator"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================
+     SECTION 3 — PROBLEM STRIP
+============================================================ -->
+<section id="story" class="story-sec" aria-label="How SafeGate works, as you scroll">
+  <div class="story-track" id="storyTrack">
+    <div class="story-sticky">
+      <div class="section-head center">
+        <span class="section-eyebrow">Scroll to watch</span>
+        <h2 class="section-title">From chat to delivered.</h2>
+      </div>
+      <div class="story-svg" id="storySvg"></div>
+      <div class="story-title" id="storyTitle" aria-hidden="true"><span>Pay safe.</span><span class="grad">Get delivered.</span></div>
+      <p class="story-cap" id="storyCap" aria-live="polite"></p>
+      <div class="story-dots" id="storyDots" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<section class="problem">
+  <div class="container">
+    <div class="problem-grid reveal">
+      <div class="problem-item">
+        <div class="problem-x">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </div>
+        <div>
+          <strong>Send money. Get blocked.</strong>
+          <p>You pay first. The seller goes silent. The DM disappears. There's no one to call.</p>
+        </div>
+      </div>
+      <div class="problem-item">
+        <div class="problem-x">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <div>
+          <strong>Wrong item, no refund.</strong>
+          <p>The package finally arrives. It's not what you ordered. Now what — argue forever in DMs?</p>
+        </div>
+      </div>
+      <div class="problem-item">
+        <div class="problem-x">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <div>
+          <strong>Sellers blamed for fraud they didn't do.</strong>
+          <p>Honest sellers lose customers because buyers can't tell the real ones from the scammers.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 4 — HOW IT WORKS
+============================================================ -->
+<section id="how">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="section-eyebrow">How it works</span>
+      <h2 class="section-title">Five steps. Zero stress.</h2>
+      <p class="section-lede">From the moment you click pay to the second you receive your item — every stage is tracked, transparent, and protected.</p>
+    </div>
+
+    <div class="steps reveal">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+        </div>
+        <h3>Seller creates link</h3>
+        <p>Verified seller fills in product, price, and your details — gets a payment link.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <h3>You review &amp; pay</h3>
+        <p>Open the link, see the breakdown, pay via Paystack — card or bank transfer.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>SafeGate holds funds</h3>
+        <p>Money is locked in escrow. Seller gets notified to ship — they know they'll get paid.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <h3>Item ships to you</h3>
+        <p>Seller adds a tracking number or dispatch note. You watch the status update in real time.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">05</div>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h3>Confirm or dispute</h3>
+        <p>Got it? Click confirm — funds release. Issue? Open a dispute, we resolve in 24 hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 5 — LIVE DEMO
+============================================================ -->
+<section class="demo" id="demo">
+  <div class="container">
+    <div class="demo-card reveal">
+      <div class="demo-content">
+        <span class="section-eyebrow">Try it before you join</span>
+        <h3>See exactly what your buyer pays.</h3>
+        <p>Type any product price below and we'll show you the breakdown — your fee, what the buyer sees, and what lands in your account. Transparent. Always.</p>
+        <a class="btn btn-primary" href="auth.html?role=seller">
+          Start with a real transaction
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+
+      <div class="demo-calc">
+        <div class="demo-calc-label">Product price</div>
+
+        <div class="demo-amount-row" id="demoAmountRow">
+          <span class="currency">₦</span>
+          <input type="text" id="demoPrice" inputmode="numeric" placeholder="20,000" value="20,000" aria-label="Product price" />
+        </div>
+
+        <div class="demo-bar-wrap">
+          <div class="demo-bar-legend">
+            <span>How the total breaks down</span>
+            <span id="demoBarPct">98.5% / 1.5%</span>
+          </div>
+          <div class="demo-bar">
+            <div class="demo-bar-product" id="demoBarProduct" style="width: 98.5%"></div>
+            <div class="demo-bar-fee" id="demoBarFee" style="width: 1.5%"></div>
+          </div>
+        </div>
+
+        <div class="demo-breakdown">
+          <div class="demo-row">
+            <span class="demo-row-key">
+              <span class="demo-row-dot product"></span>
+              Product price
+            </span>
+            <strong id="demoProduct">₦20,000</strong>
+          </div>
+          <div class="demo-row">
+            <span class="demo-row-key">
+              <span class="demo-row-dot fee"></span>
+              SafeGate fee · 1.5% (min ₦200)
+            </span>
+            <strong id="demoFee">₦300</strong>
+          </div>
+          <div class="demo-row total">
+            <span class="label-total">Buyer pays</span>
+            <strong id="demoTotal">₦20,300</strong>
+          </div>
+          <div class="demo-row seller-receives">
+            <span class="demo-row-key">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;color:var(--success)"><polyline points="20 6 9 17 4 12"/></svg>
+              You receive
+            </span>
+            <strong id="demoSeller">₦20,000</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 6 — WHO IT'S FOR
+============================================================ -->
+<section id="for">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="section-eyebrow">Built for everyone in the deal</span>
+      <h2 class="section-title">If you're buying or selling on social — SafeGate is for you.</h2>
+    </div>
+
+    <div class="persona-grid reveal">
+      <div class="persona">
+        <img
+          src="assets/pic-vids/persona-sellers.png"
+          data-fallback-1="https://images.pexels.com/photos/4348404/pexels-photo-4348404.jpeg?auto=compress&cs=tinysrgb&w=800"
+          data-fallback-2="https://images.unsplash.com/photo-1573497019418-b400bb3ab074?w=800&auto=format&fit=crop&q=80"
+          alt="Black African woman entrepreneur packaging an online order for shipment"
+          loading="lazy"
+          onerror="(function(i){var f=i.dataset.fallback1;if(f){i.dataset.fallback1='';i.src=f;return;}var g=i.dataset.fallback2;if(g){i.dataset.fallback2='';i.src=g;return;}i.style.display='none';i.parentElement.classList.add('persona-no-img');})(this)"
+        />
+        <div class="persona-content">
+          <span class="persona-tag">Sellers</span>
+          <h3>Instagram &amp; WhatsApp vendors</h3>
+          <p>Get paid on time, every time. Build a verified reputation. Stop losing customers to scam fears.</p>
+        </div>
+      </div>
+      <div class="persona">
+        <img
+          src="assets/pic-vids/persona-buyers.png"
+          data-fallback-1="https://images.pexels.com/photos/4348078/pexels-photo-4348078.jpeg?auto=compress&cs=tinysrgb&w=800"
+          data-fallback-2="https://images.unsplash.com/photo-1611162616475-46b635cb6868?w=800&auto=format&fit=crop&q=80"
+          alt="Young Black African man smiling while shopping on his smartphone"
+          loading="lazy"
+          onerror="(function(i){var f=i.dataset.fallback1;if(f){i.dataset.fallback1='';i.src=f;return;}var g=i.dataset.fallback2;if(g){i.dataset.fallback2='';i.src=g;return;}i.style.display='none';i.parentElement.classList.add('persona-no-img');})(this)"
+        />
+        <div class="persona-content">
+          <span class="persona-tag">Buyers</span>
+          <h3>Anyone who hates getting scammed</h3>
+          <p>Pay only when delivery is confirmed. Open a dispute the second something feels off. Get refunded if it's not right.</p>
+        </div>
+      </div>
+      <div class="persona">
+        <img
+          src="assets/pic-vids/persona-both.png"
+          data-fallback-1="https://images.pexels.com/photos/6347546/pexels-photo-6347546.jpeg?auto=compress&cs=tinysrgb&w=800"
+          data-fallback-2="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=800&auto=format&fit=crop&q=80"
+          alt="Smiling Black African woman receiving a delivered package at her door"
+          loading="lazy"
+          onerror="(function(i){var f=i.dataset.fallback1;if(f){i.dataset.fallback1='';i.src=f;return;}var g=i.dataset.fallback2;if(g){i.dataset.fallback2='';i.src=g;return;}i.style.display='none';i.parentElement.classList.add('persona-no-img');})(this)"
+        />
+        <div class="persona-content">
+          <span class="persona-tag">Both sides</span>
+          <h3>Anyone tired of trust roulette</h3>
+          <p>One link replaces hours of back-and-forth, fake screenshots, and "trust me bro" moments.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 6b — ONLINE STORE (NEW)
+============================================================ -->
+<section id="online-store">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="section-eyebrow">New — Online Store</span>
+      <h2 class="section-title">Give your shop a real home, not just a payment link.</h2>
+      <p class="section-lede">Sellers can now build a full storefront right inside SafeGate — list every product with photos, share one link, and let buyers browse and check out. Every sale is still protected by the same escrow you already trust.</p>
+    </div>
+
+    <div class="why-grid reveal">
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>
+        </div>
+        <h3>List every product, with photos</h3>
+        <p>Stop answering "how much is this" one DM at a time. Add your whole catalog with prices and pictures, once.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        </div>
+        <h3>One link for your whole shop</h3>
+        <p>Drop it in your Instagram bio or WhatsApp status. Buyers browse, add to cart, and check out — no more back-and-forth.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <h3>Still escrow-protected</h3>
+        <p>Checkout runs through the exact same SafeGate payment flow — funds held safely until the buyer confirms delivery.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </div>
+        <h3>Get notified the moment you sell</h3>
+        <p>The second a buyer checks out of your shop, you get an email — no refreshing your dashboard to find out.</p>
+      </div>
+    </div>
+
+    <div class="section-head center reveal" style="margin-top:32px">
+      <a class="btn btn-primary" href="auth.html?role=seller">
+        Open My Store
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     GET THE APPS (Google Play)
+============================================================ -->
+<section id="apps">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="section-eyebrow">Now on Google Play</span>
+      <h2 class="section-title">Take SafeGate with you.</h2>
+      <p class="section-lede">The SafeGate Seller and SafeGate Buyer apps are now on Google Play for Android. Prefer the website? It still works in any mobile browser, including WhatsApp's.</p>
+    </div>
+    <div class="apps-grid reveal">
+      <article class="app-card">
+        <div class="app-card-text">
+          <h3>SafeGate Seller</h3>
+          <ul>
+            <li>Create a payment link and share it in one tap</li>
+            <li>Mark orders as shipped and track every order from paid to completed</li>
+            <li>Build your store with photos and categories</li>
+          </ul>
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.safegate.seller" target="_blank" rel="noopener" data-app="seller"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.1-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg> Get it on Google Play</a>
+        </div>
+        <div class="app-qr" aria-label="QR code for the SafeGate Seller app on Google Play"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 370" class="segno"><path transform="scale(10)" class="qrline" stroke="#0b0f1e" d="M0 0.5h7m2 0h1m1 0h1m4 0h1m4 0h1m3 0h1m4 0h7m-37 1h1m5 0h1m5 0h3m2 0h2m1 0h1m2 0h6m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h1m4 0h3m2 0h3m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h3m2 0h2m1 0h1m1 0h2m1 0h3m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h1m1 0h7m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h1m2 0h2m1 0h1m1 0h2m3 0h1m3 0h4m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h3m2 0h2m1 0h3m2 0h3m4 0h1m-29 1h1m1 0h5m2 0h1m1 0h1m2 0h1m1 0h1m4 0h1m1 0h4m3 0h5m-35 1h2m2 0h1m4 0h1m1 0h2m1 0h2m1 0h2m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m3 0h1m-34 1h1m1 0h4m1 0h3m1 0h5m1 0h1m1 0h2m1 0h4m2 0h4m1 0h2m-32 1h1m5 0h2m1 0h2m3 0h3m2 0h1m1 0h3m1 0h1m2 0h1m2 0h1m-37 1h13m2 0h3m1 0h2m1 0h1m1 0h4m1 0h4m1 0h3m-36 1h1m2 0h2m1 0h5m1 0h2m1 0h1m1 0h3m2 0h2m3 0h1m2 0h1m-32 1h1m2 0h2m1 0h2m3 0h2m2 0h1m2 0h1m3 0h1m2 0h1m1 0h2m1 0h4m1 0h2m-37 1h1m1 0h2m3 0h2m4 0h1m1 0h2m9 0h1m1 0h5m2 0h2m-35 1h2m1 0h3m2 0h3m1 0h1m3 0h1m1 0h13m1 0h1m-35 1h1m2 0h1m1 0h1m2 0h1m6 0h2m7 0h2m2 0h1m2 0h1m2 0h2m-36 1h2m3 0h2m1 0h5m7 0h1m1 0h1m1 0h1m1 0h4m2 0h1m2 0h2m-37 1h2m1 0h3m1 0h3m2 0h1m3 0h1m1 0h1m2 0h4m2 0h1m2 0h3m3 0h1m-37 1h1m1 0h1m1 0h1m1 0h6m1 0h2m2 0h1m2 0h1m1 0h1m1 0h4m1 0h2m1 0h3m-35 1h6m1 0h2m2 0h4m1 0h8m4 0h1m4 0h1m-34 1h2m1 0h2m1 0h1m2 0h1m1 0h1m2 0h4m2 0h2m4 0h2m1 0h5m1 0h2m-37 1h1m2 0h2m2 0h1m5 0h1m1 0h1m1 0h2m2 0h3m2 0h1m1 0h1m2 0h2m2 0h1m-35 1h2m3 0h4m2 0h1m3 0h1m4 0h1m1 0h1m1 0h2m2 0h2m1 0h1m1 0h2m-36 1h3m2 0h1m2 0h1m2 0h5m2 0h1m1 0h4m4 0h1m4 0h1m-34 1h1m1 0h6m1 0h2m2 0h4m2 0h1m6 0h3m1 0h2m2 0h3m-37 1h1m4 0h1m1 0h2m1 0h2m3 0h1m3 0h3m4 0h1m1 0h5m2 0h2m-37 1h1m2 0h1m2 0h1m1 0h6m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h8m1 0h1m-29 1h2m3 0h1m2 0h1m2 0h2m2 0h1m1 0h1m1 0h2m3 0h2m1 0h1m-36 1h7m2 0h2m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m-37 1h1m5 0h1m1 0h1m1 0h3m1 0h2m3 0h2m2 0h2m2 0h2m3 0h2m1 0h1m-36 1h1m1 0h3m1 0h1m1 0h8m2 0h5m1 0h9m1 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h5m4 0h1m1 0h1m1 0h1m3 0h2m1 0h1m1 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h1m5 0h3m1 0h6m4 0h3m-37 1h1m5 0h1m7 0h1m1 0h1m1 0h1m2 0h2m4 0h4m1 0h1m3 0h1m-37 1h7m1 0h1m1 0h2m1 0h2m2 0h1m5 0h4m2 0h2m1 0h5"/></svg><span>Scan with your phone</span></div>
+      </article>
+      <article class="app-card">
+        <div class="app-card-text">
+          <h3>SafeGate Buyer</h3>
+          <ul>
+            <li>Pay through SafeGate: your payment is held in escrow while the seller ships</li>
+            <li>Track every order in one place</li>
+            <li>Confirm delivery in one tap</li>
+          </ul>
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.safegate.buyer" target="_blank" rel="noopener" data-app="buyer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.1-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg> Get it on Google Play</a>
+        </div>
+        <div class="app-qr" aria-label="QR code for the SafeGate Buyer app on Google Play"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 370" class="segno"><path transform="scale(10)" class="qrline" stroke="#0b0f1e" d="M0 0.5h7m1 0h1m1 0h2m4 0h4m1 0h1m1 0h2m1 0h1m1 0h1m1 0h7m-37 1h1m5 0h1m1 0h6m1 0h4m1 0h2m6 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h3m3 0h2m2 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m1 0h2m3 0h4m1 0h1m3 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h3m1 0h5m2 0h1m2 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m2 0h1m5 0h4m2 0h1m1 0h1m1 0h2m3 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-27 1h1m2 0h2m1 0h1m2 0h3m1 0h1m1 0h4m-29 1h1m2 0h7m1 0h2m1 0h3m1 0h4m1 0h2m1 0h1m1 0h2m2 0h1m1 0h3m-37 1h2m1 0h1m1 0h1m2 0h2m2 0h3m2 0h1m2 0h1m1 0h1m3 0h2m3 0h5m-35 1h1m1 0h2m1 0h3m2 0h3m7 0h2m1 0h2m1 0h1m1 0h3m1 0h1m2 0h1m-30 1h1m1 0h1m1 0h2m2 0h1m1 0h1m4 0h1m3 0h1m2 0h2m3 0h3m-34 1h6m1 0h2m1 0h1m5 0h1m4 0h1m2 0h2m1 0h1m5 0h1m-32 1h1m1 0h2m1 0h2m1 0h6m4 0h6m3 0h2m-34 1h3m2 0h5m1 0h2m1 0h4m1 0h1m1 0h2m4 0h1m2 0h1m1 0h5m-37 1h1m2 0h1m3 0h1m1 0h3m1 0h2m2 0h2m1 0h1m5 0h2m1 0h3m1 0h4m-37 1h4m1 0h3m2 0h2m1 0h1m2 0h2m2 0h2m2 0h2m1 0h2m1 0h2m2 0h2m-36 1h4m9 0h2m1 0h3m1 0h2m1 0h5m1 0h1m1 0h1m1 0h1m-31 1h4m1 0h2m2 0h1m1 0h2m1 0h1m2 0h1m2 0h3m1 0h1m3 0h1m2 0h1m1 0h1m-36 1h1m1 0h3m2 0h1m1 0h1m2 0h1m4 0h1m3 0h1m1 0h3m3 0h1m2 0h1m2 0h1m-37 1h2m2 0h4m2 0h4m1 0h3m2 0h1m3 0h1m1 0h8m-32 1h2m3 0h1m5 0h3m2 0h2m1 0h1m1 0h1m2 0h2m4 0h1m1 0h1m-35 1h4m2 0h1m1 0h1m3 0h1m1 0h5m3 0h2m3 0h1m2 0h2m1 0h1m2 0h1m-34 1h3m2 0h5m3 0h2m3 0h2m3 0h2m1 0h1m1 0h4m-32 1h1m2 0h1m5 0h1m1 0h1m1 0h4m1 0h1m2 0h1m3 0h1m1 0h2m-32 1h1m1 0h1m4 0h2m1 0h3m1 0h1m1 0h1m2 0h2m3 0h2m1 0h2m2 0h2m-33 1h2m3 0h4m1 0h1m1 0h1m3 0h1m2 0h2m1 0h1m1 0h4m2 0h1m4 0h2m-37 1h1m1 0h3m2 0h4m1 0h1m1 0h2m4 0h1m1 0h3m2 0h1m1 0h3m1 0h2m1 0h1m-37 1h1m3 0h1m1 0h1m1 0h1m3 0h1m7 0h1m1 0h15m-29 1h3m2 0h3m3 0h2m1 0h1m2 0h1m2 0h1m3 0h1m1 0h1m-35 1h7m1 0h1m1 0h1m2 0h1m1 0h1m3 0h1m1 0h3m1 0h2m1 0h1m1 0h1m1 0h1m2 0h2m-37 1h1m5 0h1m1 0h2m2 0h2m3 0h2m3 0h4m2 0h1m3 0h1m2 0h1m-36 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h4m5 0h2m3 0h7m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m4 0h1m1 0h6m2 0h1m2 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h3m1 0h5m1 0h1m1 0h2m3 0h1m1 0h1m1 0h1m-37 1h1m5 0h1m2 0h1m3 0h1m2 0h5m2 0h1m6 0h1m1 0h5m-37 1h7m1 0h2m1 0h3m1 0h2m3 0h1m1 0h3m3 0h1m1 0h2m1 0h1m2 0h1"/></svg><span>Scan with your phone</span></div>
+      </article>
+    </div>
+    <p class="apps-note">Android only for now. There is no iPhone app yet, so iPhone users can use the website. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 7 — WHY SAFEGATE
+============================================================ -->
+<section id="why">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="section-eyebrow">Why SafeGate</span>
+      <h2 class="section-title">Built different. Built for here.</h2>
+      <p class="section-lede">Generic escrow tools don't get Nigerian commerce. SafeGate was built ground-up for how WhatsApp and Instagram sellers actually work.</p>
+    </div>
+
+    <div class="why-grid reveal">
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Verified sellers only</h3>
+        <p>Every seller is identity-verified before they can accept payments. No anonymous fraudsters.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h3>Funds locked in escrow</h3>
+        <p>The seller can't touch your money until you confirm delivery. Period.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
+        </div>
+        <h3>Disputes resolved fast</h3>
+        <p>A real human reviews your case within 24 hours. Describe what went wrong, we investigate, and decide. No bots.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <h3>Naira-native pricing</h3>
+        <p>Built in ₦. No conversion games. 1.5% flat. ₦200 minimum. That's the whole story.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 8 — SECURITY
+============================================================ -->
+<section class="security" id="security">
+  <div class="container">
+    <div class="security-grid">
+      <div class="security-visual reveal">
+        <div class="security-shield">
+          <div class="security-shield-bg"></div>
+          <div class="security-orbits"></div>
+          <div class="security-shield-inner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="security-content reveal">
+        <span class="section-eyebrow">Security</span>
+        <h2 class="section-title">Bank-grade. Battle-tested. Boring (in a good way).</h2>
+        <p class="section-lede">SafeGate isn't reinventing payment security — we're using exactly what every serious fintech in Nigeria already trusts.</p>
+
+        <ul class="security-list">
+          <li>
+            <div class="security-list-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <div>
+              <strong>Paystack-secured payments</strong>
+              <p>Every transaction is processed and verified by Paystack — Nigeria's most-trusted payment gateway. We never see your card details.</p>
+            </div>
+          </li>
+          <li>
+            <div class="security-list-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <div>
+              <strong>HMAC-SHA512 webhook verification</strong>
+              <p>Every payment confirmation is cryptographically signed. Fake payment notifications can't fool the system.</p>
+            </div>
+          </li>
+          <li>
+            <div class="security-list-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <strong>HTTPS everywhere, always</strong>
+              <p>All traffic is encrypted in transit. No exceptions. Webhooks reject unencrypted connections by default.</p>
+            </div>
+          </li>
+          <li>
+            <div class="security-list-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+            </div>
+            <div>
+              <strong>No bypass paths</strong>
+              <p>Once a transaction is initiated, payment cannot route around SafeGate. Direct payments are technically blocked.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 9 — PRICING
+============================================================ -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="section-eyebrow">Pricing</span>
+      <h2 class="section-title">One number. No surprises.</h2>
+      <p class="section-lede">No subscription. No monthly fees. No hidden charges. You only pay when a transaction actually happens.</p>
+    </div>
+
+    <div class="pricing-card reveal">
+      <span class="pricing-tag">Pay-as-you-go</span>
+      <div class="pricing-amount">
+        <span class="pct">1.5%</span>
+      </div>
+      <div class="pricing-min">per transaction · minimum <strong>₦200</strong></div>
+      <div class="pricing-promo">🎉 New sellers: your first 10 transactions are fee-free</div>
+
+      <ul class="pricing-features">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Unlimited transactions per month
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Full escrow protection on every payment
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Dispute resolution within 24 hours
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Free seller verification
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Email notifications at every stage
+        </li>
+      </ul>
+
+      <a class="btn btn-primary btn-block btn-lg cta-pill" href="auth.html?role=seller">
+        <span class="cta-t"><b>Get started</b><small>First 10 transactions free</small></span>
+        <span class="cta-ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 10 — FAQ
+============================================================ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="section-eyebrow">Frequently asked</span>
+      <h2 class="section-title">Quick answers, no fluff.</h2>
+    </div>
+
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q">
+          What happens if the seller never ships my item?
+          <span class="faq-q-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            If the seller has not marked your order as shipped within 48 hours of your payment, contact Support with your order link. Your money is still held in escrow while our team looks into it. If the seller marked it shipped but it never arrives, open a dispute from your dashboard within your 7-day inspection window. Our admin team reviews evidence from both sides within 24 hours.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          Who pays the SafeGate fee — buyer or seller?
+          <span class="faq-q-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            By default, the fee is added on top of the product price and paid by the buyer at checkout. Sellers can choose to absorb it instead — the choice is set per transaction when creating a payment link.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          Is it true new sellers get free transactions?
+          <span class="faq-q-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            Yes — a new seller's first 10 completed transactions carry no SafeGate fee at all. It's applied automatically the moment you sign up, no code or request needed. From the 11th completed transaction onward, the standard 1.5% (₦200 minimum) applies.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          Is my card information safe?
+          <span class="faq-q-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            We never see or store your card details. Payments are processed directly by Paystack, which is PCI-DSS Level 1 compliant — the highest security certification in payments. Your card data only touches Paystack's servers, never ours.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          How long until the seller gets paid?
+          <span class="faq-q-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            As soon as you click "Item received," the seller's payout is queued. Funds typically land in their bank account within 24 hours during the MVP phase. Phase 3 will introduce instant Paystack Transfer payouts.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          What if I get the wrong item or it's damaged?
+          <span class="faq-q-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            Don't click confirm — open a dispute instead, then send a Support ticket with photos of what you actually received within your 7-day inspection window. Admin reviews the evidence and decides outcome: full refund, partial refund, or release to seller.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          Do I need to download an app?
+          <span class="faq-q-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            No. SafeGate works in any mobile browser, including WhatsApp's built-in browser. If you use Android, the SafeGate Seller and SafeGate Buyer apps are also on Google Play. There is no iPhone app yet.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          Can I use SafeGate for international transactions?
+          <span class="faq-q-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            Right now SafeGate is Nigeria-only — both the seller and buyer need Nigerian payment methods (Naira card or Nigerian bank). International expansion is on the long-term roadmap.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          What if the seller and I disagree on the dispute outcome?
+          <span class="faq-q-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            Our admin team makes the final call based on evidence. If you believe the decision was wrong, you can submit additional evidence within 48 hours and we'll re-review. Beyond that, the original decision stands.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 11 — FINAL CTA
+============================================================ -->
+<section class="final-cta">
+  <div class="container">
+    <div class="final-cta-inner reveal">
+      <div class="final-cta-bg" aria-hidden="true"></div>
+      <h2>Stop sending money on faith.</h2>
+      <p>Join the Nigerians who've decided their next WhatsApp purchase won't be a gamble. Set up your first transaction in under 2 minutes — no card required to start.</p>
+      <div class="final-cta-ctas">
+        <a class="btn btn-primary btn-lg" href="auth.html?role=buyer">
+          Start as a buyer
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a class="btn btn-secondary btn-lg" href="auth.html?role=seller">
+          Start as a seller
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <span class="logo-mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          </span>
+          <span>Safe<span class="gate">Gate</span></span>
+        </a>
+        <p>The escrow platform built for Nigerian social commerce. Your money is safe until delivered.</p>
+        <div class="footer-socials">
+          <a href="https://wa.me/2348084494096" aria-label="WhatsApp" title="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+          <a href="https://instagram.com/jkb.global" aria-label="Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="mailto:safe.gate@outlook.com" aria-label="Email" title="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#why">Why SafeGate</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#apps">Get the app</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Account</h4>
+        <ul>
+          <li><a href="auth.html?role=buyer">Buyer sign in</a></li>
+          <li><a href="auth.html?role=seller">Seller sign in</a></li>
+          <li><a href="auth.html?role=seller">Become a seller</a></li>
+          <li><a href="forgot-password.html">Forgot password</a></li>
+          <li><a href="support.html">Support</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="trust-safety.html">Trust & Safety</a></li>
+          <li><a href="terms.html">Terms of service</a></li>
+          <li><a href="privacy-policy.html">Privacy policy</a></li>
+          <li><a href="dispute-policy.html">Dispute policy</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="payment-icons" aria-label="Accepted payment methods">
+      <span class="pay-icon pay-visa">VISA</span>
+      <span class="pay-icon pay-mastercard" aria-label="Mastercard">
+        <svg viewBox="0 0 40 24" width="34" height="20" aria-hidden="true">
+          <circle cx="15" cy="12" r="10" fill="#EB001B"/>
+          <circle cx="25" cy="12" r="10" fill="#F79E1B" fill-opacity="0.85"/>
+        </svg>
+      </span>
+      <span class="pay-icon pay-verve">VERVE</span>
+      <span class="pay-icon pay-paystack">Paystack</span>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 SafeGate Tech Innovations (STI). All rights reserved.</span>
+      <span class="credit">
+        Built by <a href="https://instagram.com/jkb.global">JKB Global</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<!-- FAB for mobile (Get started) -->
+<a class="fab" href="auth.html?role=seller" aria-label="Get started">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+</a>
+
+<script>
+/* =========================================================
+   SAFEGATE — INTERACTIONS
+========================================================= */
+
+// Theme toggle (persists in localStorage)
+const root = document.documentElement;
+const savedTheme = localStorage.getItem('safegate-theme') || 'dark';
+root.setAttribute('data-theme', savedTheme);
+
+document.getElementById('themeToggle').addEventListener('click', () => {
+  const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', next);
+  localStorage.setItem('safegate-theme', next);
+});
+
+// Drawer (mobile menu)
+const drawer = document.getElementById('drawer');
+const drawerOverlay = document.getElementById('drawerOverlay');
+const menuToggle = document.getElementById('menuToggle');
+const drawerClose = document.getElementById('drawerClose');
+
+function openDrawer() {
+  drawer.classList.add('open');
+  drawerOverlay.classList.add('open');
+  drawer.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+function closeDrawer() {
+  drawer.classList.remove('open');
+  drawerOverlay.classList.remove('open');
+  drawer.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+menuToggle.addEventListener('click', openDrawer);
+drawerClose.addEventListener('click', closeDrawer);
+drawerOverlay.addEventListener('click', closeDrawer);
+
+// Close drawer on link click
+drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
+
+// Navbar scrolled state
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+}, { passive: true });
+
+// FAQ accordion
+document.querySelectorAll('.faq-item').forEach(item => {
+  const q = item.querySelector('.faq-q');
+  q.addEventListener('click', () => {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(o => o.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+// Live fee calculator
+const demoPrice = document.getElementById('demoPrice');
+const demoAmountRow = document.getElementById('demoAmountRow');
+const demoProduct = document.getElementById('demoProduct');
+const demoFee = document.getElementById('demoFee');
+const demoTotal = document.getElementById('demoTotal');
+const demoSeller = document.getElementById('demoSeller');
+const demoBarProduct = document.getElementById('demoBarProduct');
+const demoBarFee = document.getElementById('demoBarFee');
+const demoBarPct = document.getElementById('demoBarPct');
+
+const formatNaira = (n) => '₦' + Math.max(0, Math.round(n)).toLocaleString('en-NG');
+
+let pulseTimer = null;
+function pulseAmount() {
+  demoAmountRow.classList.remove('pulse');
+  // force reflow so animation restarts
+  void demoAmountRow.offsetWidth;
+  demoAmountRow.classList.add('pulse');
+  clearTimeout(pulseTimer);
+  pulseTimer = setTimeout(() => demoAmountRow.classList.remove('pulse'), 500);
+}
+
+function calc() {
+  const raw = (demoPrice.value || '').replace(/[^\d]/g, '');
+  const price = parseInt(raw, 10) || 0;
+  const fee = price > 0 ? Math.max(200, Math.round(price * 0.015)) : 0;
+  const total = price + fee;
+  demoProduct.textContent = formatNaira(price);
+  demoFee.textContent = formatNaira(fee);
+  demoTotal.textContent = formatNaira(total);
+  demoSeller.textContent = formatNaira(price);
+
+  // Update visual bar
+  if (total > 0) {
+    const productPct = (price / total) * 100;
+    const feePct = 100 - productPct;
+    demoBarProduct.style.width = productPct + '%';
+    demoBarFee.style.width = feePct + '%';
+    demoBarPct.textContent = productPct.toFixed(1) + '% / ' + feePct.toFixed(1) + '%';
+  } else {
+    demoBarProduct.style.width = '0%';
+    demoBarFee.style.width = '0%';
+    demoBarPct.textContent = '— / —';
+  }
+
+  // re-format input with thousand separators
+  if (raw) {
+    const formatted = parseInt(raw, 10).toLocaleString('en-NG');
+    if (demoPrice.value !== formatted) demoPrice.value = formatted;
+  }
+}
+demoPrice.addEventListener('input', () => { calc(); pulseAmount(); });
+calc();
+
+// Role buttons are now <a href> links — no JS needed for navigation
+// Legacy doorway code removed
+
+
+
+// Parallax for persona images
+const personaImgs = document.querySelectorAll('.persona');
+let parallaxRaf = null;
+function updateParallax() {
+  parallaxRaf = null;
+  const vh = window.innerHeight;
+  personaImgs.forEach((p, i) => {
+    const rect = p.getBoundingClientRect();
+    const center = rect.top + rect.height / 2 - vh / 2;
+    // Different speeds per card (i=0 slowest, i=2 fastest)
+    const speed = 0.04 + i * 0.025;
+    const offset = -center * speed;
+    p.style.setProperty('--parallax-y', offset.toFixed(1) + 'px');
+  });
+}
+window.addEventListener('scroll', () => {
+  if (!parallaxRaf) parallaxRaf = requestAnimationFrame(updateParallax);
+}, { passive: true });
+window.addEventListener('resize', updateParallax);
+updateParallax();
+
+// Reveal on scroll (IntersectionObserver)
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(r => io.observe(r));
+
+// Hero heading — typing effect
+(function typeHeroHeading() {
+  const h1 = document.querySelector('.hero h1');
+  if (!h1) return;
+
+  // Walk the h1's existing children to build an ordered {char, highlighted} list —
+  // the copy still lives in the HTML, this just replays it character by character.
+  // Source whitespace (indentation/newlines around the tag) is collapsed like a
+  // browser would collapse it, then trimmed from the very start/end of the heading.
+  const chars = [];
+  h1.childNodes.forEach(node => {
+    if (node.nodeType === Node.TEXT_NODE) {
+      node.textContent.replace(/\s+/g, ' ').split('').forEach(c => chars.push({ char: c, highlighted: false }));
+    } else if (node.nodeType === Node.ELEMENT_NODE && node.classList.contains('highlight')) {
+      node.textContent.replace(/\s+/g, ' ').split('').forEach(c => chars.push({ char: c, highlighted: true }));
+    }
+  });
+  while (chars.length && chars[0].char === ' ') chars.shift();
+  while (chars.length && chars[chars.length - 1].char === ' ') chars.pop();
+  if (chars.length === 0) return;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Lock the heading's box to its fully-typed height (in em, so it still
+  // tracks the responsive clamp() font-size) BEFORE the type/erase loop
+  // starts mutating its content — otherwise the h1 grows and shrinks a
+  // character at a time forever, pushing everything below it up and down.
+  // Measured with a hidden copy holding the full text (so it works at any moment), and re-measured
+  // once the web font has loaded and whenever the width changes. Measuring only once, before the
+  // font arrived, locked it too short on narrow phones and the page jumped as the text typed in.
+  const escChar = c => c === '&' ? '&amp;' : c === '<' ? '&lt;' : c === '>' ? '&gt;' : c;
+  let fullHtml = '', inHi = false;
+  chars.forEach(({ char, highlighted }) => {
+    if (highlighted && !inHi) { fullHtml += '<span class="highlight">'; inHi = true; }
+    if (!highlighted && inHi) { fullHtml += '</span>'; inHi = false; }
+    fullHtml += escChar(char);
+  });
+  if (inHi) fullHtml += '</span>';
+  function lockHeadingHeight() {
+    const probe = h1.cloneNode(false);
+    probe.removeAttribute('id');
+    probe.setAttribute('aria-hidden', 'true');
+    probe.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;left:-9999px;top:0;margin:0;min-height:0;width:' + h1.getBoundingClientRect().width + 'px';
+    probe.innerHTML = fullHtml;
+    h1.parentNode.appendChild(probe);
+    const height = probe.getBoundingClientRect().height;
+    probe.remove();
+    if (height) h1.style.minHeight = height + 'px';
+  }
+  lockHeadingHeight();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(lockHeadingHeight);
+  let lockTimer;
+  window.addEventListener('resize', () => { clearTimeout(lockTimer); lockTimer = setTimeout(lockHeadingHeight, 150); });
+
+  h1.innerHTML = '';
+  if (reduceMotion) {
+    chars.forEach(({ char, highlighted }) => {
+      if (highlighted) {
+        let span = h1.lastChild;
+        if (!span || span.nodeType !== Node.ELEMENT_NODE || !span.classList.contains('highlight')) {
+          span = document.createElement('span');
+          span.className = 'highlight';
+          h1.appendChild(span);
+        }
+        span.textContent += char;
+      } else {
+        h1.appendChild(document.createTextNode(char));
+      }
+    });
+    return;
+  }
+
+  const cursor = document.createElement('span');
+  cursor.className = 'typing-cursor';
+  h1.appendChild(cursor);
+
+  // Loops forever: type the full heading, pause, erase it, pause, retype...
+  let i = 0;
+  function typeNext() {
+    if (i >= chars.length) { setTimeout(eraseNext, 1800); return; }
+    const { char, highlighted } = chars[i];
+
+    if (highlighted) {
+      let span = cursor.previousSibling;
+      if (!span || span.nodeType !== Node.ELEMENT_NODE || !span.classList.contains('highlight')) {
+        span = document.createElement('span');
+        span.className = 'highlight';
+        h1.insertBefore(span, cursor);
+      }
+      span.textContent += char;
+    } else {
+      h1.insertBefore(document.createTextNode(char), cursor);
+    }
+
+    i++;
+    setTimeout(typeNext, 35 + Math.random() * 35);
+  }
+
+  function eraseNext() {
+    if (i <= 0) { setTimeout(typeNext, 500); return; }
+    const node = cursor.previousSibling;
+    if (node && (node.nodeType === Node.TEXT_NODE || (node.nodeType === Node.ELEMENT_NODE && node.classList.contains('highlight')))) {
+      node.textContent = node.textContent.slice(0, -1);
+      if (node.textContent === '') node.remove();
+    }
+    i--;
+    setTimeout(eraseNext, 18 + Math.random() * 14);
+  }
+  setTimeout(typeNext, 150);
+})();
+
+// Floating "get started" button: appears only after the hero (which has the same buttons) scrolls out of view
+(function floatingButtonAfterHero() {
+  const fab = document.querySelector('.fab'), hero = document.querySelector('.hero');
+  if (!fab || !hero || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('fab-managed');
+  new IntersectionObserver(([entry]) => fab.classList.toggle('is-visible', !entry.isIntersecting), { threshold: 0 }).observe(hero);
+})();
+
+// Phone mockup — animates the transaction through its escrow lifecycle
+(function animatePhoneMockup() {
+  const card = document.querySelector('.phone-tx-card');
+  if (!card) return;
+
+  const statusEl   = card.querySelector('.phone-tx-status');
+  const statusText = statusEl.querySelector('.status-text');
+  const steps = card.querySelectorAll('.phone-progress-step');
+  const items = document.querySelectorAll('.phone-list-item');
+  const notif    = document.getElementById('phoneNotif');
+  const notifMsg = document.getElementById('phoneNotifMsg');
+
+  const stages = [
+    { status: 'Payment confirmed', cls: 'state-blue',    activeSteps: 1, itemsShown: 1, notif: 'Payment secured in escrow' },
+    { status: 'In transit',        cls: 'state-blue',    activeSteps: 2, itemsShown: 2, notif: 'Seller shipped your item' },
+    { status: 'Awaiting delivery', cls: 'state-amber',   activeSteps: 3, itemsShown: 3, notif: 'Item is on its way' },
+    { status: 'Delivered',         cls: 'state-success', activeSteps: 4, itemsShown: 4, notif: 'Delivery confirmed — funds released' },
+  ];
+
+  let notifTimer;
+  function showNotif(msg) {
+    clearTimeout(notifTimer);
+    notifMsg.textContent = msg;
+    notif.classList.add('show');
+    notifTimer = setTimeout(() => notif.classList.remove('show'), 3400);
+  }
+
+  function pulseCard() {
+    card.classList.add('pulse');
+    setTimeout(() => card.classList.remove('pulse'), 700);
+  }
+
+  function applyStage(idx) {
+    const s = stages[idx];
+    const isFinal = idx === stages.length - 1;
+
+    statusText.textContent = s.status;
+    statusEl.classList.remove('state-blue', 'state-amber', 'state-success');
+    statusEl.classList.add(s.cls);
+
+    steps.forEach((step, i) => {
+      step.classList.remove('active', 'current');
+      if (i < s.activeSteps - 1 || (isFinal && i < s.activeSteps)) step.classList.add('active');
+      else if (i === s.activeSteps - 1) step.classList.add('current');
+    });
+
+    items.forEach((item, i) => item.classList.toggle('show', i < s.itemsShown));
+  }
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion) { applyStage(stages.length - 1); return; }
+
+  let stage = 0;
+  function next() {
+    stage = (stage + 1) % stages.length;
+    applyStage(stage);
+    showNotif(stages[stage].notif);
+    pulseCard();
+    setTimeout(next, stage === 0 ? 2200 : 4200);
+  }
+  setTimeout(next, 4200);
+})();
+
+// Lucide init (fallback if any [data-lucide] icons exist)
+window.addEventListener('load', () => {
+  if (window.lucide && typeof window.lucide.createIcons === 'function') {
+    window.lucide.createIcons();
+  }
+});
+
+// Smooth-scroll respects fixed navbar
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', (e) => {
+    const id = a.getAttribute('href').slice(1);
+    if (!id) return;
+    const t = document.getElementById(id);
+    if (t) {
+      e.preventDefault();
+      const top = t.getBoundingClientRect().top + window.scrollY - 70;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  });
+});
+</script>
+<script src="assets/js/gate-story.js?v=6" defer></script>
+<script src="assets/js/hero-orbit.js" defer></script>
+
+<script type="module" src="assets/js/shader-fx.js?v=3"></script>
+</body>
+</html>
